@@ -47,10 +47,12 @@ export function Progress({
   value,
   className,
   label,
+  soft = false,
 }: {
   value: number;
   className?: string;
   label?: string;
+  soft?: boolean;
 }) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
   return (
@@ -61,10 +63,16 @@ export function Progress({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={label ?? "Progress"}
-        className="h-2 w-full overflow-hidden rounded-full bg-slate-100"
+        className={cn(
+          "h-2 w-full overflow-hidden rounded-full bg-slate-100",
+          soft && "soft-meter"
+        )}
       >
         <div
-          className="h-full rounded-full bg-[#2563EB] transition-all duration-300"
+          className={cn(
+            "h-full rounded-full bg-[#2563EB] transition-all duration-300",
+            soft && "soft-meter-fill"
+          )}
           style={{ width: `${clamped}%` }}
         />
       </div>

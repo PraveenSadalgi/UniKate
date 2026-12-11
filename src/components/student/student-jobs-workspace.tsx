@@ -8,7 +8,9 @@ import {
   BookmarkCheck,
   Briefcase,
   CheckCircle2,
+  ChevronDown,
   Compass,
+  Filter,
   Loader2,
   MapPin,
   Search,
@@ -85,6 +87,12 @@ export function StudentJobsWorkspace({
       );
     });
   }, [jobs, savedOnly, eligibleOnly, employmentFilter, workplaceFilter, search]);
+  const savedCount = jobs.filter((job) => job.isSaved).length;
+  const hasActiveFilters =
+    search.trim().length > 0 ||
+    employmentFilter !== "all" ||
+    workplaceFilter !== "all" ||
+    eligibleOnly;
 
   async function handleToggleSave(jobId: string, currentlySaved: boolean) {
     setJobs((prev) =>
@@ -178,19 +186,57 @@ export function StudentJobsWorkspace({
   }
 
   return (
-    <div className="space-y-6">
+    <div
+      className={
+        savedOnly
+          ? "saved-jobs-workspace soft-dashboard space-y-6 rounded-2xl border p-4 sm:p-6"
+          : "space-y-6"
+      }
+    >
       <PageHeader
         title={title}
-        description={description}
+        description={
+          savedOnly
+            ? "Keep the roles you're interested in together. Compare your fit and come back when you're ready."
+            : description
+        }
         actions={
           <Link
             href="/student/applications"
-            className="inline-flex items-center rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-slate-50"
+            className="soft-action inline-flex items-center rounded-full px-4 py-2 text-sm font-semibold text-[#1F2937]"
           >
             My Applications
           </Link>
         }
       />
+
+      {savedOnly ? (
+        <section
+          aria-label="Saved jobs summary"
+          className="soft-surface flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8FC] text-[#2563EB]">
+              <BookmarkCheck aria-hidden="true" className="h-5 w-5" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-[#1F2937]">
+                {savedCount} {savedCount === 1 ? "role saved" : "roles saved"}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-[#4B5563]">
+                Your shortlist is private. Save a role from opportunities to keep it here.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/student/jobs"
+            className="soft-action inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#2563EB]"
+          >
+            <Compass aria-hidden="true" className="h-4 w-4" />
+            Explore opportunities
+          </Link>
+        </section>
+      ) : null}
 
       {feedback ? (
         <div
@@ -206,14 +252,30 @@ export function StudentJobsWorkspace({
       ) : null}
 
       {/* Search & Filters */}
-      <div className="flex flex-wrap items-center gap-3">
+      <section
+        aria-label="Search and filter jobs"
+        className={`flex flex-wrap items-center gap-3 ${
+          savedOnly ? "soft-well rounded-2xl p-4 sm:p-5" : ""
+        }`}
+      >
+        {savedOnly ? (
+          <div className="flex w-full items-center gap-2 text-sm font-semibold text-[#1F2937]">
+            <Filter aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />
+            Refine your shortlist
+          </div>
+        ) : null}
         <div className="relative min-w-[240px] flex-1">
           <Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
           <Input
+            aria-label={savedOnly ? "Search saved jobs" : "Search recommended jobs"}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by role, company, location, or skill..."
-            className="pl-9"
+            placeholder={savedOnly ? "Search saved roles, companies, or skills" : "Search by role, company, location, or skill..."}
+            className={`pl-9 ${
+              savedOnly
+                ? "rounded-xl border-[#D1D9E6] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                : ""
+            }`}
           />
         </div>
 
@@ -221,7 +283,7 @@ export function StudentJobsWorkspace({
           aria-label="Filter by employment type"
           value={employmentFilter}
           onChange={(e) => setEmploymentFilter(e.target.value)}
-          className="h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm"
+          className="h-10 rounded-xl border border-[#D1D9E6] bg-white px-3 text-sm text-[#1F2937] shadow-sm transition-shadow duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
         >
           <option value="all">All types</option>
           <option value="full_time">Full Time</option>
@@ -234,7 +296,7 @@ export function StudentJobsWorkspace({
           aria-label="Filter by workplace type"
           value={workplaceFilter}
           onChange={(e) => setWorkplaceFilter(e.target.value)}
-          className="h-10 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm"
+          className="h-10 rounded-xl border border-[#D1D9E6] bg-white px-3 text-sm text-[#1F2937] shadow-sm transition-shadow duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
         >
           <option value="all">All workplaces</option>
           <option value="remote">Remote</option>
@@ -242,7 +304,7 @@ export function StudentJobsWorkspace({
           <option value="on_site">On-site</option>
         </select>
 
-        <label className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm text-[#0F172A]">
+        <label className="inline-flex h-10 items-center gap-2 rounded-xl border border-[#D1D9E6] bg-white px-3 text-sm text-[#1F2937] shadow-sm">
           <input
             type="checkbox"
             checked={eligibleOnly}
@@ -251,27 +313,109 @@ export function StudentJobsWorkspace({
           />
           Eligible only
         </label>
-      </div>
+        {savedOnly && hasActiveFilters ? (
+          <button
+            type="button"
+            onClick={() => {
+              setSearch("");
+              setEmploymentFilter("all");
+              setWorkplaceFilter("all");
+              setEligibleOnly(false);
+            }}
+            className="soft-focus inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-[#2563EB] hover:bg-white/70"
+          >
+            <X className="h-3.5 w-3.5" />
+            Clear filters
+          </button>
+        ) : null}
+        {savedOnly ? (
+          <p className="w-full text-xs text-[#4B5563]" aria-live="polite">
+            Showing {filtered.length} of {savedCount} saved {savedCount === 1 ? "role" : "roles"}
+          </p>
+        ) : null}
+      </section>
 
       {/* Job Cards */}
       {filtered.length === 0 ? (
         <EmptyState
           icon={Compass}
-          title={savedOnly ? "No saved jobs yet" : "No matching jobs found"}
+          title={
+            savedOnly
+              ? savedCount === 0
+                ? "No saved jobs yet"
+                : "No roles match these filters"
+              : "No matching jobs found"
+          }
           description={
             savedOnly
-              ? "Bookmark interesting jobs from Recommended Jobs to keep track of them here."
+              ? savedCount === 0
+                ? "Bookmark interesting jobs from Recommended Jobs to keep track of them here."
+                : "Try changing or clearing your filters to see more of your saved roles."
               : "Try adjusting your search filters or check back as companies publish new roles."
           }
-          actionLabel={savedOnly ? "Browse Recommended Jobs" : undefined}
+          actionLabel={savedOnly && savedCount === 0 ? "Browse Recommended Jobs" : undefined}
           actionHref={savedOnly ? "/student/jobs" : undefined}
         />
       ) : (
         <div className="space-y-4">
           {filtered.map((item) => {
             const c = item.compatibility;
+            const matchBreakdown = (
+              <div className="space-y-2 rounded-xl border border-[#D1D9E6] bg-[#F8FAFC] p-3.5 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold text-[#1F2937]">
+                    {c.explanation.summary}
+                  </p>
+                  <span className="text-[11px] text-[#4B5563]">
+                    Skills {c.technicalSkillScore}/40 · Edu {c.educationScore}/25 · Proj/Resume{" "}
+                    {c.projectResumeScore}/20 · Certs {c.certificationScore}/10 · Interest{" "}
+                    {c.careerInterestScore}/5
+                  </span>
+                </div>
+
+                {!c.isEligible && c.eligibilityFailures.length > 0 ? (
+                  <p className="text-red-700">
+                    Eligibility notes: {c.eligibilityFailures.join(" ")}
+                  </p>
+                ) : null}
+
+                {c.matchedSkills.length > 0 ? (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-medium text-emerald-700">Matched:</span>
+                    {c.matchedSkills.map((sk) => (
+                      <Badge key={sk} variant="success">
+                        {sk}
+                      </Badge>
+                    ))}
+                  </div>
+                ) : null}
+
+                {c.missingSkills.length > 0 ? (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="font-medium text-amber-800">Missing skills:</span>
+                    {c.missingSkills.map((sk) => (
+                      <Link
+                        key={sk}
+                        href={`/student/learning?skill=${encodeURIComponent(sk)}&jobId=${item.job.id}`}
+                        className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-blue-100"
+                      >
+                        <Sparkles className="h-3 w-3" />
+                        Learn {sk} with AI
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+
+                <p className="text-[11px] text-[#4B5563]">
+                  {c.explanation.disclaimer}
+                </p>
+              </div>
+            );
             return (
-              <Card key={item.job.id}>
+              <Card
+                key={item.job.id}
+                className={savedOnly ? "soft-surface border-0" : undefined}
+              >
                 <CardContent className="space-y-4 p-5">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex items-start gap-3.5">
@@ -287,9 +431,9 @@ export function StudentJobsWorkspace({
                           <Briefcase className="h-5 w-5" />
                         )}
                       </div>
-                      <div className="space-y-1">
+                      <div className="min-w-0 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-lg font-bold text-[#0F172A]">
+                          <h3 className="text-lg font-bold leading-snug text-[#1F2937]">
                             {item.job.title}
                           </h3>
                           {c.isEligible ? (
@@ -304,11 +448,11 @@ export function StudentJobsWorkspace({
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm font-medium text-slate-700">
+                        <p className="text-sm font-medium text-[#1F2937]">
                           {item.company.name}
                           {item.company.industry ? ` · ${item.company.industry}` : ""}
                         </p>
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#4B5563]">
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3.5 w-3.5" />
                             {item.job.location} ({item.job.workplace_type.replace("_", " ")})
@@ -329,13 +473,13 @@ export function StudentJobsWorkspace({
                     </div>
 
                     {/* Compatibility & Actions */}
-                    <div className="flex flex-col items-start gap-2.5 lg:items-end">
+                    <div className="flex w-full flex-col items-start gap-2.5 lg:w-auto lg:items-end">
                       <div className="w-full min-w-[200px] space-y-1">
                         <div className="flex justify-between text-xs font-semibold">
-                          <span className="text-slate-600">Profile Alignment</span>
+                          <span className="text-[#4B5563]">Profile alignment</span>
                           <span className="text-[#2563EB]">{c.totalScore}%</span>
                         </div>
-                        <Progress value={c.totalScore} />
+                        <Progress value={c.totalScore} soft={savedOnly} />
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
@@ -376,62 +520,24 @@ export function StudentJobsWorkspace({
                     </div>
                   </div>
 
-                  <p className="text-sm text-slate-600 line-clamp-2">
+                  <p className="text-sm leading-6 text-[#4B5563] line-clamp-2">
                     {item.job.description}
                   </p>
 
-                  {/* Explainable Breakdown */}
-                  <div className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 text-xs space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="font-semibold text-[#0F172A]">
-                        {c.explanation.summary}
-                      </p>
-                      <span className="text-[11px] text-slate-500">
-                        Skills {c.technicalSkillScore}/40 · Edu {c.educationScore}/25 · Proj/Resume{" "}
-                        {c.projectResumeScore}/20 · Certs {c.certificationScore}/10 · Interest{" "}
-                        {c.careerInterestScore}/5
-                      </span>
-                    </div>
-
-                    {!c.isEligible && c.eligibilityFailures.length > 0 ? (
-                      <p className="text-red-700">
-                        Eligibility notes: {c.eligibilityFailures.join(" ")}
-                      </p>
-                    ) : null}
-
-                    {c.matchedSkills.length > 0 ? (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-medium text-emerald-700">Matched:</span>
-                        {c.matchedSkills.map((sk) => (
-                          <Badge key={sk} variant="success">
-                            {sk}
-                          </Badge>
-                        ))}
-                      </div>
-                    ) : null}
-
-                    {c.missingSkills.length > 0 ? (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="font-medium text-amber-800">
-                          Missing skills:
+                  {savedOnly ? (
+                    <details className="soft-well rounded-xl p-3.5">
+                      <summary className="soft-focus flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-sm font-semibold text-[#1F2937] [&::-webkit-details-marker]:hidden">
+                        <span>{c.explanation.summary}</span>
+                        <span className="flex shrink-0 items-center gap-1.5 text-xs text-[#2563EB]">
+                          Match details
+                          <ChevronDown className="h-4 w-4" />
                         </span>
-                        {c.missingSkills.map((sk) => (
-                          <Link
-                            key={sk}
-                            href={`/student/learning?skill=${encodeURIComponent(sk)}&jobId=${item.job.id}`}
-                            className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-blue-100"
-                          >
-                            <Sparkles className="h-3 w-3" />
-                            Learn {sk} with AI
-                          </Link>
-                        ))}
-                      </div>
-                    ) : null}
-
-                    <p className="text-[11px] text-slate-400">
-                      {c.explanation.disclaimer}
-                    </p>
-                  </div>
+                      </summary>
+                      <div className="mt-3">{matchBreakdown}</div>
+                    </details>
+                  ) : (
+                    matchBreakdown
+                  )}
                 </CardContent>
               </Card>
             );

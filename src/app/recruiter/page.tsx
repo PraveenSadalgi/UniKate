@@ -46,7 +46,7 @@ async function RecruiterOverviewContent() {
       value: data.activeJobsCount,
       hint: `${data.totalVacancies} open seats`,
       icon: Briefcase,
-      color: "bg-[#EAF0F6] text-[#40536B]",
+      color: "bg-[#EAF0F6] text-[#2563EB]",
       href: "/recruiter/jobs",
     },
     {
@@ -54,7 +54,8 @@ async function RecruiterOverviewContent() {
       value: data.totalApplications,
       hint: "Across your open roles",
       icon: Users,
-      color: "bg-[#D8F2E7] text-[#315D4A]",
+      color: "bg-[#D8F2E7] text-[#15803D]",
+      valueColor: "soft-stat-up",
       href: "/recruiter/applications",
     },
     {
@@ -70,24 +71,25 @@ async function RecruiterOverviewContent() {
       value: data.upcomingInterviewsCount,
       hint: `${data.completedInterviewsCount} completed`,
       icon: CalendarDays,
-      color: "bg-[#EDF9A6] text-[#59611D]",
+      color: "bg-[#FCE9DC] text-[#C2410C]",
+      valueColor: "soft-stat-warn",
       href: "/recruiter/interviews",
     },
   ];
 
   return (
-    <div className="space-y-7 rounded-2xl border border-[#E4EBF3] p-4 sm:p-6">
+    <div className="soft-dashboard space-y-7 rounded-2xl border p-4 sm:p-6">
       <PageHeader
         title={`Welcome back, ${firstName}`}
         description={`${primaryMembership?.company?.name ?? "Your company workspace"} · ${today}`}
       />
 
       <section aria-label="Recruitment overview" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map(({ label, value, hint, icon: Icon, color, href }) => (
+        {metrics.map(({ label, value, hint, icon: Icon, color, valueColor, href }) => (
           <Link
             key={label}
             href={href}
-            className="group rounded-xl border border-[#E6E8EC] bg-white p-4 transition-colors hover:border-[#D4D7DE]"
+            className="soft-surface soft-action group rounded-xl p-4"
           >
             <div className="flex items-start justify-between gap-3">
               <span className="text-xs font-medium text-[#747986]">{label}</span>
@@ -95,7 +97,7 @@ async function RecruiterOverviewContent() {
                 <Icon className="h-[17px] w-[17px]" />
               </span>
             </div>
-            <p className="mt-4 text-[29px] font-semibold leading-none tracking-tight text-[#12131A]">
+            <p className={`mt-4 text-[29px] font-semibold leading-none tracking-tight text-[#12131A] ${valueColor ?? ""}`}>
               {value}
             </p>
             <p className="mt-2 flex items-center justify-between text-[11px] text-[#8A909E]">
@@ -107,7 +109,7 @@ async function RecruiterOverviewContent() {
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">
-        <Card>
+        <Card className="soft-surface">
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div>
               <CardTitle>Active campus recruitment</CardTitle>
@@ -153,7 +155,7 @@ async function RecruiterOverviewContent() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="soft-surface">
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div>
               <CardTitle>Interview queue</CardTitle>
@@ -166,7 +168,7 @@ async function RecruiterOverviewContent() {
             </span>
           </CardHeader>
           <CardContent>
-            <div className="rounded-xl bg-[#F7F8FA] p-4">
+            <div className="soft-well rounded-xl p-4">
               <div className="flex items-end justify-between gap-3">
                 <span>
                   <span className="block text-xs text-[#747986]">Scheduled and in progress</span>
@@ -182,13 +184,13 @@ async function RecruiterOverviewContent() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Link
                 href="/recruiter/interviews"
-                className="flex items-center justify-between rounded-xl border border-[#E6E8EC] px-3 py-3 text-xs font-medium text-[#5B616E] transition-colors hover:bg-[#F7F8FA]"
+                className="soft-action flex items-center justify-between rounded-xl px-3 py-3 text-xs font-medium text-[#5B616E]"
               >
                 Interview schedule <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/recruiter/queue"
-                className="flex items-center justify-between rounded-xl border border-[#E6E8EC] px-3 py-3 text-xs font-medium text-[#5B616E] transition-colors hover:bg-[#F7F8FA]"
+                className="soft-action flex items-center justify-between rounded-xl px-3 py-3 text-xs font-medium text-[#5B616E]"
               >
                 Live queue <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -197,7 +199,7 @@ async function RecruiterOverviewContent() {
         </Card>
       </section>
 
-      <div className="flex gap-3 rounded-2xl border border-[#F0D8DA] bg-[#F8DADD]/60 p-4 sm:p-5">
+      <div             className="flex gap-3 rounded-2xl border border-[#F0D8DA] bg-[#F8DADD]/60 p-4 sm:p-5">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F8DADD] text-[#89565B]">
           <ShieldAlert className="h-[18px] w-[18px]" />
         </span>
@@ -216,7 +218,7 @@ async function RecruiterOverviewContent() {
       </div>
 
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)]">
-        <Card>
+        <Card className="soft-surface">
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <div>
               <CardTitle>Recent candidate activity</CardTitle>
@@ -265,7 +267,7 @@ async function RecruiterOverviewContent() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="soft-surface">
           <CardHeader>
             <CardTitle>Candidate pipeline</CardTitle>
             <CardDescription className="mt-1">

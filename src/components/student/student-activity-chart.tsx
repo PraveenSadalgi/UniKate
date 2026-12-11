@@ -65,7 +65,7 @@ export function StudentActivityChart({
   const hasActivity = chartData.some((point) => point.minutes > 0);
 
   return (
-    <Card>
+    <Card className="soft-surface">
       <CardHeader className="flex flex-row items-start justify-between gap-4">
         <div>
           <CardTitle>Learning activity</CardTitle>
@@ -73,16 +73,16 @@ export function StudentActivityChart({
             Minutes from your recent lessons
           </CardDescription>
         </div>
-        <div className="flex shrink-0 rounded-full bg-[#F7F8FA] p-1" aria-label="Activity timeframe">
+        <div className="soft-well flex shrink-0 rounded-full p-1" aria-label="Activity timeframe">
           {([7, 30] as const).map((days) => (
             <button
               key={days}
               type="button"
               onClick={() => setRange(days)}
               aria-pressed={range === days}
-              className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
+              className={`soft-focus rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors duration-250 ${
                 range === days
-                  ? "bg-white text-[#12131A] shadow-sm"
+                  ? "soft-surface text-[#12131A]"
                   : "text-[#747986] hover:text-[#12131A]"
               }`}
             >
@@ -123,7 +123,7 @@ export function StudentActivityChart({
                   fontSize: 12,
                 }}
               />
-              <Bar dataKey="minutes" fill="#B8AAEF" radius={[5, 5, 0, 0]} maxBarSize={28} />
+              <Bar dataKey="minutes" fill="#2563EB" radius={[5, 5, 0, 0]} maxBarSize={28} />
             </BarChart>
           </ResponsiveContainer>
         </div>
