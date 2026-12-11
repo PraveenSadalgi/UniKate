@@ -322,7 +322,15 @@ async def run_worker_loop(cfg: WorkerConfig, run_once: bool = False) -> None:
     worker_id = f"{socket.gethostname()}"
 
     while True:
-        claimed = claim_next_queued_request(sb, worker_id)
+        try:
+            claimed = claim_next_queued_request(sb, worker_id)
+        except Exception as exc:  # noqa: BLE001
+            print(f"Worker poll error (retrying in {cfg.poll_interval_seconds}s): {exc}", flush=True)
+            if run_once:
+                raise
+            await asyncio.sleep(cfg.poll_interval_seconds)
+            continue
+
         if claimed:
             await process_learning_request(sb, cfg, claimed)
             if run_once:

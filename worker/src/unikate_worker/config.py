@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import os
+import re
 
 
 @dataclass(frozen=True)
@@ -18,7 +19,11 @@ class WorkerConfig:
     @classmethod
     def from_env(cls) -> "WorkerConfig":
         """Load worker configuration from environment variables."""
-        supabase_url = os.environ.get("SUPABASE_URL", "").strip()
+        raw_url = (
+            os.environ.get("SUPABASE_URL", "").strip()
+            or os.environ.get("NEXT_PUBLIC_SUPABASE_URL", "").strip()
+        )
+        supabase_url = re.sub(r"/rest/v1/?$", "", raw_url).rstrip("/")
         service_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
         gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
         poll_raw = os.environ.get("WORKER_POLL_INTERVAL_SECONDS", "5").strip()
