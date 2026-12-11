@@ -92,7 +92,6 @@ export function PortalShell({
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isRecruiter = portalLabel === "Recruiter Portal";
   const profileHref = isRecruiter ? "/recruiter/settings" : "/student/profile";
-  const firstName = userName.trim().split(/\s+/)[0] || "there";
   const initials = userName
     .trim()
     .split(/\s+/)
@@ -226,9 +225,8 @@ export function PortalShell({
       </div>
 
       <div className="border-t border-white/10 p-4">
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          <Badge className="border-0 bg-white/10 text-[#E4E5EA]">{roleBadge}</Badge>
-          {verificationBadge ? (
+        {verificationBadge ? (
+          <div className="mb-3 flex flex-wrap gap-1.5">
             <Badge
               className={cn(
                 "border-0",
@@ -239,14 +237,14 @@ export function PortalShell({
             >
               {verificationBadge}
             </Badge>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
         <form action={signOutAction}>
           <button
             type="submit"
-            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#A7A9B4] transition-colors hover:bg-white/10 hover:text-white"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-[#FCA5A5] transition-colors hover:bg-red-500/10 hover:text-white"
           >
-            <LogOut className="h-3.5 w-3.5" />
+            <LogOut className="h-3.5 w-3.5 text-[#F87171]" />
             Sign out
           </button>
         </form>
@@ -271,8 +269,8 @@ export function PortalShell({
       ) : null}
 
       <div className="flex min-h-screen min-w-0 flex-col lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-[#E6E8EC] bg-white/95 px-4 backdrop-blur sm:px-7">
-          <div className="flex min-w-0 items-center gap-3">
+        <header className="flex h-16 items-center justify-between border-b border-[#E6E8EC] bg-[#FAFCFF] px-4 sm:px-7">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -282,13 +280,9 @@ export function PortalShell({
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#12131A]">{workspaceTitle}</p>
-              <p className="hidden text-[11px] text-[#8A909E] sm:block">{portalLabel}</p>
-            </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href={notificationsHref}
               aria-label={`Notifications${unreadNotifications > 0 ? `, ${unreadNotifications} unread` : ""}`}
@@ -301,10 +295,18 @@ export function PortalShell({
             </Link>
             <Link
               href={profileHref}
-              aria-label={`Open ${firstName}'s profile`}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E0DBFA] text-[11px] font-bold text-[#47406D] transition-opacity hover:opacity-80"
+              className="group flex min-w-0 max-w-[220px] items-center gap-3 rounded-xl border border-[#E6E8EC] bg-[#F2F6FC] px-3 py-1.5 transition-colors hover:bg-[#EAF1FA] sm:max-w-[280px]"
             >
-              {initials}
+              <span className="min-w-0 text-right">
+                <span className="block truncate text-sm font-semibold text-[#12131A]">{workspaceTitle}</span>
+                <span className="hidden text-[11px] text-[#5B616E] sm:block">{portalLabel}</span>
+              </span>
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FC] text-[11px] font-bold text-[#303B55] transition-opacity group-hover:opacity-80"
+              >
+                {initials}
+              </span>
             </Link>
           </div>
         </header>

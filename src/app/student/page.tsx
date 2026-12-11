@@ -43,7 +43,7 @@ async function StudentOverviewContent() {
       <section aria-label="Quick actions" className="grid gap-3 md:grid-cols-3">
         <Link
           href="/student/learning"
-          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-white p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F8FAFF] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F6FF]"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <Sparkles className="h-[18px] w-[18px]" />
@@ -60,7 +60,7 @@ async function StudentOverviewContent() {
         </Link>
         <Link
           href="/student/jobs"
-          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-white p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F8FAFF] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F6FF]"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <Briefcase className="h-[18px] w-[18px]" />
@@ -77,7 +77,7 @@ async function StudentOverviewContent() {
         </Link>
         <Link
           href="/student/vault"
-          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-white p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F8FAFF] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F6FF]"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <FolderLock className="h-[18px] w-[18px]" />

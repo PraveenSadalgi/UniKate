@@ -144,11 +144,11 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
   }
 
   const tabs: Array<{ key: TabKey; label: string; activeClass: string }> = [
-    { key: "academic", label: "Academic & Personal", activeClass: "bg-[#DCE8FC] text-[#243B5E]" },
-    { key: "skills", label: "Education & Skills", activeClass: "bg-[#D8F2E7] text-[#214C36]" },
-    { key: "experience", label: "Projects & Internships", activeClass: "bg-[#FCE9DC] text-[#7A3210]" },
-    { key: "awards", label: "Certifications & Awards", activeClass: "bg-[#E0DBFA] text-[#40355F]" },
-    { key: "passport", label: "Digital Career Passport", activeClass: "bg-[#DDF3EE] text-[#1E5147]" },
+    { key: "academic", label: "Academic & Personal", activeClass: "bg-[#EAF1FF] text-[#294574]" },
+    { key: "skills", label: "Education & Skills", activeClass: "bg-[#EDF7F0] text-[#2C573A]" },
+    { key: "experience", label: "Projects & Internships", activeClass: "bg-[#FFF3EA] text-[#7A431F]" },
+    { key: "awards", label: "Certifications & Awards", activeClass: "bg-[#F1EFFB] text-[#484066]" },
+    { key: "passport", label: "Digital Career Passport", activeClass: "bg-[#EBF6F4] text-[#28564D]" },
   ];
 
   return (
@@ -171,7 +171,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
       />
 
       {/* Profile Header & Avatar + Completion */}
-      <Card>
+      <Card className="border-[#E3EAF5] bg-[#FAFCFF]">
         <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#EFF6FF] text-lg font-bold text-[#2563EB]">
@@ -209,7 +209,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
             </div>
           </div>
 
-          <div className="w-full max-w-xs space-y-1.5">
+          <div className="w-full max-w-xs space-y-1.5 rounded-xl border border-[#E8EDF5] bg-white p-3">
             <div className="flex justify-between text-xs font-semibold">
               <span className="text-slate-600">Profile completion</span>
               <span className="text-[#2563EB]">
@@ -222,7 +222,11 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
       </Card>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div
+        role="group"
+        aria-label="Profile sections"
+        className="flex flex-wrap gap-2 rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-1.5"
+      >
         {tabs.map((tab) => (
           <button
             key={tab.key}
@@ -232,7 +236,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
             className={`rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors ${
               activeTab === tab.key
                 ? `${tab.activeClass} border-transparent`
-                : "border-[#E6E8EC] bg-white text-[#5B616E] hover:bg-[#F7F8FA]"
+                : "border-transparent bg-transparent text-[#5B616E] hover:bg-white"
             }`}
           >
             {tab.label}
