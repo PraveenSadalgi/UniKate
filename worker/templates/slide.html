@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1280px;
+      height: 720px;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: #F8FAFC;
+      color: #0F172A;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 56px;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      color: #0F172A;
+    }
+    .brand-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: #2563EB;
+    }
+    .pill {
+      background: #EFF6FF;
+      color: #2563EB;
+      border: 1px solid #BFDBFE;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 22px;
+      padding: 20px 0;
+    }
+    h1 {
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bullets li {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 5px solid #2563EB;
+      border-radius: 10px;
+      padding: 16px 22px;
+      font-size: 22px;
+      line-height: 1.4;
+      color: #1E293B;
+    }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .flow-node {
+      background: #FFFFFF;
+      border: 2px solid #2563EB;
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 20px;
+      font-weight: 600;
+      color: #0F172A;
+      min-width: 170px;
+      text-align: center;
+    }
+    .flow-arrow {
+      font-size: 26px;
+      font-weight: 700;
+      color: #2563EB;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .compare-col {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .compare-col h2 {
+      font-size: 24px;
+      color: #2563EB;
+      margin-bottom: 14px;
+    }
+    .compare-col ul {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 20px;
+    }
+    pre.code-box {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 24px;
+      border-radius: 12px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 20px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow: hidden;
+    }
+    .example-box {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 20px;
+      color: #1E3A8A;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #E2E8F0;
+      padding-top: 14px;
+      font-size: 15px;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>UniKate Learning Studio · {{ lesson_title }}</span>
+    </div>
+    <div class="pill">{{ scene.visual_type | replace("_", " ") }}</div>
+  </div>
+
+  <div class="content">
+    <h1>{{ scene.heading }}</h1>
+
+    {% if scene.visual_type == "comparison" and scene.comparison_left_title %}
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h2>{{ scene.comparison_left_title }}</h2>
+          <ul>
+            {% for pt in scene.comparison_left_points %}
+              <li>{{ pt }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h2>{{ scene.comparison_right_title or "Comparison" }}</h2>
+          <ul>
+            {% for pt in scene.comparison_right_points %}
+              <li>{{ pt }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% elif scene.visual_type in ["flowchart", "steps", "algorithm"] and scene.flow_steps %}
+      <div class="flow-row">
+        {% for step in scene.flow_steps %}
+          <div class="flow-node">{{ loop.index }}. {{ step }}</div>
+          {% if not loop.last %}
+            <span class="flow-arrow">&rarr;</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if scene.code_snippet %}
+      <pre class="code-box">{{ scene.code_snippet }}</pre>
+    {% endif %}
+
+    {% if scene.bullet_points %}
+      <ul class="bullets">
+        {% for pt in scene.bullet_points %}
+          <li>{{ pt }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if scene.example_text %}
+      <div class="example-box">
+        <strong>Example:</strong> {{ scene.example_text }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="footer">
+    <span>Scene {{ scene.scene_number }} of {{ total_scenes }}</span>
+    <span>{% if scene.page_reference %}Source: {{ scene.page_reference }} · {% endif %}AI-generated educational lesson</span>
+  </div>
+</body>
+</html>
