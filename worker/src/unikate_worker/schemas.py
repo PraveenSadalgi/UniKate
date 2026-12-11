@@ -55,39 +55,3 @@ class StructuredLessonPlan(BaseModel):
     key_concepts: list[str] = Field(..., min_length=1, max_length=10)
     scenes: list[LessonScene] = Field(..., min_length=3, max_length=12)
     quiz_questions: list[GeneratedQuizQuestion] = Field(..., min_length=3, max_length=6)
-
-
-# Unconstrained schema classes for Gemini response_schema compilation (avoids
-# FSM "too many states for serving" 400 errors), followed by strict local
-# validation via StructuredLessonPlan.model_validate().
-class GeminiSceneSchema(BaseModel):
-    scene_number: int
-    visual_type: VisualType
-    heading: str
-    narration_script: str
-    bullet_points: list[str] = Field(default_factory=list)
-    example_text: str | None = None
-    code_snippet: str | None = None
-    flow_steps: list[str] = Field(default_factory=list)
-    comparison_left_title: str | None = None
-    comparison_left_points: list[str] = Field(default_factory=list)
-    comparison_right_title: str | None = None
-    comparison_right_points: list[str] = Field(default_factory=list)
-    page_reference: str | None = None
-
-
-class GeminiQuizQuestionSchema(BaseModel):
-    prompt: str
-    options: list[str]
-    correct_option_index: int
-    explanation: str
-
-
-class GeminiLessonPlanSchema(BaseModel):
-    title: str
-    topic: str
-    summary: str
-    learning_objectives: list[str]
-    key_concepts: list[str]
-    scenes: list[GeminiSceneSchema]
-    quiz_questions: list[GeminiQuizQuestionSchema]

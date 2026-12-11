@@ -122,7 +122,12 @@ export function AiLearningStudio({
           void refreshBundle();
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          // Polling interval below handles active status updates if WebSocket is unavailable
+          void supabase.removeChannel(channel);
+        }
+      });
 
     return () => {
       void supabase.removeChannel(channel);

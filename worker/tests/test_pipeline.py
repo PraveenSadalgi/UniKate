@@ -4,13 +4,13 @@ from pathlib import Path
 import pymupdf
 import pytest
 
-from unikate_worker.lesson_generator import _sanitize_untrusted_source
-from unikate_worker.pdf_extractor import extract_pdf_text
-from unikate_worker.schemas import (
-    GeminiLessonPlanSchema,
-    LessonScene,
-    StructuredLessonPlan,
+from unikate_worker.lesson_generator import (
+    _normalize_lesson_payload,
+    _sanitize_untrusted_source,
+    _strip_json_fences,
 )
+from unikate_worker.pdf_extractor import extract_pdf_text
+from unikate_worker.schemas import LessonScene, StructuredLessonPlan
 from unikate_worker.slide_renderer import render_slide_html
 from unikate_worker.video_composer import build_webvtt_subtitles, format_vtt_timestamp
 
@@ -118,7 +118,12 @@ def test_prompt_injection_sanitization() -> None:
     assert "[redacted]" in cleaned
 
 
-def test_gemini_schema_has_no_heavy_bounds() -> None:
-    schema_text = str(GeminiLessonPlanSchema.model_json_schema())
-    for forbidden in ("minLength", "maxLength", "minItems", "maxItems", "minimum", "maximum"):
-        assert forbidden not in schema_text
+def test_lesson_payload_normalization_and_fence_stripping() -> None:
+    fenced = '```json\n{"title":"Binary Search","topic":"Algorithms","summary":"Divide and conquer search in sorted arrays.","learning_objectives":["Understand O(log n)"],"key_concepts":["Midpoint"],"scenes":[{"visual_type":"unknown_type","heading":"Intro","narration_script":"Binary search halves the sorted search interval on every step.","bullet_points":null,"flow_steps":null},{"heading":"Step 2","narration_script":"Compare the target against the middle element cleanly."},{"heading":"Summary","narration_script":"Binary search runs in logarithmic worst-case time."}],"quiz_questions":[{"prompt":"Question 1?","options":["A","B","C","D"],"correct_option_index":0,"explanation":"Option A is right."},{"prompt":"Question 2?","options":["A","B","C","D"],"correct_option_index":1,"explanation":"Option B is right."},{"prompt":"Question 3?","options":["A","B","C","D"],"correct_option_index":2,"explanation":"Option C is right."}]}\n```'
+    import json
+
+    parsed = json.loads(_strip_json_fences(fenced))
+    plan = StructuredLessonPlan.model_validate(_normalize_lesson_payload(parsed))
+    assert len(plan.scenes) == 3
+    assert plan.scenes[0].visual_type == "concept_illustration"
+    assert plan.scenes[0].bullet_points == []
