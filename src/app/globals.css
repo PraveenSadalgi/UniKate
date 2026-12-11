@@ -8,16 +8,6 @@
   --primary-light: #EFF6FF;
   --success: #10B981;
   --border: #E2E8F0;
-  --soft-bg: #F0F4F8;
-  --soft-shadow: #D1D9E6;
-  --soft-light: #FFFFFF;
-  --soft-blue: #2563EB;
-  --soft-green: #22C55E;
-  --soft-orange: #EA580C;
-  --soft-green-text: #15803D;
-  --soft-orange-text: #C2410C;
-  --soft-text: #1F2937;
-  --soft-muted: #4B5563;
 }
 
 @theme inline {
@@ -33,112 +23,15 @@ body {
   font-family: var(--font-sans);
 }
 
-.soft-dashboard {
-  color: var(--soft-text);
-  background: var(--soft-bg);
-  border-color: rgb(209 217 230 / 70%);
-  box-shadow:
-    -4px -4px 12px rgb(255 255 255 / 85%),
-    5px 5px 14px rgb(209 217 230 / 70%);
-}
-
-.soft-dashboard .soft-surface {
-  border: 1px solid rgb(209 217 230 / 55%);
-  background: var(--soft-bg);
-  box-shadow:
-    -4px -4px 12px rgb(255 255 255 / 92%),
-    5px 5px 12px rgb(209 217 230 / 72%);
-  transition:
-    box-shadow 250ms ease,
-    transform 250ms ease,
-    border-color 250ms ease;
-}
-
-.soft-dashboard a.soft-surface:hover {
-  transform: translateY(-1px);
-  border-color: rgb(37 99 235 / 28%);
-  box-shadow:
-    -6px -6px 14px rgb(255 255 255 / 96%),
-    6px 6px 14px rgb(209 217 230 / 82%);
-}
-
-.soft-dashboard a.soft-surface:active {
-  transform: none;
-  box-shadow:
-    inset -3px -3px 8px rgb(255 255 255 / 90%),
-    inset 3px 3px 8px rgb(209 217 230 / 82%);
-}
-
-.soft-dashboard .soft-well {
-  border: 1px solid rgb(209 217 230 / 34%);
-  background: var(--soft-bg);
-  box-shadow:
-    inset -3px -3px 8px rgb(255 255 255 / 90%),
-    inset 3px 3px 8px rgb(209 217 230 / 80%);
-}
-
-.soft-dashboard .soft-action {
-  border: 1px solid rgb(209 217 230 / 62%);
-  box-shadow:
-    -4px -4px 10px rgb(255 255 255 / 90%),
-    4px 4px 10px rgb(209 217 230 / 78%);
-  transition:
-    box-shadow 250ms ease,
-    transform 250ms ease,
-    border-color 250ms ease;
-}
-
-.soft-dashboard .soft-action:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    -6px -6px 14px rgb(255 255 255 / 95%),
-    6px 6px 14px rgb(209 217 230 / 82%);
-}
-
-.soft-dashboard .soft-action:active {
-  transform: none;
-  box-shadow:
-    inset -3px -3px 8px rgb(255 255 255 / 90%),
-    inset 3px 3px 8px rgb(209 217 230 / 82%);
-}
-
-.soft-dashboard .soft-meter {
-  background: var(--soft-bg);
-  box-shadow:
-    inset 2px 2px 4px rgb(209 217 230 / 85%),
-    inset -2px -2px 4px rgb(255 255 255 / 90%);
-}
-
-.soft-dashboard .soft-meter-fill {
-  background: var(--soft-green);
-}
-
-.soft-dashboard .soft-focus:focus-visible,
-.soft-dashboard a:focus-visible,
-.soft-dashboard button:focus-visible {
-  outline: 3px solid var(--soft-blue);
-  outline-offset: 3px;
-}
-
-.soft-dashboard [class~="text-[#8A909E]"],
-.soft-dashboard [class~="text-[#747986]"],
-.soft-dashboard [class~="text-slate-500"],
-.soft-dashboard [class~="text-slate-600"] {
-  color: var(--soft-muted);
-}
-
-.soft-dashboard .soft-stat-up {
-  color: var(--soft-green-text);
-}
-
-.soft-dashboard .soft-stat-warn {
-  color: var(--soft-orange-text);
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .soft-dashboard *,
-  .soft-dashboard *::before,
-  .soft-dashboard *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;

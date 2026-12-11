@@ -34,7 +34,7 @@ async function StudentOverviewContent() {
   const latestLesson = data.recentVideos[0];
 
   return (
-    <div className="soft-dashboard space-y-7 rounded-2xl border p-4 sm:p-6">
+    <div className="space-y-7">
       <PageHeader
         title={`Welcome back, ${firstName}`}
         description={`Your next opportunity starts here. ${today}.`}
@@ -43,51 +43,51 @@ async function StudentOverviewContent() {
       <section aria-label="Quick actions" className="grid gap-3 md:grid-cols-3">
         <Link
           href="/student/learning"
-          className="soft-action group flex min-h-36 flex-col justify-between rounded-2xl bg-[#E0DBFA] p-5 transition-colors hover:bg-[#D8D1F6]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-white p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 text-[#50477C]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <Sparkles className="h-[18px] w-[18px]" />
           </span>
           <span>
-            <span className="flex items-center justify-between text-[15px] font-semibold text-[#302B49]">
+            <span className="flex items-center justify-between text-[15px] font-semibold text-[#12131A]">
               Learn something new
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
-            <span className="mt-1 block text-xs text-[#5D5874]">
+            <span className="mt-1 block text-xs text-[#5B616E]">
               Turn a topic or class notes into a lesson.
             </span>
           </span>
         </Link>
         <Link
           href="/student/jobs"
-          className="soft-action group flex min-h-36 flex-col justify-between rounded-2xl bg-[#EAF0F6] p-5 transition-colors hover:bg-[#DDE7F1]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-white p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 text-[#40536B]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <Briefcase className="h-[18px] w-[18px]" />
           </span>
           <span>
-            <span className="flex items-center justify-between text-[15px] font-semibold text-[#2F3D50]">
+            <span className="flex items-center justify-between text-[15px] font-semibold text-[#12131A]">
               Find your next opportunity
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
-            <span className="mt-1 block text-xs text-[#5C6878]">
+            <span className="mt-1 block text-xs text-[#5B616E]">
               Explore open roles from campus employers.
             </span>
           </span>
         </Link>
         <Link
           href="/student/vault"
-          className="soft-action group flex min-h-36 flex-col justify-between rounded-2xl bg-[#EDF9A6] p-5 transition-colors hover:bg-[#E4F28F]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-white p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 text-[#59611D]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
             <FolderLock className="h-[18px] w-[18px]" />
           </span>
           <span>
-            <span className="flex items-center justify-between text-[15px] font-semibold text-[#373B19]">
+            <span className="flex items-center justify-between text-[15px] font-semibold text-[#12131A]">
               Keep credentials ready
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </span>
-            <span className="mt-1 block text-xs text-[#5B6036]">
+            <span className="mt-1 block text-xs text-[#5B616E]">
               Securely organize your verified documents.
             </span>
           </span>
@@ -97,7 +97,7 @@ async function StudentOverviewContent() {
       <section aria-label="Workspace status" className="grid gap-3 sm:grid-cols-3">
         <Link
           href="/student/learning"
-          className="soft-surface flex min-w-0 items-center gap-3 rounded-xl p-4 transition-colors"
+          className="flex min-w-0 items-center gap-3 rounded-xl border border-[#E6E8EC] bg-white p-4 transition-colors hover:bg-[#F7F8FA]"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F2EFFD] text-[#61558C]">
             <BookOpen className="h-[18px] w-[18px]" />
@@ -112,7 +112,7 @@ async function StudentOverviewContent() {
         </Link>
         <Link
           href="/student/vault"
-          className="soft-surface flex items-center gap-3 rounded-xl p-4 transition-colors"
+          className="flex items-center gap-3 rounded-xl border border-[#E6E8EC] bg-white p-4 transition-colors hover:bg-[#F7F8FA]"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF7F0] text-[#47765F]">
             <FolderLock className="h-[18px] w-[18px]" />
@@ -127,7 +127,7 @@ async function StudentOverviewContent() {
         </Link>
         <Link
           href="/student/applications"
-          className="soft-surface flex items-center gap-3 rounded-xl p-4 transition-colors"
+          className="flex items-center gap-3 rounded-xl border border-[#E6E8EC] bg-white p-4 transition-colors hover:bg-[#F7F8FA]"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF3FC] text-[#506B98]">
             <FileCheck2 className="h-[18px] w-[18px]" />
@@ -145,7 +145,7 @@ async function StudentOverviewContent() {
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.8fr)]">
         <StudentActivityChart lessons={data.recentVideos} asOf={new Date().toISOString()} />
 
-        <Card className="soft-surface">
+        <Card>
           <CardHeader>
             <div className="flex items-center justify-between gap-3">
               <div>
@@ -160,8 +160,8 @@ async function StudentOverviewContent() {
             </div>
           </CardHeader>
           <CardContent className="space-y-4">
-            <Progress value={data.profileCompletion} label="Profile completion" soft />
-            <div className="soft-well rounded-xl p-4">
+            <Progress value={data.profileCompletion} label="Profile completion" />
+            <div className="rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-[#5B616E]">
                 <Video className="h-4 w-4 text-[#73708C]" />
                 Upcoming interviews
@@ -205,7 +205,7 @@ async function StudentOverviewContent() {
       </section>
 
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(280px,0.8fr)]">
-        <Card className="soft-surface">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <div>
               <CardTitle>Opportunities to explore</CardTitle>
@@ -257,7 +257,7 @@ async function StudentOverviewContent() {
           </CardContent>
         </Card>
 
-        <Card className="soft-surface">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <div>
               <CardTitle>Recent updates</CardTitle>
@@ -268,7 +268,7 @@ async function StudentOverviewContent() {
             <Link
               href="/student/notifications"
               aria-label="View all notifications"
-              className="soft-focus rounded-full p-2 text-[#747986] transition-colors hover:bg-[#F7F8FA] hover:text-[#12131A]"
+              className="rounded-full p-2 text-[#747986] transition-colors hover:bg-[#F7F8FA] hover:text-[#12131A]"
             >
               <Bell className="h-4 w-4" />
             </Link>
@@ -298,7 +298,7 @@ async function StudentOverviewContent() {
             {data.recentApplications.length > 0 ? (
               <Link
                 href="/student/applications"
-                className="soft-well mt-5 flex items-center justify-between rounded-xl p-3 text-xs transition-colors hover:bg-[#F0F1F4]"
+                className="mt-5 flex items-center justify-between rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-3 text-xs transition-colors hover:bg-[#F1F2F4]"
               >
                 <span className="flex min-w-0 items-center gap-2">
                   <FileCheck2 className="h-4 w-4 shrink-0 text-[#68738A]" />
@@ -313,7 +313,7 @@ async function StudentOverviewContent() {
             ) : (
               <Link
                 href="/student/jobs"
-                className="soft-well mt-5 flex items-center justify-between rounded-xl p-3 text-xs font-medium text-[#5B616E] hover:bg-[#F0F1F4]"
+                className="mt-5 flex items-center justify-between rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-3 text-xs font-medium text-[#5B616E] transition-colors hover:bg-[#F1F2F4]"
               >
                 <span className="flex items-center gap-2">
                   <Briefcase className="h-4 w-4" /> Start your first application

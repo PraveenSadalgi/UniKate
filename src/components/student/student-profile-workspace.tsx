@@ -143,16 +143,16 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
     });
   }
 
-  const tabs: Array<{ key: TabKey; label: string }> = [
-    { key: "academic", label: "Academic & Personal" },
-    { key: "skills", label: "Education & Skills" },
-    { key: "experience", label: "Projects & Internships" },
-    { key: "awards", label: "Certifications & Awards" },
-    { key: "passport", label: "Digital Career Passport" },
+  const tabs: Array<{ key: TabKey; label: string; activeClass: string }> = [
+    { key: "academic", label: "Academic & Personal", activeClass: "bg-[#DCE8FC] text-[#243B5E]" },
+    { key: "skills", label: "Education & Skills", activeClass: "bg-[#D8F2E7] text-[#214C36]" },
+    { key: "experience", label: "Projects & Internships", activeClass: "bg-[#FCE9DC] text-[#7A3210]" },
+    { key: "awards", label: "Certifications & Awards", activeClass: "bg-[#E0DBFA] text-[#40355F]" },
+    { key: "passport", label: "Digital Career Passport", activeClass: "bg-[#DDF3EE] text-[#1E5147]" },
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="student-profile-workspace space-y-6">
       <PageHeader
         title="My Academic & Professional Profile"
         description="Maintain your verified academic record, technical capabilities, projects, and Digital Career Passport."
@@ -222,16 +222,17 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
       </Card>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E2E8F0] pb-3">
+      <div className="flex flex-wrap gap-2">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             type="button"
             onClick={() => setActiveTab(tab.key)}
-            className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+            aria-pressed={activeTab === tab.key}
+            className={`rounded-xl border px-3.5 py-2 text-sm font-semibold transition-colors ${
               activeTab === tab.key
-                ? "bg-[#2563EB] text-white"
-                : "bg-white text-slate-600 border border-[#E2E8F0] hover:bg-slate-50"
+                ? `${tab.activeClass} border-transparent`
+                : "border-[#E6E8EC] bg-white text-[#5B616E] hover:bg-[#F7F8FA]"
             }`}
           >
             {tab.label}

@@ -55,7 +55,6 @@ async function RecruiterOverviewContent() {
       hint: "Across your open roles",
       icon: Users,
       color: "bg-[#D8F2E7] text-[#15803D]",
-      valueColor: "soft-stat-up",
       href: "/recruiter/applications",
     },
     {
@@ -72,24 +71,23 @@ async function RecruiterOverviewContent() {
       hint: `${data.completedInterviewsCount} completed`,
       icon: CalendarDays,
       color: "bg-[#FCE9DC] text-[#C2410C]",
-      valueColor: "soft-stat-warn",
       href: "/recruiter/interviews",
     },
   ];
 
   return (
-    <div className="soft-dashboard space-y-7 rounded-2xl border p-4 sm:p-6">
+    <div className="space-y-7">
       <PageHeader
         title={`Welcome back, ${firstName}`}
         description={`${primaryMembership?.company?.name ?? "Your company workspace"} · ${today}`}
       />
 
       <section aria-label="Recruitment overview" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map(({ label, value, hint, icon: Icon, color, valueColor, href }) => (
+        {metrics.map(({ label, value, hint, icon: Icon, color, href }) => (
           <Link
             key={label}
             href={href}
-            className="soft-surface soft-action group rounded-xl p-4"
+            className="group rounded-xl border border-[#E6E8EC] bg-white p-4 transition-colors hover:border-[#CBD5E1] hover:bg-[#F7F8FA]"
           >
             <div className="flex items-start justify-between gap-3">
               <span className="text-xs font-medium text-[#747986]">{label}</span>
@@ -97,7 +95,7 @@ async function RecruiterOverviewContent() {
                 <Icon className="h-[17px] w-[17px]" />
               </span>
             </div>
-            <p className={`mt-4 text-[29px] font-semibold leading-none tracking-tight text-[#12131A] ${valueColor ?? ""}`}>
+            <p className="mt-4 text-[29px] font-semibold leading-none tracking-tight text-[#12131A]">
               {value}
             </p>
             <p className="mt-2 flex items-center justify-between text-[11px] text-[#8A909E]">
@@ -109,7 +107,7 @@ async function RecruiterOverviewContent() {
       </section>
 
       <section className="grid gap-4 lg:grid-cols-2">
-        <Card className="soft-surface">
+        <Card>
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div>
               <CardTitle>Active campus recruitment</CardTitle>
@@ -155,7 +153,7 @@ async function RecruiterOverviewContent() {
           </CardContent>
         </Card>
 
-        <Card className="soft-surface">
+        <Card>
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div>
               <CardTitle>Interview queue</CardTitle>
@@ -168,7 +166,7 @@ async function RecruiterOverviewContent() {
             </span>
           </CardHeader>
           <CardContent>
-            <div className="soft-well rounded-xl p-4">
+            <div className="rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-4">
               <div className="flex items-end justify-between gap-3">
                 <span>
                   <span className="block text-xs text-[#747986]">Scheduled and in progress</span>
@@ -184,13 +182,13 @@ async function RecruiterOverviewContent() {
             <div className="mt-4 grid grid-cols-2 gap-3">
               <Link
                 href="/recruiter/interviews"
-                className="soft-action flex items-center justify-between rounded-xl px-3 py-3 text-xs font-medium text-[#5B616E]"
+                className="flex items-center justify-between rounded-xl border border-[#E6E8EC] bg-white px-3 py-3 text-xs font-medium text-[#5B616E] transition-colors hover:bg-[#F7F8FA]"
               >
                 Interview schedule <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/recruiter/queue"
-                className="soft-action flex items-center justify-between rounded-xl px-3 py-3 text-xs font-medium text-[#5B616E]"
+                className="flex items-center justify-between rounded-xl border border-[#E6E8EC] bg-white px-3 py-3 text-xs font-medium text-[#5B616E] transition-colors hover:bg-[#F7F8FA]"
               >
                 Live queue <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -218,7 +216,7 @@ async function RecruiterOverviewContent() {
       </div>
 
       <section className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(300px,0.9fr)]">
-        <Card className="soft-surface">
+        <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-3">
             <div>
               <CardTitle>Recent candidate activity</CardTitle>
@@ -267,7 +265,7 @@ async function RecruiterOverviewContent() {
           </CardContent>
         </Card>
 
-        <Card className="soft-surface">
+        <Card>
           <CardHeader>
             <CardTitle>Candidate pipeline</CardTitle>
             <CardDescription className="mt-1">
