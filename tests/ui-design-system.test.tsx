@@ -87,4 +87,55 @@ describe("Phase 4 UI design system & portal layouts", () => {
       "/student/vault"
     );
   });
+
+  it("does not render a student/recruiter role switch or theme selector", () => {
+    render(
+      <PortalShell
+        portalLabel="Student Portal"
+        workspaceTitle="Aarav Sharma"
+        userName="Aarav Sharma"
+        userEmail="aarav@college.edu"
+        roleBadge="Student"
+        unreadNotifications={0}
+        notificationsHref="/student/notifications"
+        navItems={STUDENT_NAV_ITEMS}
+      >
+        <div>Student Workspace</div>
+      </PortalShell>
+    );
+
+    expect(screen.queryByRole("navigation", { name: "Switch portal" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: "Theme" })).not.toBeInTheDocument();
+  });
+
+  it("shows recruiter shortcuts and opens an accessible mobile drawer", () => {
+    render(
+      <PortalShell
+        portalLabel="Recruiter Portal"
+        workspaceTitle="UniKate"
+        userName="Aarav Sharma"
+        userEmail="aarav@company.edu"
+        roleBadge="Recruiter"
+        unreadNotifications={0}
+        notificationsHref="/recruiter/notifications"
+        navItems={RECRUITER_NAV_ITEMS}
+      >
+        <div>Recruiter Workspace</div>
+      </PortalShell>
+    );
+
+    expect(screen.getByRole("link", { name: "Create a campus drive" })).toHaveAttribute(
+      "href",
+      "/recruiter/jobs"
+    );
+    expect(screen.getByRole("link", { name: "Review candidates" })).toHaveAttribute(
+      "href",
+      "/recruiter/candidates"
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation menu" }));
+    expect(screen.getByRole("dialog", { name: "Portal navigation" })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: "Close navigation" })[0]);
+    expect(screen.queryByRole("dialog", { name: "Portal navigation" })).not.toBeInTheDocument();
+  });
 });

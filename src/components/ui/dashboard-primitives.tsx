@@ -16,11 +16,11 @@ export function PageHeader({
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+        <h1 className="text-[27px] font-semibold leading-tight tracking-tight text-[#12131A]">
           {title}
         </h1>
         {description ? (
-          <p className="mt-1 text-sm text-slate-600">{description}</p>
+          <p className="mt-1.5 max-w-2xl text-[13px] leading-5 text-[#5B616E]">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
@@ -44,9 +44,9 @@ export function StatCard({
   href?: string;
 }) {
   const iconColors = {
-    blue: "bg-[#EFF6FF] text-[#2563EB]",
-    green: "bg-emerald-50 text-[#10B981]",
-    navy: "bg-slate-100 text-[#0F172A]",
+    blue: "bg-[#DCE8FC] text-[#40536B]",
+    green: "bg-[#D8F2E7] text-[#315D4A]",
+    navy: "bg-[#E0DBFA] text-[#47406D]",
   }[accent];
 
   const inner = (
@@ -56,7 +56,7 @@ export function StatCard({
           <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
             {label}
           </p>
-          <p className="text-2xl font-bold text-[#0F172A]">{value}</p>
+          <p className="text-[29px] font-semibold leading-none tracking-tight text-[#12131A]">{value}</p>
           {hint ? <p className="text-xs text-slate-500">{hint}</p> : null}
         </div>
         <span
