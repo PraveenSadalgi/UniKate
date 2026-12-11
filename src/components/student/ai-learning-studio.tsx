@@ -174,7 +174,7 @@ export function AiLearningStudio({
       } else {
         setFeedback({
           ok: true,
-          msg: "Generation request queued! Run the Python video worker (`python -m unikate_worker.main`) to process queued requests.",
+          msg: "Generation request queued! The video worker will pick it up and stream live progress shortly.",
         });
         setPdfFile(null);
         await refreshBundle();

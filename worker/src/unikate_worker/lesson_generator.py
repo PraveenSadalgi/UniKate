@@ -5,7 +5,7 @@ import re
 from google import genai
 from google.genai import types
 
-from unikate_worker.schemas import StructuredLessonPlan
+from unikate_worker.schemas import GeminiLessonPlanSchema, StructuredLessonPlan
 
 
 def _sanitize_untrusted_source(text: str) -> str:
@@ -63,7 +63,7 @@ def generate_structured_lesson(
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    response_schema=StructuredLessonPlan,
+                    response_schema=GeminiLessonPlanSchema,
                     temperature=0.4,
                 ),
             )
