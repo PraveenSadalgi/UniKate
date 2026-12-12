@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/form-primitives";
 
 async function StudentNotificationsContent() {
   const ctx = await requirePortalAccess("student");
-  return <NotificationsFeed userId={ctx.userId} />;
+  return <NotificationsFeed userId={ctx.userId} fallbackHref="/student" />;
 }
 
 export default function StudentNotificationsPage() {

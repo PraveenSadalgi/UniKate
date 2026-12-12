@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import {
   Bookmark,
   BookmarkCheck,
+  Bot,
   Briefcase,
   CheckCircle2,
   Compass,
@@ -17,6 +18,7 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import { MockInterviewModal } from "@/components/student/mock-interview-modal";
 import type { RecommendedJobView } from "@/lib/data/student-jobs";
 import type { DocumentRow } from "@/types/database";
 import { Badge } from "@/components/ui/badge";
@@ -45,25 +47,65 @@ export function StudentJobsWorkspace({
   const [workplaceFilter, setWorkplaceFilter] = useState("all");
   const [eligibleOnly, setEligibleOnly] = useState(false);
 
-  // Apply modal state
+  // Apply & Mock Interview modal state
+  const [uploadedDocs, setUploadedDocs] = useState<DocumentRow[]>([]);
+  const vaultDocs = useMemo(() => {
+    const seen = new Set<string>();
+    return [...uploadedDocs, ...vaultDocuments].filter((doc) => {
+      if (seen.has(doc.id)) return false;
+      seen.add(doc.id);
+      return true;
+    });
+  }, [uploadedDocs, vaultDocuments]);
+
   const [applyingJob, setApplyingJob] = useState<RecommendedJobView | null>(null);
+  const [mockInterviewJob, setMockInterviewJob] = useState<RecommendedJobView | null>(null);
   const [selectedResumeId, setSelectedResumeId] = useState<string>(
-    () => vaultDocuments.find((d) => d.category === "resume")?.id ?? ""
+    () => vaultDocuments.find((d) => d.category === "resume")?.id ?? vaultDocuments[0]?.id ?? ""
   );
   const [supportingDocIds, setSupportingDocIds] = useState<Record<string, boolean>>({});
   const [coverLetter, setCoverLetter] = useState("");
   const [newResumeFile, setNewResumeFile] = useState<File | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [modalError, setModalError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
 
   const resumes = useMemo(
-    () => vaultDocuments.filter((d) => d.category === "resume"),
-    [vaultDocuments]
+    () => vaultDocs.filter((d) => d.category === "resume"),
+    [vaultDocs]
+  );
+  const otherSelectableResumeDocs = useMemo(
+    () =>
+      vaultDocs.filter(
+        (d) =>
+          d.category !== "resume" &&
+          (d.mime_type === "application/pdf" || d.mime_type.includes("word"))
+      ),
+    [vaultDocs]
   );
   const supportingDocs = useMemo(
-    () => vaultDocuments.filter((d) => d.category !== "resume"),
-    [vaultDocuments]
+    () => vaultDocs.filter((d) => d.id !== selectedResumeId),
+    [vaultDocs, selectedResumeId]
   );
+
+  function openApplyModal(item: RecommendedJobView) {
+    const defaultResume =
+      vaultDocs.find((d) => d.category === "resume")?.id ??
+      otherSelectableResumeDocs[0]?.id ??
+      "";
+    const defaultSupporting: Record<string, boolean> = {};
+    for (const doc of vaultDocs) {
+      if (doc.id !== defaultResume) {
+        defaultSupporting[doc.id] = true;
+      }
+    }
+    setSelectedResumeId(defaultResume);
+    setSupportingDocIds(defaultSupporting);
+    setNewResumeFile(null);
+    setCoverLetter("");
+    setModalError(null);
+    setApplyingJob(item);
+  }
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -111,8 +153,26 @@ export function StudentJobsWorkspace({
   async function handleSubmitApplication(e: React.FormEvent) {
     e.preventDefault();
     if (!applyingJob) return;
-    setSubmitting(true);
+
+    setModalError(null);
     setFeedback(null);
+
+    if (!selectedResumeId && !newResumeFile) {
+      setModalError(
+        "Please select a pre-stored resume from your Academic Vault or upload a resume file."
+      );
+      return;
+    }
+
+    const trimmedCoverLetter = coverLetter.trim();
+    if (trimmedCoverLetter.length < 10) {
+      setModalError(
+        "Please write a cover letter (at least 10 characters) explaining your fit for this role."
+      );
+      return;
+    }
+
+    setSubmitting(true);
 
     try {
       let finalResumeId: string | null = selectedResumeId || null;
@@ -128,18 +188,17 @@ export function StudentJobsWorkspace({
           error?: string;
         };
         if (!upRes.ok || !upJson.document) {
-          setFeedback({
-            ok: false,
-            msg: upJson.error ?? "Resume upload failed.",
-          });
+          setModalError(upJson.error ?? "Resume upload failed.");
           setSubmitting(false);
           return;
         }
         finalResumeId = upJson.document.id;
+        setUploadedDocs((prev) => [upJson.document!, ...prev]);
+        setSelectedResumeId(upJson.document.id);
       }
 
       const chosenSupporting = Object.entries(supportingDocIds)
-        .filter(([, checked]) => checked)
+        .filter(([id, checked]) => checked && id !== finalResumeId)
         .map(([id]) => id);
 
       const res = await fetch("/api/student/applications", {
@@ -149,12 +208,12 @@ export function StudentJobsWorkspace({
           jobId: applyingJob.job.id,
           resumeDocumentId: finalResumeId,
           supportingDocumentIds: chosenSupporting,
-          coverLetter,
+          coverLetter: trimmedCoverLetter,
         }),
       });
       const json = (await res.json()) as { error?: string };
       if (!res.ok) {
-        setFeedback({ ok: false, msg: json.error ?? "Application failed." });
+        setModalError(json.error ?? "Application failed.");
       } else {
         setJobs((prev) =>
           prev.map((j) =>
@@ -166,6 +225,7 @@ export function StudentJobsWorkspace({
         setApplyingJob(null);
         setCoverLetter("");
         setNewResumeFile(null);
+        setModalError(null);
         setFeedback({
           ok: true,
           msg: `Application submitted for ${applyingJob.job.title}.`,
@@ -343,6 +403,16 @@ export function StudentJobsWorkspace({
                           type="button"
                           size="sm"
                           variant="outline"
+                          onClick={() => setMockInterviewJob(item)}
+                        >
+                          <Bot className="h-3.5 w-3.5 text-[#2563EB]" />
+                          Practice Mock Interview
+                        </Button>
+
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="outline"
                           onClick={() => handleToggleSave(item.job.id, item.isSaved)}
                         >
                           {item.isSaved ? (
@@ -367,7 +437,7 @@ export function StudentJobsWorkspace({
                             type="button"
                             size="sm"
                             disabled={!c.isEligible}
-                            onClick={() => setApplyingJob(item)}
+                            onClick={() => openApplyModal(item)}
                           >
                             Apply Now
                           </Button>
@@ -411,20 +481,32 @@ export function StudentJobsWorkspace({
                     ) : null}
 
                     {c.missingSkills.length > 0 ? (
-                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="font-medium text-amber-800">
-                          Missing skills:
-                        </span>
-                        {c.missingSkills.map((sk) => (
-                          <Link
-                            key={sk}
-                            href={`/student/learning?skill=${encodeURIComponent(sk)}&jobId=${item.job.id}`}
-                            className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-blue-100"
-                          >
-                            <Sparkles className="h-3 w-3" />
-                            Learn {sk} with AI
-                          </Link>
-                        ))}
+                      <div className="mt-2 rounded-lg border border-amber-200 bg-amber-50/70 p-3 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold text-amber-900">
+                            Skill-Gap Learning Path ({c.missingSkills.length} topic
+                            {c.missingSkills.length === 1 ? "" : "s"} to unlock up to +
+                            {Math.max(0, 40 - c.technicalSkillScore)} skill pts)
+                          </span>
+                          <span className="text-[11px] text-amber-800">
+                            Learn &amp; quiz each gap in AI Studio
+                          </span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          {c.missingSkills.map((sk, idx) => (
+                            <Link
+                              key={sk}
+                              href={`/student/learning?skill=${encodeURIComponent(sk)}&jobId=${item.job.id}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-white px-2.5 py-1 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-[#EFF6FF]"
+                            >
+                              <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-blue-100 text-[10px] font-bold text-[#2563EB]">
+                                {idx + 1}
+                              </span>
+                              <Sparkles className="h-3 w-3" />
+                              Learn {sk}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     ) : null}
 
@@ -460,20 +542,48 @@ export function StudentJobsWorkspace({
             </div>
 
             <form onSubmit={handleSubmitApplication} className="mt-4 space-y-4">
+              {modalError ? (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+                >
+                  {modalError}
+                </div>
+              ) : null}
+
               <div className="space-y-1.5">
-                <Label htmlFor="resumeSelect">Select resume from Academic Vault</Label>
+                <Label htmlFor="resumeSelect">
+                  Select resume from Academic Vault <span className="text-red-500">*</span>
+                </Label>
                 <select
                   id="resumeSelect"
                   value={selectedResumeId}
                   onChange={(e) => setSelectedResumeId(e.target.value)}
                   className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm"
                 >
-                  <option value="">No existing resume selected</option>
-                  {resumes.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.title} ({r.file_name})
-                    </option>
-                  ))}
+                  <option value="">
+                    {resumes.length === 0 && otherSelectableResumeDocs.length === 0
+                      ? "No pre-stored resume found — upload one below"
+                      : "Choose a pre-stored document..."}
+                  </option>
+                  {resumes.length > 0 ? (
+                    <optgroup label="Resumes in Academic Vault">
+                      {resumes.map((r) => (
+                        <option key={r.id} value={r.id}>
+                          {r.title} ({r.file_name})
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : null}
+                  {otherSelectableResumeDocs.length > 0 ? (
+                    <optgroup label="Other Pre-Stored Vault Documents (PDF / DOCX)">
+                      {otherSelectableResumeDocs.map((d) => (
+                        <option key={d.id} value={d.id}>
+                          {d.title} ({d.file_name})
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : null}
                 </select>
               </div>
 
@@ -490,7 +600,34 @@ export function StudentJobsWorkspace({
 
               {supportingDocs.length > 0 ? (
                 <div className="space-y-1.5">
-                  <Label>Grant access to supporting documents (optional)</Label>
+                  <div className="flex items-center justify-between gap-2">
+                    <Label>
+                      Pre-stored Vault supporting documents ({" "}
+                      {
+                        supportingDocs.filter((d) => Boolean(supportingDocIds[d.id]))
+                          .length
+                      }
+                      /{supportingDocs.length} selected)
+                    </Label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const allSelected = supportingDocs.every((d) =>
+                          Boolean(supportingDocIds[d.id])
+                        );
+                        const next: Record<string, boolean> = {};
+                        for (const d of supportingDocs) {
+                          next[d.id] = !allSelected;
+                        }
+                        setSupportingDocIds(next);
+                      }}
+                      className="text-xs font-semibold text-[#2563EB] hover:underline"
+                    >
+                      {supportingDocs.every((d) => Boolean(supportingDocIds[d.id]))
+                        ? "Clear all"
+                        : "Select all"}
+                    </button>
+                  </div>
                   <div className="max-h-36 space-y-1.5 overflow-y-auto rounded-lg border border-[#E2E8F0] p-2.5">
                     {supportingDocs.map((doc) => (
                       <label
@@ -508,7 +645,10 @@ export function StudentJobsWorkspace({
                           }
                           className="accent-[#2563EB]"
                         />
-                        <span>{doc.title}</span>
+                        <span>
+                          {doc.title}{" "}
+                          <span className="text-slate-400">({doc.category.replace(/_/g, " ")})</span>
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -516,12 +656,16 @@ export function StudentJobsWorkspace({
               ) : null}
 
               <div className="space-y-1.5">
-                <Label htmlFor="coverLetter">Cover letter (optional)</Label>
+                <Label htmlFor="coverLetter">
+                  Cover letter <span className="text-red-500">*</span>
+                </Label>
                 <Textarea
                   id="coverLetter"
+                  required
+                  minLength={10}
                   value={coverLetter}
                   onChange={(e) => setCoverLetter(e.target.value)}
-                  placeholder="Share why you are excited about this role and highlight relevant projects..."
+                  placeholder="Share why you are excited about this role and highlight relevant projects (min 10 characters)..."
                 />
               </div>
 
@@ -548,6 +692,15 @@ export function StudentJobsWorkspace({
             </form>
           </div>
         </div>
+      ) : null}
+
+      {mockInterviewJob ? (
+        <MockInterviewModal
+          jobId={mockInterviewJob.job.id}
+          jobTitle={mockInterviewJob.job.title}
+          companyName={mockInterviewJob.company.name}
+          onClose={() => setMockInterviewJob(null)}
+        />
       ) : null}
     </div>
   );

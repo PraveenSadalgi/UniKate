@@ -42,7 +42,6 @@ export const STUDENT_NAV_ITEMS: PortalNavItem[] = [
 export const RECRUITER_NAV_ITEMS: PortalNavItem[] = [
   { href: "/recruiter", label: "Overview", icon: "layout-dashboard", exact: true },
   { href: "/recruiter/company", label: "Company Profile", icon: "building-2" },
-  { href: "/recruiter/team", label: "Team Members", icon: "users" },
   { href: "/recruiter/jobs", label: "Job Postings", icon: "briefcase" },
   { href: "/recruiter/candidates", label: "Candidates", icon: "user-check" },
   { href: "/recruiter/applications", label: "Applications", icon: "clipboard-list" },

@@ -1,17 +1,10 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { getAuthContext } from "@/lib/auth/session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { buildStudentMatchingInput } from "@/lib/data/student-jobs";
 import { evaluateJobCompatibility } from "@/lib/matching/compatibility";
-
-const applySchema = z.object({
-  jobId: z.string().uuid(),
-  resumeDocumentId: z.string().uuid().nullable().optional(),
-  supportingDocumentIds: z.array(z.string().uuid()).max(10).default([]),
-  coverLetter: z.string().trim().max(4000).optional().default(""),
-});
+import { jobApplicationSchema } from "@/lib/validation/student";
 
 export async function POST(request: Request) {
   const ctx = await getAuthContext();
@@ -20,7 +13,7 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
-  const parsed = applySchema.safeParse(body);
+  const parsed = jobApplicationSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message ?? "Invalid application payload." },

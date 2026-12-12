@@ -7,6 +7,7 @@ import {
   Briefcase,
   CheckCircle2,
   ExternalLink,
+  FileDown,
   FolderGit2,
   Globe,
   GraduationCap,
@@ -16,6 +17,8 @@ import {
   Trash2,
   Upload,
 } from "lucide-react";
+import { StudentAiProfileAssistant } from "@/components/student/student-ai-profile-assistant";
+import { PassportShareTools } from "@/components/student/passport-share-tools";
 import {
   addAchievementAction,
   addCertificationAction,
@@ -57,6 +60,7 @@ type TabKey = "academic" | "skills" | "experience" | "awards" | "passport";
 
 export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) {
   const [activeTab, setActiveTab] = useState<TabKey>("academic");
+  const [formRevision, setFormRevision] = useState(0);
   const [avatarUrl, setAvatarUrl] = useState(data.profile.avatar_url ?? "");
   const [avatarStatus, setAvatarStatus] = useState("");
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
@@ -157,17 +161,31 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
         title="My Academic & Professional Profile"
         description="Maintain your verified academic record, technical capabilities, projects, and Digital Career Passport."
         actions={
-          sp?.passport_public && sp?.passport_slug ? (
+          <div className="flex flex-wrap items-center gap-2">
             <Link
-              href={`/passport/${sp.passport_slug}`}
-              target="_blank"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#2563EB] hover:bg-slate-50"
+              href="/student/profile/resume"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] hover:bg-slate-50"
             >
-              <ExternalLink className="h-4 w-4" />
-              View Public Passport
+              <FileDown className="h-4 w-4 text-[#2563EB]" />
+              ATS Resume (PDF)
             </Link>
-          ) : null
+            {sp?.passport_public && sp?.passport_slug ? (
+              <Link
+                href={`/passport/${sp.passport_slug}`}
+                target="_blank"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#2563EB] hover:bg-slate-50"
+              >
+                <ExternalLink className="h-4 w-4" />
+                View Public Passport
+              </Link>
+            ) : null}
+          </div>
         }
+      />
+
+      <StudentAiProfileAssistant
+        initialData={data}
+        onSaved={() => setFormRevision((n) => n + 1)}
       />
 
       {/* Profile Header & Avatar + Completion */}
@@ -240,6 +258,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
       </div>
 
       {/* Tab 1: Core Academic & Personal */}
+      <div key={`profile-tabs-${formRevision}`} className="space-y-6">
       {activeTab === "academic" ? (
         <Card>
           <CardHeader>
@@ -897,10 +916,24 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
                   </Link>
                 ) : null}
               </div>
+
+              <div className="border-t border-[#E2E8F0] pt-4 space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Quick Share &amp; Export
+                </p>
+                <PassportShareTools
+                  slug={sp?.passport_public ? sp?.passport_slug : null}
+                  fullName={data.profile.full_name || "UniKate Student"}
+                  headline={sp?.headline}
+                  topSkills={data.skills.map((s) => s.skill_name)}
+                  resumeHref="/student/profile/resume"
+                />
+              </div>
             </form>
           </CardContent>
         </Card>
       ) : null}
+      </div>
     </div>
   );
 }

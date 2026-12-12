@@ -30,6 +30,7 @@ import {
   INTEGRITY_EVENT_GUIDANCE,
   INTEGRITY_EVENT_LABELS,
   RECOMMENDATION_LABELS,
+  type IntegrityEnforcementAction,
 } from "@/lib/validation/integrity";
 import { useWebRtcInterview } from "@/lib/webrtc/use-webrtc-interview";
 import { useIntegrityMonitor } from "@/lib/integrity/use-integrity-monitor";
@@ -116,6 +117,11 @@ export function InterviewRoomClient({
 
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [sessionActionBusy, setSessionActionBusy] = useState(false);
+  const [enforcementAction, setEnforcementAction] =
+    useState<IntegrityEnforcementAction>("none");
+  const [enforcementMessage, setEnforcementMessage] = useState<string | null>(
+    null
+  );
 
   const localVideoRef = useRef<HTMLVideoElement | null>(null);
   const remoteVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -134,20 +140,25 @@ export function InterviewRoomClient({
     participantRole === "student" &&
     isJoined &&
     sessionStatus === "in_progress" &&
-    Boolean(consent?.monitoring_consented);
+    Boolean(consent?.monitoring_consented) &&
+    enforcementAction !== "kick";
 
   const monitor = useIntegrityMonitor({
     sessionId: session.id,
     enabled: monitoringActive,
     localVideoRef,
     cameraEnabled: webrtc.cameraEnabled,
+    micEnabled: webrtc.micEnabled,
     unexpectedCameraDrop: webrtc.unexpectedCameraDrop,
     unexpectedMicDrop: webrtc.unexpectedMicDrop,
     connectionState: webrtc.connectionState,
-    onEventLogged: (ev) => {
-      setEvents((prev) =>
-        prev.some((existing) => existing.id === ev.id) ? prev : [...prev, ev]
-      );
+    onEnforcementUpdate: (update) => {
+      setEnforcementAction(update.action);
+      setEnforcementMessage(update.message);
+      if (update.action === "kick") {
+        setSessionStatus("completed");
+        void webrtc.leaveRoom();
+      }
     },
   });
 
@@ -173,7 +184,7 @@ export function InterviewRoomClient({
     return () => window.clearInterval(interval);
   }, [isJoined]);
 
-  // Realtime sync for session status, consent updates, and integrity events
+  // Realtime sync + 4s polling fallback for session status, consent updates, and integrity events
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
     const channel = supabase
@@ -200,6 +211,7 @@ export function InterviewRoomClient({
           filter: `session_id=eq.${session.id}`,
         },
         (payload) => {
+          if (participantRole !== "interviewer") return;
           const row = payload.new as IntegrityEventItem | undefined;
           if (!row?.id) return;
           setEvents((prev) =>
@@ -220,12 +232,53 @@ export function InterviewRoomClient({
           if (row?.id) setConsent(row);
         }
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") {
+          void supabase.removeChannel(channel);
+        }
+      });
+
+    const pollTimer = window.setInterval(async () => {
+      try {
+        const res = await fetch(`/api/interviews/${session.id}/integrity-events`);
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          sessionStatus?: InterviewStatus;
+          events?: IntegrityEventItem[];
+          enforcementAction?: IntegrityEnforcementAction;
+          enforcementMessage?: string | null;
+        };
+        if (json.sessionStatus) {
+          setSessionStatus(json.sessionStatus);
+        }
+        if (participantRole === "student" && json.enforcementAction) {
+          setEnforcementAction(json.enforcementAction);
+          setEnforcementMessage(json.enforcementMessage ?? null);
+        }
+        if (participantRole === "interviewer" && Array.isArray(json.events)) {
+          setEvents(json.events);
+        }
+      } catch {
+        // Ignore transient polling hiccups
+      }
+    }, 4000);
 
     return () => {
+      window.clearInterval(pollTimer);
       void supabase.removeChannel(channel);
     };
-  }, [session.id]);
+  }, [participantRole, session.id]);
+
+  const { leaveRoom } = webrtc;
+  useEffect(() => {
+    if (
+      participantRole === "student" &&
+      enforcementAction === "kick" &&
+      isJoined
+    ) {
+      void leaveRoom();
+    }
+  }, [enforcementAction, isJoined, leaveRoom, participantRole]);
 
   async function handleSaveConsent(e: React.FormEvent) {
     e.preventDefault();
@@ -333,6 +386,7 @@ export function InterviewRoomClient({
   const canStudentJoin =
     participantRole === "interviewer" ||
     (Boolean(consent) &&
+      enforcementAction !== "kick" &&
       ["in_progress", "up_next", "waiting", "checked_in"].includes(
         sessionStatus
       ));
@@ -512,6 +566,39 @@ export function InterviewRoomClient({
                 </form>
               </CardContent>
             </Card>
+          )}
+
+          {participantRole === "student" && enforcementAction === "warn" && enforcementMessage && (
+            <div
+              role="alert"
+              className="flex items-start gap-2.5 rounded-xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950 shadow-xs"
+            >
+              <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+              <p>{enforcementMessage}</p>
+            </div>
+          )}
+
+          {participantRole === "student" && enforcementAction === "kick" && (
+            <div
+              role="alert"
+              className="flex flex-col gap-3 rounded-xl border-2 border-red-400 bg-red-50 px-5 py-4 text-sm text-red-900 shadow-xs"
+            >
+              <div className="flex items-start gap-2.5 font-semibold">
+                <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+                <p>
+                  {enforcementMessage ||
+                    "You have been removed from the interview meeting after 3 recorded integrity violations."}
+                </p>
+              </div>
+              <div>
+                <Link
+                  href="/student/interviews"
+                  className="inline-flex items-center rounded-lg bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-700"
+                >
+                  Return to My Interviews
+                </Link>
+              </div>
+            </div>
           )}
 
           {/* Video Stage */}
@@ -715,70 +802,101 @@ export function InterviewRoomClient({
           )}
         </div>
 
-        {/* Right: Integrity Timeline & Evaluation */}
+        {/* Right: Integrity Timeline (Interviewer Only) & Evaluation */}
         <div className="space-y-4 lg:col-span-4">
-          {/* Integrity Event Timeline */}
-          <Card>
-            <CardHeader className="pb-2">
-              <CardTitle className="flex items-center justify-between text-base">
-                <span className="flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-[#2563EB]" />
-                  Integrity Event Timeline
-                </span>
-                <Badge variant="neutral">{events.length} logged</Badge>
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] p-2.5 text-[11px] text-[#1E3A8A]">
-                <strong>Flag, not reject:</strong> Observable events provide session context only and never serve as standalone proof or automated rejection.
-              </div>
-
-              {consent && (
-                <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-xs">
-                  <p className="font-semibold text-[#0F172A]">
-                    Candidate Consent:{" "}
-                    {consent.monitoring_consented ? "Granted" : "Opted Out"}
-                  </p>
-                  {consent.accommodation_requested && (
-                    <p className="mt-1 text-amber-800">
-                      Accommodation requested:{" "}
-                      {consent.accommodation_notes || "Yes"}
-                    </p>
-                  )}
+          {participantRole === "interviewer" ? (
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center justify-between text-base">
+                  <span className="flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 text-[#2563EB]" />
+                    Integrity Event Timeline
+                  </span>
+                  <Badge variant="neutral">{events.length} logged</Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] p-2.5 text-[11px] text-[#1E3A8A]">
+                  <strong>Flag, not reject:</strong> Observable events provide session context only and never serve as standalone proof or automated rejection.
                 </div>
-              )}
 
-              {events.length === 0 ? (
-                <p className="py-4 text-center text-xs text-slate-500">
-                  No integrity observations recorded for this session.
-                </p>
-              ) : (
-                <ul className="max-h-72 space-y-2 overflow-y-auto pr-1">
-                  {events.map((ev) => (
-                    <li
-                      key={ev.id}
-                      className="rounded-lg border border-[#E2E8F0] bg-white p-2.5 text-xs"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-[#0F172A]">
-                          {INTEGRITY_EVENT_LABELS[ev.event_type]}
-                        </span>
-                        <span className="text-[11px] text-slate-500">
-                          {new Date(ev.occurred_at).toLocaleTimeString()}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] text-slate-500">
-                        {INTEGRITY_EVENT_GUIDANCE[ev.event_type]}
-                        {ev.duration_seconds
-                          ? ` (Observed ~${ev.duration_seconds}s)`
-                          : ""}
+                {consent && (
+                  <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-xs">
+                    <p className="font-semibold text-[#0F172A]">
+                      Candidate Consent:{" "}
+                      {consent.monitoring_consented ? "Granted" : "Opted Out"}
+                    </p>
+                    {consent.accommodation_requested && (
+                      <p className="mt-1 text-amber-800">
+                        Accommodation requested:{" "}
+                        {consent.accommodation_notes || "Yes"}
                       </p>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </CardContent>
-          </Card>
+                    )}
+                  </div>
+                )}
+
+                {events.length === 0 ? (
+                  <p className="py-4 text-center text-xs text-slate-500">
+                    No integrity observations recorded for this session.
+                  </p>
+                ) : (
+                  <ul className="max-h-72 space-y-2 overflow-y-auto pr-1">
+                    {events.map((ev) => (
+                      <li
+                        key={ev.id}
+                        className="rounded-lg border border-[#E2E8F0] bg-white p-2.5 text-xs"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-[#0F172A]">
+                            {INTEGRITY_EVENT_LABELS[ev.event_type]}
+                          </span>
+                          <span className="text-[11px] text-slate-500">
+                            {new Date(ev.occurred_at).toLocaleTimeString()}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] text-slate-500">
+                          {INTEGRITY_EVENT_GUIDANCE[ev.event_type]}
+                          {ev.duration_seconds
+                            ? ` (Observed ~${ev.duration_seconds}s)`
+                            : ""}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+            </Card>
+          ) : (
+            <Card>
+              <CardHeader className="pb-2">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
+                  Session Privacy &amp; Status
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2 text-xs text-slate-600">
+                <p>
+                  Audio and video are <strong>not</strong> recorded by default.
+                </p>
+                <p>
+                  Status:{" "}
+                  <strong className="text-[#0F172A]">
+                    {consent
+                      ? consent.monitoring_consented
+                        ? "Consent saved (monitoring active when In Progress)"
+                        : "Monitoring opted out"
+                      : "Pending consent selection"}
+                  </strong>
+                </p>
+                {consent?.accommodation_requested && (
+                  <p className="text-amber-800">
+                    Accommodation noted:{" "}
+                    {consent.accommodation_notes || "Requested"}
+                  </p>
+                )}
+              </CardContent>
+            </Card>
+          )}
 
           {/* Interviewer Evaluation Form OR Student Feedback View */}
           {participantRole === "interviewer" ? (

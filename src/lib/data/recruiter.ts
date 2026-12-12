@@ -111,7 +111,7 @@ export async function loadCompanyTeamData(companyId: string): Promise<{
   const [membersRes, invitesRes] = await Promise.all([
     supabase
       .from("company_members")
-      .select("id, user_id, role, is_active, joined_at, profile:profiles(full_name, email)")
+      .select("id, user_id, role, is_active, joined_at")
       .eq("company_id", companyId)
       .order("joined_at", { ascending: true }),
     supabase
@@ -121,16 +121,37 @@ export async function loadCompanyTeamData(companyId: string): Promise<{
       .order("created_at", { ascending: false }),
   ]);
 
-  const members: CompanyTeamMemberView[] = (membersRes.data ?? []).map((m) => {
-    const prof = Array.isArray(m.profile) ? m.profile[0] : m.profile;
+  const memberRows = membersRes.data ?? [];
+  const memberUserIds = Array.from(
+    new Set(memberRows.map((m) => m.user_id as string))
+  );
+  const memberProfilesRes =
+    memberUserIds.length > 0
+      ? await supabase
+          .from("profiles")
+          .select("id, full_name, email")
+          .in("id", memberUserIds)
+      : { data: [] };
+  const memberProfileMap = new Map(
+    (memberProfilesRes.data ?? []).map((p) => [
+      p.id as string,
+      {
+        fullName: (p.full_name as string) || "Recruiter",
+        email: (p.email as string) || "",
+      },
+    ])
+  );
+
+  const members: CompanyTeamMemberView[] = memberRows.map((m) => {
+    const prof = memberProfileMap.get(m.user_id as string);
     return {
       id: m.id as string,
       user_id: m.user_id as string,
       role: m.role as CompanyRole,
       is_active: m.is_active as boolean,
       joined_at: m.joined_at as string,
-      fullName: (prof as { full_name?: string } | null)?.full_name || "Team Member",
-      email: (prof as { email?: string } | null)?.email || "",
+      fullName: prof?.fullName ?? "Recruiter",
+      email: prof?.email ?? "",
     };
   });
 

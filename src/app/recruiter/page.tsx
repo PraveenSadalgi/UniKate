@@ -155,8 +155,8 @@ async function RecruiterOverviewContent() {
                 icon={Users}
                 title="No candidate submissions yet"
                 description="Once students apply to your published jobs, applications and compatibility breakdowns appear here."
-                actionLabel="Manage Team & Workspace"
-                actionHref="/recruiter/team"
+                actionLabel="Schedule Interviews"
+                actionHref="/recruiter/interviews"
               />
             ) : (
               <ul className="space-y-2.5">

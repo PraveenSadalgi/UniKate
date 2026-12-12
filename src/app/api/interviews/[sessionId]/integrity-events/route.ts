@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { getAuthContext } from "@/lib/auth/session";
 import { isAuthorizedSessionParticipant } from "@/lib/data/interview-room";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { integrityEventSchema } from "@/lib/validation/integrity";
+import {
+  evaluateIntegrityStrikePolicy,
+  integrityEventSchema,
+} from "@/lib/validation/integrity";
 
 export async function GET(
   _request: Request,
@@ -17,7 +21,7 @@ export async function GET(
   const supabase = await createSupabaseServerClient();
   const { data: session } = await supabase
     .from("interview_sessions")
-    .select("id, company_id, student_id, primary_interviewer_id")
+    .select("id, company_id, student_id, primary_interviewer_id, status")
     .eq("id", sessionId)
     .maybeSingle();
 
@@ -35,6 +39,24 @@ export async function GET(
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
 
+  if (role !== "interviewer") {
+    const { count } = await supabase
+      .from("integrity_events")
+      .select("id", { count: "exact", head: true })
+      .eq("session_id", sessionId);
+
+    const strikeCount = count ?? 0;
+    const enforcement = evaluateIntegrityStrikePolicy(strikeCount);
+
+    return NextResponse.json({
+      sessionStatus: session.status,
+      events: [],
+      strikeCount,
+      enforcementAction: enforcement.action,
+      enforcementMessage: enforcement.message,
+    });
+  }
+
   const { data: events, error } = await supabase
     .from("integrity_events")
     .select(
@@ -47,7 +69,16 @@ export async function GET(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
-  return NextResponse.json({ events: events ?? [] });
+  const eventList = events ?? [];
+  const enforcement = evaluateIntegrityStrikePolicy(eventList.length);
+
+  return NextResponse.json({
+    sessionStatus: session.status,
+    events: eventList,
+    strikeCount: eventList.length,
+    enforcementAction: enforcement.action,
+    enforcementMessage: enforcement.message,
+  });
 }
 
 export async function POST(
@@ -73,7 +104,7 @@ export async function POST(
   const supabase = await createSupabaseServerClient();
   const { data: session } = await supabase
     .from("interview_sessions")
-    .select("id, student_id, status")
+    .select("id, student_id, primary_interviewer_id, status")
     .eq("id", sessionId)
     .maybeSingle();
 
@@ -120,5 +151,41 @@ export async function POST(
     return NextResponse.json({ error: error.message }, { status: 400 });
   }
 
-  return NextResponse.json({ event }, { status: 201 });
+  const { count } = await supabase
+    .from("integrity_events")
+    .select("id", { count: "exact", head: true })
+    .eq("session_id", sessionId);
+
+  const strikeCount = count ?? 1;
+  const enforcement = evaluateIntegrityStrikePolicy(strikeCount);
+
+  if (enforcement.action === "kick") {
+    const admin = createSupabaseAdminClient();
+    await admin
+      .from("interview_sessions")
+      .update({
+        status: "completed",
+        ended_at: new Date().toISOString(),
+      })
+      .eq("id", sessionId)
+      .eq("status", "in_progress");
+
+    await admin.from("notifications").insert({
+      user_id: session.primary_interviewer_id,
+      type: "interview_queue_update",
+      title: "Candidate disconnected after 3 integrity alerts",
+      body: "The interview room ended automatically after 3 recorded integrity violations. Review the Integrity Event Timeline before making a hiring decision.",
+      action_url: `/interview/${sessionId}`,
+    });
+  }
+
+  return NextResponse.json(
+    {
+      event,
+      strikeCount,
+      enforcementAction: enforcement.action,
+      enforcementMessage: enforcement.message,
+    },
+    { status: 201 }
+  );
 }

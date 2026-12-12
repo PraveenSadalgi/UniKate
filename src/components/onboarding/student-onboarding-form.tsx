@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { AlertCircle, ArrowRight, Loader2 } from "lucide-react";
+import { StudentAiProfileAssistant } from "@/components/student/student-ai-profile-assistant";
 import {
   completeStudentOnboardingAction,
   skipStudentOnboardingAction,
@@ -19,6 +20,7 @@ export function StudentOnboardingForm({
   defaultFullName,
   email,
 }: StudentOnboardingFormProps) {
+  const [aiSavedOnce, setAiSavedOnce] = useState(false);
   const [state, formAction, isPending] = useActionState(
     completeStudentOnboardingAction,
     initialState
@@ -26,6 +28,20 @@ export function StudentOnboardingForm({
 
   return (
     <div className="space-y-6">
+      {aiSavedOnce ? (
+        <form action={skipStudentOnboardingAction}>
+          <button
+            type="submit"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700"
+          >
+            🎉 Profile Saved — Continue to Student Portal 🚀
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </form>
+      ) : null}
+
+      <StudentAiProfileAssistant onSaved={() => setAiSavedOnce(true)} />
+
       <form action={formAction} className="space-y-5">
         {state.error ? (
           <div

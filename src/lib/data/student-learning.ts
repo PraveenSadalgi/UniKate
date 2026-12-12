@@ -1,5 +1,9 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import {
+  buildVideoChapters,
+  type VideoChapterView,
+} from "@/lib/learning/chapters";
 import type { DocumentRow, LearningGenerationRequestRow } from "@/types/database";
 
 export interface QuizQuestionPublicView {
@@ -25,6 +29,7 @@ export interface GeneratedVideoView {
   summary: string | null;
   learning_objectives: string[];
   key_concepts: string[];
+  chapters: VideoChapterView[];
   duration_seconds: number;
   thumbnailSignedUrl: string | null;
   created_at: string;
@@ -129,6 +134,10 @@ export async function loadStudentLearningData(
         summary: (v.summary as string | null) ?? null,
         learning_objectives: (v.learning_objectives as string[]) ?? [],
         key_concepts: (v.key_concepts as string[]) ?? [],
+        chapters: buildVideoChapters(
+          v.storyboard_json,
+          Number(v.duration_seconds ?? 0)
+        ),
         duration_seconds: Number(v.duration_seconds ?? 0),
         thumbnailSignedUrl: thumbUrl,
         created_at: v.created_at as string,

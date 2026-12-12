@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
 import {
   createIntegrityTrackerState,
+  DEFAULT_INTEGRITY_RULES,
   evaluateSignalObservation,
+  type IntegrityEnforcementAction,
 } from "@/lib/validation/integrity";
 import type { IntegrityEventItem } from "@/lib/data/interview-room";
 import type { IntegrityEventType } from "@/types/database";
@@ -20,27 +22,34 @@ const DEFAULT_FACE_MODEL_URL =
  * Responsible client-side integrity monitor ("Flag, not reject"):
  * - Requires active student consent + 'in_progress' status.
  * - Uses MediaPipe FaceDetector for face count only (no biometric identity, emotion, or cheating scores).
- * - Observes Page Visibility, unexpected media drops, and WebRTC network disconnections.
+ * - Observes Page Visibility / window focus switches immediately (immune to background timer throttling),
+ *   unexpected or disabled media states, and WebRTC network disconnections.
  */
 export function useIntegrityMonitor(options: {
   sessionId: string;
   enabled: boolean;
   localVideoRef: RefObject<HTMLVideoElement | null>;
   cameraEnabled: boolean;
+  micEnabled: boolean;
   unexpectedCameraDrop: boolean;
   unexpectedMicDrop: boolean;
   connectionState: WebRtcConnectionState;
-  onEventLogged?: (event: IntegrityEventItem) => void;
+  onEnforcementUpdate?: (update: {
+    strikeCount: number;
+    action: IntegrityEnforcementAction;
+    message: string | null;
+  }) => void;
 }) {
   const {
     sessionId,
     enabled,
     localVideoRef,
     cameraEnabled,
+    micEnabled,
     unexpectedCameraDrop,
     unexpectedMicDrop,
     connectionState,
-    onEventLogged,
+    onEnforcementUpdate,
   } = options;
 
   const [runtimeCvStatus, setRuntimeCvStatus] =
@@ -57,10 +66,34 @@ export function useIntegrityMonitor(options: {
     ) => { detections: unknown[] };
     close: () => void;
   } | null>(null);
-  const onEventLoggedRef = useRef(onEventLogged);
+  const onEnforcementUpdateRef = useRef(onEnforcementUpdate);
   useEffect(() => {
-    onEventLoggedRef.current = onEventLogged;
-  }, [onEventLogged]);
+    onEnforcementUpdateRef.current = onEnforcementUpdate;
+  }, [onEnforcementUpdate]);
+
+  // Latest live flags for timer callbacks without resetting tracker state on mic/cam toggles
+  const liveFlagsRef = useRef({
+    cameraEnabled,
+    micEnabled,
+    unexpectedCameraDrop,
+    unexpectedMicDrop,
+    connectionState,
+  });
+  useEffect(() => {
+    liveFlagsRef.current = {
+      cameraEnabled,
+      micEnabled,
+      unexpectedCameraDrop,
+      unexpectedMicDrop,
+      connectionState,
+    };
+  }, [
+    cameraEnabled,
+    micEnabled,
+    unexpectedCameraDrop,
+    unexpectedMicDrop,
+    connectionState,
+  ]);
 
   // Initialize MediaPipe FaceDetector when monitoring is enabled
   useEffect(() => {
@@ -112,11 +145,12 @@ export function useIntegrityMonitor(options: {
 
   const cvStatus: CvMonitorStatus = enabled ? runtimeCvStatus : "idle";
 
-  // Periodic observation loop with persistence & cooldown filtering
+  // Periodic + event-driven observation loop with persistence & cooldown filtering
   useEffect(() => {
     if (!enabled) return;
 
     trackerRef.current = createIntegrityTrackerState();
+    let hiddenTimeoutId: number | null = null;
 
     async function logEvent(
       eventType: IntegrityEventType,
@@ -129,67 +163,148 @@ export function useIntegrityMonitor(options: {
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
+            keepalive: true,
             body: JSON.stringify({ eventType, durationSeconds, metadata }),
           }
         );
         if (!res.ok) return;
-        const json = (await res.json()) as { event?: IntegrityEventItem };
-        if (json.event) {
-          onEventLoggedRef.current?.(json.event);
+        const json = (await res.json()) as {
+          event?: IntegrityEventItem;
+          strikeCount?: number;
+          enforcementAction?: IntegrityEnforcementAction;
+          enforcementMessage?: string | null;
+        };
+        if (json.enforcementAction && typeof json.strikeCount === "number") {
+          onEnforcementUpdateRef.current?.({
+            strikeCount: json.strikeCount,
+            action: json.enforcementAction,
+            message: json.enforcementMessage ?? null,
+          });
         }
       } catch {
         // Ignore transient network errors when reporting diagnostics
       }
     }
 
+    function clearHiddenTimeout() {
+      if (hiddenTimeoutId !== null) {
+        window.clearTimeout(hiddenTimeoutId);
+        hiddenTimeoutId = null;
+      }
+    }
+
+    function checkPageAway(reason: string) {
+      const now = Date.now();
+      const tracker = trackerRef.current;
+      const isAway =
+        document.visibilityState === "hidden" || !document.hasFocus();
+
+      if (isAway) {
+        const res = evaluateSignalObservation(
+          tracker,
+          "page_hidden",
+          true,
+          now
+        );
+        if (res.shouldEmit) {
+          clearHiddenTimeout();
+          void logEvent("page_hidden", res.durationSeconds, {
+            source: reason,
+            visibilityState: document.visibilityState,
+          });
+        } else if (hiddenTimeoutId === null) {
+          hiddenTimeoutId = window.setTimeout(() => {
+            hiddenTimeoutId = null;
+            if (
+              document.visibilityState === "hidden" ||
+              !document.hasFocus()
+            ) {
+              const delayed = evaluateSignalObservation(
+                tracker,
+                "page_hidden",
+                true,
+                Date.now()
+              );
+              if (delayed.shouldEmit) {
+                void logEvent("page_hidden", delayed.durationSeconds, {
+                  source: reason,
+                  visibilityState: document.visibilityState,
+                });
+              }
+            }
+          }, DEFAULT_INTEGRITY_RULES.page_hidden.persistenceMs + 50);
+        }
+      } else {
+        clearHiddenTimeout();
+        // Evaluate elapsed away duration on return BEFORE clearing activeSinceMs
+        // so throttled background tabs still record tab switches accurately.
+        if (tracker.page_hidden.activeSinceMs !== null) {
+          const onReturn = evaluateSignalObservation(
+            tracker,
+            "page_hidden",
+            true,
+            now
+          );
+          if (onReturn.shouldEmit) {
+            void logEvent("page_hidden", onReturn.durationSeconds, {
+              source: `${reason}_return`,
+            });
+          }
+        }
+        evaluateSignalObservation(tracker, "page_hidden", false, now);
+      }
+    }
+
+    const handleVisibilityChange = () => checkPageAway("visibility_change");
+    const handleWindowBlur = () => checkPageAway("window_blur");
+    const handleWindowFocus = () => checkPageAway("window_focus");
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("blur", handleWindowBlur);
+    window.addEventListener("focus", handleWindowFocus);
+
     const timer = window.setInterval(() => {
       const now = Date.now();
       const tracker = trackerRef.current;
+      const flags = liveFlagsRef.current;
 
-      // 1. Page Visibility API check
-      const isHidden = document.visibilityState === "hidden";
-      const hiddenCheck = evaluateSignalObservation(
-        tracker,
-        "page_hidden",
-        isHidden,
-        now
-      );
-      if (hiddenCheck.shouldEmit) {
-        void logEvent("page_hidden", hiddenCheck.durationSeconds, {
-          source: "page_visibility_api",
-        });
-      }
+      // 1. Page Visibility / window focus check
+      checkPageAway("interval");
 
-      // 2. Media stream interruptions
+      // 2. Media stream interruptions (unexpected drop or disabled during active session)
+      const camInterrupted = flags.unexpectedCameraDrop || !flags.cameraEnabled;
       const camCheck = evaluateSignalObservation(
         tracker,
         "camera_interrupted",
-        unexpectedCameraDrop,
+        camInterrupted,
         now
       );
       if (camCheck.shouldEmit) {
         void logEvent("camera_interrupted", camCheck.durationSeconds, {
           source: "media_devices",
+          reason: flags.unexpectedCameraDrop ? "track_ended" : "camera_off",
         });
       }
 
+      const micInterrupted = flags.unexpectedMicDrop || !flags.micEnabled;
       const micCheck = evaluateSignalObservation(
         tracker,
         "microphone_interrupted",
-        unexpectedMicDrop,
+        micInterrupted,
         now
       );
       if (micCheck.shouldEmit) {
         void logEvent("microphone_interrupted", micCheck.durationSeconds, {
           source: "media_devices",
+          reason: flags.unexpectedMicDrop ? "track_ended" : "microphone_muted",
         });
       }
 
       // 3. Network / WebRTC interruption
       const netDown =
         !navigator.onLine ||
-        connectionState === "reconnecting" ||
-        connectionState === "disconnected";
+        flags.connectionState === "reconnecting" ||
+        flags.connectionState === "disconnected";
       const netCheck = evaluateSignalObservation(
         tracker,
         "network_disconnected",
@@ -198,7 +313,7 @@ export function useIntegrityMonitor(options: {
       );
       if (netCheck.shouldEmit) {
         void logEvent("network_disconnected", netCheck.durationSeconds, {
-          connectionState,
+          connectionState: flags.connectionState,
         });
       }
 
@@ -208,8 +323,8 @@ export function useIntegrityMonitor(options: {
       if (
         detector &&
         videoEl &&
-        cameraEnabled &&
-        !unexpectedCameraDrop &&
+        flags.cameraEnabled &&
+        !flags.unexpectedCameraDrop &&
         videoEl.readyState >= 2 &&
         videoEl.videoWidth > 0
       ) {
@@ -250,17 +365,13 @@ export function useIntegrityMonitor(options: {
     }, 1000);
 
     return () => {
+      clearHiddenTimeout();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("blur", handleWindowBlur);
+      window.removeEventListener("focus", handleWindowFocus);
       window.clearInterval(timer);
     };
-  }, [
-    cameraEnabled,
-    connectionState,
-    enabled,
-    localVideoRef,
-    sessionId,
-    unexpectedCameraDrop,
-    unexpectedMicDrop,
-  ]);
+  }, [enabled, localVideoRef, sessionId]);
 
   return { cvStatus, lastObservedFaceCount };
 }

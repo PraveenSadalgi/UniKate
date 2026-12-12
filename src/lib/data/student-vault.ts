@@ -70,7 +70,7 @@ export async function loadStudentVaultData(
     supabase
       .from("document_access_logs")
       .select(
-        "id, document_id, action, accessed_at, doc:documents(title), accessor:profiles(full_name), company:companies(name)"
+        "id, document_id, accessor_id, action, accessed_at, doc:documents(title), company:companies(name)"
       )
       .eq("student_id", studentId)
       .order("accessed_at", { ascending: false })
@@ -109,15 +109,32 @@ export async function loadStudentVaultData(
     };
   });
 
-  const accessLogs: DocumentAccessLogView[] = (logsRes.data ?? []).map((l) => {
+  const logRows = logsRes.data ?? [];
+  const accessorIds = Array.from(
+    new Set(logRows.map((l) => l.accessor_id as string).filter(Boolean))
+  );
+  const accessorProfilesRes =
+    accessorIds.length > 0
+      ? await supabase
+          .from("profiles")
+          .select("id, full_name")
+          .in("id", accessorIds)
+      : { data: [] };
+  const accessorNameMap = new Map(
+    (accessorProfilesRes.data ?? []).map((p) => [
+      p.id as string,
+      (p.full_name as string) || "User",
+    ])
+  );
+
+  const accessLogs: DocumentAccessLogView[] = logRows.map((l) => {
     const doc = Array.isArray(l.doc) ? l.doc[0] : l.doc;
-    const acc = Array.isArray(l.accessor) ? l.accessor[0] : l.accessor;
     const comp = Array.isArray(l.company) ? l.company[0] : l.company;
     return {
       id: l.id as string,
       document_id: l.document_id as string,
       documentTitle: (doc as { title?: string } | null)?.title ?? "Document",
-      accessorName: (acc as { full_name?: string } | null)?.full_name || "User",
+      accessorName: accessorNameMap.get(l.accessor_id as string) ?? "User",
       companyName: (comp as { name?: string } | null)?.name ?? null,
       action: l.action as string,
       accessed_at: l.accessed_at as string,

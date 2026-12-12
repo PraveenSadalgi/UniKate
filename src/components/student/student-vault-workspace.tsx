@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Check,
+  Clock,
   Download,
   Eye,
   FileText,
@@ -23,6 +24,7 @@ import { applyExtractedProfileDataAction } from "@/lib/actions/student-profile";
 import type { StudentVaultData } from "@/lib/data/student-vault";
 import {
   DOCUMENT_CATEGORIES,
+  formatShareExpiryCountdown,
   validateVaultFile,
   type ExtractedDocumentPayload,
 } from "@/lib/validation/student";
@@ -81,6 +83,16 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
   const [expiryChoices, setExpiryChoices] = useState<Record<string, string>>({});
   const [docChoices, setDocChoices] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    const kickoff = setTimeout(() => setNowMs(Date.now()), 0);
+    const timer = setInterval(() => setNowMs(Date.now()), 60_000);
+    return () => {
+      clearTimeout(kickoff);
+      clearInterval(timer);
+    };
+  }, []);
 
   const filteredDocs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -784,15 +796,36 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
                         </Button>
                       </div>
                     ) : req.status === "approved" ? (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="destructive"
-                        disabled={busyId === req.id}
-                        onClick={() => handleRequestDecision(req.id, "revoke")}
-                      >
-                        Revoke Access
-                      </Button>
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
+                        {(() => {
+                          const matchingPerm = data.permissions.find(
+                            (p) =>
+                              !p.revoked_at &&
+                              p.company_id === req.company_id &&
+                              (!req.document_id || p.document_id === req.document_id)
+                          );
+                          const statusInfo = formatShareExpiryCountdown(
+                            matchingPerm?.expires_at ?? req.requested_expires_at,
+                            matchingPerm?.revoked_at ?? null,
+                            nowMs
+                          );
+                          return (
+                            <Badge variant={statusInfo.tone}>
+                              <Clock className="h-3 w-3" />
+                              {statusInfo.label}
+                            </Badge>
+                          );
+                        })()}
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="destructive"
+                          disabled={busyId === req.id}
+                          onClick={() => handleRequestDecision(req.id, "revoke")}
+                        >
+                          Revoke Access
+                        </Button>
+                      </div>
                     ) : null}
                   </div>
                 ))
@@ -808,27 +841,35 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
               {data.permissions.length === 0 ? (
                 <p className="text-sm text-slate-500">No permissions granted yet.</p>
               ) : (
-                data.permissions.map((perm) => (
-                  <div
-                    key={perm.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] px-3.5 py-2.5 text-sm"
-                  >
-                    <div>
-                      <p className="font-semibold text-[#0F172A]">
-                        {perm.documentTitle} &rarr; {perm.companyName}
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        Granted {new Date(perm.granted_at).toLocaleDateString()}
-                        {perm.expires_at
-                          ? ` · Expires ${new Date(perm.expires_at).toLocaleDateString()}`
-                          : " · No expiry"}
-                      </p>
+                data.permissions.map((perm) => {
+                  const countdown = formatShareExpiryCountdown(
+                    perm.expires_at,
+                    perm.revoked_at,
+                    nowMs
+                  );
+                  return (
+                    <div
+                      key={perm.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] px-3.5 py-2.5 text-sm"
+                    >
+                      <div>
+                        <p className="font-semibold text-[#0F172A]">
+                          {perm.documentTitle} &rarr; {perm.companyName}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Granted {new Date(perm.granted_at).toLocaleDateString()}
+                          {perm.expires_at
+                            ? ` · Expires ${new Date(perm.expires_at).toLocaleDateString()}`
+                            : " · No expiry"}
+                        </p>
+                      </div>
+                      <Badge variant={countdown.tone}>
+                        <Clock className="h-3 w-3" />
+                        {countdown.label}
+                      </Badge>
                     </div>
-                    <Badge variant={perm.revoked_at ? "neutral" : "success"}>
-                      {perm.revoked_at ? "Revoked" : "Active"}
-                    </Badge>
-                  </div>
-                ))
+                  );
+                })
               )}
             </CardContent>
           </Card>

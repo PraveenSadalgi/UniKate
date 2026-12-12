@@ -17,6 +17,8 @@ async function RecruiterInterviewsContent() {
     <InterviewScheduleWorkspace
       initialBundle={bundle}
       canManageSchedule={canManage}
+      currentUserId={ctx.userId}
+      currentUserName={ctx.profile.full_name || ctx.email}
     />
   );
 }

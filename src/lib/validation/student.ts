@@ -280,3 +280,70 @@ export function calculateStudentProfileCompletion(input: {
   const passed = checks.filter(Boolean).length;
   return Math.round((passed / checks.length) * 100);
 }
+
+/**
+ * Formats an expiry countdown badge for consent-based document sharing permissions.
+ */
+export function formatShareExpiryCountdown(
+  expiresAt: string | null,
+  revokedAt: string | null,
+  nowMs: number | null
+): { label: string; tone: "neutral" | "success" | "warning" | "destructive" } {
+  if (revokedAt) {
+    return { label: "Revoked", tone: "neutral" };
+  }
+  if (!expiresAt) {
+    return { label: "Active (No expiry)", tone: "success" };
+  }
+
+  const expiryMs = Date.parse(expiresAt);
+  if (!Number.isFinite(expiryMs)) {
+    return { label: "Active", tone: "success" };
+  }
+
+  if (nowMs === null) {
+    return {
+      label: `Expires ${new Date(expiryMs).toISOString().slice(0, 10)}`,
+      tone: "success",
+    };
+  }
+
+  const diffMs = expiryMs - nowMs;
+  if (diffMs <= 0) {
+    return { label: "Expired", tone: "destructive" };
+  }
+
+  const totalMinutes = Math.ceil(diffMs / 60_000);
+  if (totalMinutes < 60) {
+    return { label: `Expires in ${Math.max(1, totalMinutes)}m`, tone: "warning" };
+  }
+
+  const totalHours = Math.floor(diffMs / 3_600_000);
+  const remMinutes = Math.floor((diffMs % 3_600_000) / 60_000);
+  if (totalHours < 24) {
+    return {
+      label: `Expires in ${totalHours}h ${remMinutes}m`,
+      tone: "warning",
+    };
+  }
+
+  const days = Math.floor(diffMs / 86_400_000);
+  const hours = Math.floor((diffMs % 86_400_000) / 3_600_000);
+  return {
+    label: `Expires in ${days}d ${hours}h`,
+    tone: days <= 2 ? "warning" : "success",
+  };
+}
+
+export const jobApplicationSchema = z.object({
+  jobId: z.string().uuid("Valid job ID is required."),
+  resumeDocumentId: z
+    .string({ error: "Please select or upload a resume from your Academic Vault." })
+    .uuid("Please select or upload a valid resume document."),
+  supportingDocumentIds: z.array(z.string().uuid()).max(10).default([]),
+  coverLetter: z
+    .string({ error: "Cover letter is required." })
+    .trim()
+    .min(10, "Please write a short cover letter (at least 10 characters).")
+    .max(4000, "Cover letter cannot exceed 4000 characters."),
+});

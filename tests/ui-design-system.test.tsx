@@ -7,10 +7,15 @@ import { Progress } from "@/components/ui/form-primitives";
 import { EmptyState, StatCard } from "@/components/ui/dashboard-primitives";
 import { PublicNavbar } from "@/components/layout/public-navbar";
 import { PortalShell } from "@/components/layout/portal-shell";
+import { NotificationsFeedClient } from "@/components/layout/notifications-feed-client";
 import { RECRUITER_NAV_ITEMS, STUDENT_NAV_ITEMS } from "@/lib/navigation";
+
+const mockPush = vi.fn();
+const mockRefresh = vi.fn();
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/student",
+  useRouter: () => ({ push: mockPush, refresh: mockRefresh }),
 }));
 
 describe("Phase 4 UI design system & portal layouts", () => {
@@ -59,7 +64,7 @@ describe("Phase 4 UI design system & portal layouts", () => {
 
   it("includes all required Student and Recruiter navigation routes", () => {
     expect(STUDENT_NAV_ITEMS).toHaveLength(10);
-    expect(RECRUITER_NAV_ITEMS).toHaveLength(12);
+    expect(RECRUITER_NAV_ITEMS).toHaveLength(11);
     expect(STUDENT_NAV_ITEMS.map((i) => i.label)).toContain("AI Learning Studio");
     expect(RECRUITER_NAV_ITEMS.map((i) => i.label)).toContain("Live Interview Queue");
   });
@@ -86,5 +91,43 @@ describe("Phase 4 UI design system & portal layouts", () => {
       "href",
       "/student/vault"
     );
+  });
+
+  it("renders clickable notifications with remove action", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+
+    render(
+      <NotificationsFeedClient
+        fallbackHref="/student"
+        initialItems={[
+          {
+            id: "n-1",
+            user_id: "u-1",
+            type: "interview_scheduled",
+            title: "Interview Scheduled",
+            body: "Join waiting room on time.",
+            action_url: "/student/interviews",
+            metadata: {},
+            is_read: false,
+            read_at: null,
+            created_at: "2026-12-11T10:00:00.000Z",
+          },
+        ]}
+      />
+    );
+
+    fireEvent.click(screen.getByText("Interview Scheduled"));
+    expect(mockPush).toHaveBeenCalledWith("/student/interviews");
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Remove notification Interview Scheduled/i })
+    );
+    expect(fetchSpy).toHaveBeenCalledWith("/api/notifications/n-1", {
+      method: "DELETE",
+    });
+
+    fetchSpy.mockRestore();
   });
 });

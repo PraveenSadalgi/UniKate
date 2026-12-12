@@ -123,7 +123,7 @@ export function PortalShell({
   return (
     <div className="flex min-h-screen bg-[#F8FAFC]">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#E2E8F0] bg-white lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#E2E8F0] bg-white lg:flex print:hidden">
         <div className="flex h-16 items-center gap-2.5 border-b border-[#E2E8F0] px-5">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-white">
             <GraduationCap className="h-4 w-4" />
@@ -211,7 +211,7 @@ export function PortalShell({
 
       {/* Main Content Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6 print:hidden">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Award, Briefcase, FolderGit2, GraduationCap, ShieldCheck } from "lucide-react";
 import { loadPublicCareerPassport } from "@/lib/data/student-profile";
+import { PassportShareTools } from "@/components/student/passport-share-tools";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -15,14 +16,23 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Link href="/" className="text-sm font-bold text-[#2563EB]">
           UniKate Digital Career Passport
         </Link>
-        <Badge variant="success">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          Private Vault Protected
-        </Badge>
+        <div className="flex flex-wrap items-center gap-2">
+          <PassportShareTools
+            slug={slug}
+            fullName={passport.fullName}
+            headline={passport.headline}
+            topSkills={passport.skills.map((s) => s.skill_name)}
+            showPrintButton
+          />
+          <Badge variant="success">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            Private Vault Protected
+          </Badge>
+        </div>
       </div>
 
       <Card>

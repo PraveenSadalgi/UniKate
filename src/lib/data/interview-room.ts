@@ -149,13 +149,15 @@ export async function loadAuthorizedInterviewRoom(
       .eq("session_id", sessionId)
       .eq("student_id", session.student_id as string)
       .maybeSingle(),
-    supabase
-      .from("integrity_events")
-      .select(
-        "id, session_id, student_id, event_type, occurred_at, duration_seconds, metadata"
-      )
-      .eq("session_id", sessionId)
-      .order("occurred_at", { ascending: true }),
+    participantRole === "interviewer"
+      ? supabase
+          .from("integrity_events")
+          .select(
+            "id, session_id, student_id, event_type, occurred_at, duration_seconds, metadata"
+          )
+          .eq("session_id", sessionId)
+          .order("occurred_at", { ascending: true })
+      : Promise.resolve({ data: [] }),
     supabase
       .from("interview_feedback")
       .select("*")

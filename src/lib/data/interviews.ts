@@ -70,7 +70,7 @@ export async function loadRecruiterInterviewsData(
       .order("scheduled_start", { ascending: true }),
     supabase
       .from("company_members")
-      .select("user_id, role, profile:profiles(full_name)")
+      .select("user_id, role")
       .eq("company_id", companyId)
       .eq("is_active", true),
     supabase
@@ -84,14 +84,30 @@ export async function loadRecruiterInterviewsData(
   const jobIds = jobRows.map((j) => j.id);
   const jobMap = new Map(jobRows.map((j) => [j.id, j.title]));
 
-  const interviewers = (membersRes.data ?? []).map((m) => {
-    const prof = Array.isArray(m.profile) ? m.profile[0] : m.profile;
-    return {
-      user_id: m.user_id as string,
-      fullName: (prof as { full_name?: string } | null)?.full_name || "Team Member",
-      role: m.role as string,
-    };
-  });
+  const memberRows = (membersRes.data ?? []) as Array<{
+    user_id: string;
+    role: string;
+  }>;
+  const memberUserIds = Array.from(new Set(memberRows.map((m) => m.user_id)));
+  const memberProfilesRes =
+    memberUserIds.length > 0
+      ? await supabase
+          .from("profiles")
+          .select("id, full_name")
+          .in("id", memberUserIds)
+      : { data: [] };
+  const memberProfileMap = new Map(
+    (memberProfilesRes.data ?? []).map((p) => [
+      p.id as string,
+      (p.full_name as string) || "Recruiter",
+    ])
+  );
+
+  const interviewers = memberRows.map((m) => ({
+    user_id: m.user_id,
+    fullName: memberProfileMap.get(m.user_id) ?? "Recruiter",
+    role: m.role,
+  }));
   const memberNameMap = new Map(interviewers.map((i) => [i.user_id, i.fullName]));
 
   const panels: RecruiterPanelView[] = (panelsRes.data ?? []).map((p) => {

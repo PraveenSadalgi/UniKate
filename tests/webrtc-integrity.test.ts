@@ -3,6 +3,7 @@ import { buildRtcConfiguration } from "@/lib/webrtc/ice-config";
 import {
   createIntegrityTrackerState,
   DEFAULT_INTEGRITY_RULES,
+  evaluateIntegrityStrikePolicy,
   evaluateSignalObservation,
   integrityEventSchema,
   interviewConsentSchema,
@@ -82,6 +83,17 @@ describe("Phase 10 WebRTC & Responsible Integrity Monitoring", () => {
         10000 + rule.cooldownMs
       ).shouldEmit
     ).toBe(true);
+
+    // Tab-switch away & return pattern (simulating throttled background timer)
+    expect(
+      evaluateSignalObservation(tracker, "page_hidden", true, 50000)
+    ).toEqual({ shouldEmit: false, durationSeconds: 0 });
+    expect(
+      evaluateSignalObservation(tracker, "page_hidden", true, 52500)
+    ).toEqual({ shouldEmit: true, durationSeconds: 3 });
+    expect(
+      evaluateSignalObservation(tracker, "page_hidden", false, 52500)
+    ).toEqual({ shouldEmit: false, durationSeconds: 0 });
   });
 
   it("validates consent, integrity event, and structured feedback schemas", () => {
@@ -170,5 +182,20 @@ describe("Phase 10 WebRTC & Responsible Integrity Monitoring", () => {
     expect(
       isAuthorizedSessionParticipant(outsiderRecruiterCtx, session)
     ).toBeNull();
+  });
+
+  it("issues warning at 2 integrity strikes and kicks from meeting at 3+", () => {
+    expect(evaluateIntegrityStrikePolicy(0).action).toBe("none");
+    expect(evaluateIntegrityStrikePolicy(1).action).toBe("none");
+
+    const second = evaluateIntegrityStrikePolicy(2);
+    expect(second.action).toBe("warn");
+    expect(second.message).toContain("Warning");
+
+    const third = evaluateIntegrityStrikePolicy(3);
+    expect(third.action).toBe("kick");
+    expect(third.message).toContain("removed");
+
+    expect(evaluateIntegrityStrikePolicy(4).action).toBe("kick");
   });
 });

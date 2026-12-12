@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
   BookOpen,
+  Check,
   CheckCircle2,
+  Clock,
+  Code2,
+  Copy,
   Download,
   FileUp,
   HelpCircle,
@@ -15,6 +19,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import { formatChapterTimestamp } from "@/lib/learning/chapters";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import type {
   GeneratedVideoView,
@@ -91,6 +96,21 @@ export function AiLearningStudio({
   const [quizResult, setQuizResult] = useState<QuizGradeResult | null>(null);
   const [gradingQuiz, setGradingQuiz] = useState(false);
   const [busyVideoId, setBusyVideoId] = useState<string | null>(null);
+  const [copiedCodeKey, setCopiedCodeKey] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  function seekVideoTo(seconds: number) {
+    if (!videoRef.current) return;
+    videoRef.current.currentTime = seconds;
+    void videoRef.current.play().catch(() => {});
+  }
+
+  async function handleCopySnippet(key: string, snippet: string) {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
+    await navigator.clipboard.writeText(snippet).catch(() => {});
+    setCopiedCodeKey(key);
+    setTimeout(() => setCopiedCodeKey((cur) => (cur === key ? null : cur)), 2000);
+  }
 
   const hasActiveRequests = useMemo(
     () => requests.some((r) => r.status !== "completed" && r.status !== "failed"),
@@ -672,6 +692,7 @@ export function AiLearningStudio({
             </div>
 
             <video
+              ref={videoRef}
               controls
               autoPlay
               className="aspect-video w-full rounded-xl bg-black"
@@ -687,6 +708,90 @@ export function AiLearningStudio({
                 />
               ) : null}
             </video>
+
+            {playerState.video.chapters && playerState.video.chapters.length > 0 ? (
+              <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-white p-4 space-y-2.5">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase text-[#2563EB]">
+                  <Clock className="h-3.5 w-3.5" />
+                  Scene Chapters (Click to Jump)
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {playerState.video.chapters.map((ch) => (
+                    <button
+                      key={`${ch.sceneNumber}-${ch.heading}`}
+                      type="button"
+                      onClick={() => seekVideoTo(ch.startSeconds)}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left text-xs transition-colors hover:border-blue-300 hover:bg-[#EFF6FF]"
+                    >
+                      <span className="truncate font-medium text-[#0F172A]">
+                        {ch.sceneNumber}. {ch.heading}
+                      </span>
+                      <Badge variant="navy" className="shrink-0">
+                        {formatChapterTimestamp(ch.startSeconds)}
+                      </Badge>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {playerState.video.key_concepts.length > 0 ? (
+              <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-semibold text-slate-600">Key Concepts:</span>
+                {playerState.video.key_concepts.map((concept) => (
+                  <Badge key={concept} variant="navy">
+                    {concept}
+                  </Badge>
+                ))}
+              </div>
+            ) : null}
+
+            {playerState.video.chapters?.some((c) => c.codeSnippet) ? (
+              <div className="mt-4 space-y-2.5">
+                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase text-slate-600">
+                  <Code2 className="h-3.5 w-3.5 text-[#2563EB]" />
+                  Code Examples from Lesson
+                </p>
+                {playerState.video.chapters
+                  .filter((c) => Boolean(c.codeSnippet))
+                  .map((c) => {
+                    const copyKey = `${playerState.video.id}-scene-${c.sceneNumber}`;
+                    const copied = copiedCodeKey === copyKey;
+                    return (
+                      <div
+                        key={copyKey}
+                        className="overflow-hidden rounded-xl border border-slate-200 bg-slate-950 text-slate-100"
+                      >
+                        <div className="flex items-center justify-between border-b border-slate-800 px-3.5 py-2 text-xs">
+                          <span className="font-medium text-slate-300">
+                            Scene {c.sceneNumber}: {c.heading}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => void handleCopySnippet(copyKey, c.codeSnippet!)}
+                            className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:bg-slate-700"
+                          >
+                            {copied ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-400" />
+                                Copied
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                Copy
+                              </>
+                            )}
+                          </button>
+                        </div>
+                        <pre className="overflow-x-auto p-3.5 text-xs leading-relaxed">
+                          <code>{c.codeSnippet}</code>
+                        </pre>
+                      </div>
+                    );
+                  })}
+              </div>
+            ) : null}
 
             {playerState.video.learning_objectives.length > 0 ? (
               <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">

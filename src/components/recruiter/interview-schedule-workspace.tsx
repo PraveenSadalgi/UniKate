@@ -15,9 +15,13 @@ import { EmptyState, PageHeader } from "@/components/ui/dashboard-primitives";
 export function InterviewScheduleWorkspace({
   initialBundle,
   canManageSchedule,
+  currentUserId,
+  currentUserName,
 }: {
   initialBundle: RecruiterScheduleBundle;
   canManageSchedule: boolean;
+  currentUserId: string;
+  currentUserName: string;
 }) {
   const router = useRouter();
   const [bundle, setBundle] = useState(initialBundle);
@@ -25,18 +29,20 @@ export function InterviewScheduleWorkspace({
     null
   );
 
+  const defaultInterviewerId =
+    initialBundle.interviewers[0]?.user_id || currentUserId;
+
   // Panel form
   const [panelTitle, setPanelTitle] = useState("");
   const [panelJobId, setPanelJobId] = useState("");
   const [panelDuration, setPanelDuration] = useState("30");
-  const [panelMembers, setPanelMembers] = useState<Record<string, boolean>>({});
   const [creatingPanel, setCreatingPanel] = useState(false);
 
   // Schedule form
   const [selectedAppIds, setSelectedAppIds] = useState<Record<string, boolean>>({});
   const [selectedPanelId, setSelectedPanelId] = useState("");
   const [primaryInterviewerId, setPrimaryInterviewerId] = useState(
-    initialBundle.interviewers[0]?.user_id ?? ""
+    defaultInterviewerId
   );
   const [firstSlotStart, setFirstSlotStart] = useState("");
   const [durationMinutes, setDurationMinutes] = useState("30");
@@ -59,13 +65,7 @@ export function InterviewScheduleWorkspace({
 
   async function handleCreatePanel(e: React.FormEvent) {
     e.preventDefault();
-    const memberUserIds = Object.entries(panelMembers)
-      .filter(([, checked]) => checked)
-      .map(([uid]) => uid);
-    if (memberUserIds.length === 0) {
-      setFeedback({ ok: false, msg: "Select at least one panel member." });
-      return;
-    }
+    const leadId = bundle.interviewers[0]?.user_id || currentUserId;
 
     setCreatingPanel(true);
     setFeedback(null);
@@ -77,7 +77,7 @@ export function InterviewScheduleWorkspace({
           title: panelTitle,
           jobId: panelJobId || null,
           defaultDurationMinutes: Number(panelDuration),
-          memberUserIds,
+          memberUserIds: [leadId],
         }),
       });
       const json = (await res.json()) as { error?: string };
@@ -85,8 +85,7 @@ export function InterviewScheduleWorkspace({
         setFeedback({ ok: false, msg: json.error ?? "Panel creation failed." });
       } else {
         setPanelTitle("");
-        setPanelMembers({});
-        setFeedback({ ok: true, msg: "Interview panel created." });
+        setFeedback({ ok: true, msg: "Interview round created." });
         await refreshData();
       }
     } finally {
@@ -117,7 +116,7 @@ export function InterviewScheduleWorkspace({
         body: JSON.stringify({
           applicationIds,
           panelId: selectedPanelId || null,
-          primaryInterviewerId,
+          primaryInterviewerId: primaryInterviewerId || defaultInterviewerId,
           firstSlotStart: new Date(firstSlotStart).toISOString(),
           durationMinutes: Number(durationMinutes),
           bufferMinutes: Number(bufferMinutes),
@@ -202,7 +201,7 @@ export function InterviewScheduleWorkspace({
                 Create Interview Panel
               </CardTitle>
               <CardDescription>
-                Group company interviewers and set default slot durations.
+                Create interview rounds and set default slot durations.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -246,39 +245,13 @@ export function InterviewScheduleWorkspace({
                     />
                   </div>
                 </div>
-                <div className="space-y-1.5">
-                  <Label>Panel members *</Label>
-                  <div className="max-h-32 space-y-1.5 overflow-y-auto rounded-lg border border-[#E2E8F0] p-2.5">
-                    {bundle.interviewers.map((m) => (
-                      <label
-                        key={m.user_id}
-                        className="flex items-center gap-2 text-xs text-[#0F172A]"
-                      >
-                        <input
-                          type="checkbox"
-                          checked={Boolean(panelMembers[m.user_id])}
-                          onChange={(e) =>
-                            setPanelMembers((prev) => ({
-                              ...prev,
-                              [m.user_id]: e.target.checked,
-                            }))
-                          }
-                          className="accent-[#2563EB]"
-                        />
-                        <span>
-                          {m.fullName} ({m.role.replace("_", " ")})
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
                 <Button type="submit" size="sm" disabled={creatingPanel}>
                   {creatingPanel ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
                     <Plus className="h-4 w-4" />
                   )}
-                  Create Panel
+                  Create Round / Panel
                 </Button>
               </form>
             </CardContent>
@@ -333,20 +306,26 @@ export function InterviewScheduleWorkspace({
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <Label htmlFor="primaryInterviewer">Primary interviewer *</Label>
-                    <select
-                      id="primaryInterviewer"
-                      required
-                      value={primaryInterviewerId}
-                      onChange={(e) => setPrimaryInterviewerId(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm"
-                    >
-                      {bundle.interviewers.map((m) => (
-                        <option key={m.user_id} value={m.user_id}>
-                          {m.fullName}
-                        </option>
-                      ))}
-                    </select>
+                    <Label htmlFor="primaryInterviewer">Interviewer</Label>
+                    {bundle.interviewers.length > 1 ? (
+                      <select
+                        id="primaryInterviewer"
+                        required
+                        value={primaryInterviewerId}
+                        onChange={(e) => setPrimaryInterviewerId(e.target.value)}
+                        className="h-10 w-full rounded-lg border border-[#E2E8F0] bg-white px-3 text-sm"
+                      >
+                        {bundle.interviewers.map((m) => (
+                          <option key={m.user_id} value={m.user_id}>
+                            {m.fullName}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <div className="flex h-10 items-center rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 text-sm text-[#0F172A]">
+                        {bundle.interviewers[0]?.fullName || currentUserName} (You)
+                      </div>
+                    )}
                   </div>
                   <div className="space-y-1">
                     <Label htmlFor="panelSelect">Panel (optional)</Label>

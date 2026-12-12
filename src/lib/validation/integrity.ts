@@ -91,7 +91,7 @@ export const DEFAULT_INTEGRITY_RULES: Record<
 > = {
   multiple_faces: { persistenceMs: 2500, cooldownMs: 20000 },
   face_not_visible: { persistenceMs: 4500, cooldownMs: 20000 },
-  page_hidden: { persistenceMs: 2000, cooldownMs: 15000 },
+  page_hidden: { persistenceMs: 1000, cooldownMs: 10000 },
   camera_interrupted: { persistenceMs: 1500, cooldownMs: 15000 },
   microphone_interrupted: { persistenceMs: 1500, cooldownMs: 15000 },
   network_disconnected: { persistenceMs: 2000, cooldownMs: 15000 },
@@ -159,4 +159,33 @@ export function evaluateSignalObservation(
     shouldEmit: true,
     durationSeconds: Math.max(1, Math.round(elapsedMs / 1000)),
   };
+}
+
+export type IntegrityEnforcementAction = "none" | "warn" | "kick";
+
+/**
+ * Escalates student session integrity strikes cleanly:
+ * - < 2 events: no warning
+ * - 2 events: issue formal in-room warning
+ * - >= 3 events: remove student from the active meeting room
+ */
+export function evaluateIntegrityStrikePolicy(eventCount: number): {
+  action: IntegrityEnforcementAction;
+  message: string | null;
+} {
+  if (eventCount >= 3) {
+    return {
+      action: "kick",
+      message:
+        "You have been removed from the interview meeting after 3 recorded integrity violations.",
+    };
+  }
+  if (eventCount === 2) {
+    return {
+      action: "warn",
+      message:
+        "Warning (2/3): Two integrity violations have been detected. One more violation will automatically remove you from the meeting.",
+    };
+  }
+  return { action: "none", message: null };
 }

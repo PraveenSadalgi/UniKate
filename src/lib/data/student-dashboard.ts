@@ -35,6 +35,7 @@ export interface StudentDashboardData {
     id: string;
     title: string;
     body: string;
+    action_url: string | null;
     is_read: boolean;
     created_at: string;
   }>;
@@ -100,7 +101,7 @@ export async function loadStudentDashboardData(
       .limit(5),
     supabase
       .from("notifications")
-      .select("id, title, body, is_read, created_at")
+      .select("id, title, body, action_url, is_read, created_at")
       .eq("user_id", studentId)
       .order("created_at", { ascending: false })
       .limit(5),

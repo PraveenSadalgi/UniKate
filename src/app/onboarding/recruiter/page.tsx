@@ -39,7 +39,7 @@ async function RecruiterOnboardingContent() {
             Recruiter Onboarding
           </p>
           <h1 className="text-2xl font-bold text-[#0F172A]">
-            Create or join your company workspace
+            Create your company workspace
           </h1>
           <p className="text-sm text-slate-600">
             All recruitment drives, job postings, candidate reviews, and interviews are isolated to your company workspace.

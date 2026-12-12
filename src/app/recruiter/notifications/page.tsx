@@ -5,7 +5,7 @@ import { Skeleton } from "@/components/ui/form-primitives";
 
 async function RecruiterNotificationsContent() {
   const ctx = await requirePortalAccess("recruiter");
-  return <NotificationsFeed userId={ctx.userId} />;
+  return <NotificationsFeed userId={ctx.userId} fallbackHref="/recruiter" />;
 }
 
 export default function RecruiterNotificationsPage() {

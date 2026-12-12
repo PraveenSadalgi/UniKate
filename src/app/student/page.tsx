@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { sanitizeRedirectPath } from "@/lib/auth/validation";
 import { Suspense } from "react";
 import {
   Award,
@@ -255,12 +256,14 @@ async function StudentOverviewContent() {
             ) : (
               <ul className="space-y-2">
                 {data.recentNotifications.map((n) => (
-                  <li
-                    key={n.id}
-                    className="rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-xs"
-                  >
-                    <p className="font-semibold text-[#0F172A]">{n.title}</p>
-                    <p className="text-slate-600">{n.body}</p>
+                  <li key={n.id}>
+                    <Link
+                      href={sanitizeRedirectPath(n.action_url, "/student/notifications")}
+                      className="block rounded-lg border border-[#E2E8F0] px-3.5 py-2 text-xs transition-colors hover:border-[#2563EB]/40 hover:bg-[#EFF6FF]/40"
+                    >
+                      <p className="font-semibold text-[#0F172A]">{n.title}</p>
+                      <p className="text-slate-600">{n.body}</p>
+                    </Link>
                   </li>
                 ))}
               </ul>
