@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { requirePortalAccess } from "@/lib/auth/session";
 import { loadRecommendedJobsForStudent } from "@/lib/data/student-jobs";
 import { StudentJobsWorkspace } from "@/components/student/student-jobs-workspace";
-import { Skeleton } from "@/components/ui/form-primitives";
+import { StudentWorkspaceSkeleton } from "@/components/ui/student-skeletons";
 
 async function StudentJobsContent() {
   const ctx = await requirePortalAccess("student");
@@ -19,7 +19,7 @@ async function StudentJobsContent() {
 
 export default function StudentJobsPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+    <Suspense fallback={<StudentWorkspaceSkeleton variant="jobs" />}>
       <StudentJobsContent />
     </Suspense>
   );

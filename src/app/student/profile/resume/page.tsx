@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { requirePortalAccess } from "@/lib/auth/session";
 import { loadFullStudentProfile } from "@/lib/data/student-profile";
 import { AtsResumeSheet } from "@/components/student/ats-resume-sheet";
-import { Skeleton } from "@/components/ui/form-primitives";
+import { StudentWorkspaceSkeleton } from "@/components/ui/student-skeletons";
 
 async function AtsResumeContent() {
   const ctx = await requirePortalAccess("student");
@@ -19,7 +19,7 @@ async function AtsResumeContent() {
 
 export default function StudentAtsResumePage() {
   return (
-    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+    <Suspense fallback={<StudentWorkspaceSkeleton variant="profile" />}>
       <AtsResumeContent />
     </Suspense>
   );

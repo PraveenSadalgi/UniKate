@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { requirePortalAccess } from "@/lib/auth/session";
 import { loadStudentVaultData } from "@/lib/data/student-vault";
 import { StudentVaultWorkspace } from "@/components/student/student-vault-workspace";
-import { Skeleton } from "@/components/ui/form-primitives";
+import { StudentWorkspaceSkeleton } from "@/components/ui/student-skeletons";
 
 async function StudentVaultContent() {
   const ctx = await requirePortalAccess("student");
@@ -12,7 +12,7 @@ async function StudentVaultContent() {
 
 export default function StudentVaultPage() {
   return (
-    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+    <Suspense fallback={<StudentWorkspaceSkeleton variant="vault" />}>
       <StudentVaultContent />
     </Suspense>
   );

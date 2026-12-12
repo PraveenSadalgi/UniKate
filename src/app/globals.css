@@ -22,3 +22,60 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
 }
+
+@keyframes unikateFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes unikateProgress {
+  0% {
+    width: 12%;
+  }
+  65% {
+    width: 82%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-unikate-float {
+  animation: unikateFloat 2.4s ease-in-out infinite;
+}
+
+.animate-unikate-progress {
+  animation: unikateProgress 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bg-student-canvas {
+  background-color: #f4f7fe;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 48%),
+    radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.08) 0px, transparent 45%),
+    radial-gradient(at 90% 95%, rgba(16, 185, 129, 0.07) 0px, transparent 45%);
+}
+
+@keyframes unikateShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.unikate-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(226, 232, 240, 0.72) 25%,
+    rgba(239, 246, 255, 0.96) 50%,
+    rgba(226, 232, 240, 0.72) 75%
+  );
+  background-size: 200% 100%;
+  animation: unikateShimmer 1.6s ease-in-out infinite;
+}

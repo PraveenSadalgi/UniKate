@@ -189,10 +189,11 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
       />
 
       {/* Profile Header & Avatar + Completion */}
-      <Card>
+      <Card className="overflow-hidden border-indigo-200/80 bg-gradient-to-r from-[#EFF6FF]/70 via-white to-[#ECFDF5]/60">
+        <div className="h-1 bg-gradient-to-r from-[#2563EB] via-[#6366F1] to-[#10B981]" />
         <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#EFF6FF] text-lg font-bold text-[#2563EB]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-indigo-200 bg-gradient-to-br from-blue-100 to-indigo-100 text-lg font-bold text-[#2563EB] shadow-xs">
               {avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -246,10 +247,10 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
             key={tab.key}
             type="button"
             onClick={() => setActiveTab(tab.key)}
-            className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-xl px-3.5 py-2 text-sm font-semibold transition-all ${
               activeTab === tab.key
-                ? "bg-[#2563EB] text-white"
-                : "bg-white text-slate-600 border border-[#E2E8F0] hover:bg-slate-50"
+                ? "bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white shadow-sm"
+                : "border border-indigo-100 bg-white/90 text-slate-600 hover:border-indigo-200 hover:bg-indigo-50/50"
             }`}
           >
             {tab.label}

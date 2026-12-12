@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlatformSplashScreen } from "@/components/ui/platform-splash-screen";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans"
         suppressHydrationWarning
       >
+        <PlatformSplashScreen />
         {children}
       </body>
     </html>

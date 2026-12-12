@@ -394,14 +394,14 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
       ) : null}
 
       {/* Section Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-[#E2E8F0] pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-emerald-200/70 pb-3">
         <button
           type="button"
           onClick={() => setTab("vault")}
-          className={`rounded-lg px-4 py-2 text-sm font-medium ${
+          className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
             tab === "vault"
-              ? "bg-[#2563EB] text-white"
-              : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
+              ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm"
+              : "border border-emerald-100 bg-white/90 text-slate-700 hover:bg-emerald-50/60"
           }`}
         >
           My Documents ({data.documents.length})
@@ -409,10 +409,10 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
         <button
           type="button"
           onClick={() => setTab("sharing")}
-          className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium ${
+          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
             tab === "sharing"
-              ? "bg-[#2563EB] text-white"
-              : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
+              ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm"
+              : "border border-emerald-100 bg-white/90 text-slate-700 hover:bg-emerald-50/60"
           }`}
         >
           Consent &amp; Sharing Requests
@@ -423,10 +423,10 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
         <button
           type="button"
           onClick={() => setTab("logs")}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ${
+          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
             tab === "logs"
-              ? "bg-[#2563EB] text-white"
-              : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
+              ? "bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm"
+              : "border border-emerald-100 bg-white/90 text-slate-700 hover:bg-emerald-50/60"
           }`}
         >
           <History className="h-4 w-4" />
@@ -438,7 +438,8 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
       {tab === "vault" ? (
         <div className="space-y-6">
           {/* Upload Card */}
-          <Card>
+          <Card className="overflow-hidden border-emerald-200/80">
+            <div className="h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
             <CardHeader>
               <CardTitle>Upload Academic Document or Resume</CardTitle>
               <CardDescription>

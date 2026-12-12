@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { requirePortalAccess } from "@/lib/auth/session";
 import { loadStudentLearningData } from "@/lib/data/student-learning";
 import { AiLearningStudio } from "@/components/student/ai-learning-studio";
-import { Skeleton } from "@/components/ui/form-primitives";
+import { StudentWorkspaceSkeleton } from "@/components/ui/student-skeletons";
 
 interface StudentLearningPageProps {
   searchParams: Promise<{ skill?: string; jobId?: string }>;
@@ -31,7 +31,7 @@ export default function StudentLearningPage({
   searchParams,
 }: StudentLearningPageProps) {
   return (
-    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+    <Suspense fallback={<StudentWorkspaceSkeleton variant="learning" />}>
       <StudentLearningContent searchParams={searchParams} />
     </Suspense>
   );

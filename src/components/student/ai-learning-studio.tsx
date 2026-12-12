@@ -346,9 +346,15 @@ export function AiLearningStudio({
       ) : null}
 
       {/* Generation Studio Card */}
-      <Card>
+      <Card className="overflow-hidden border-violet-200/80">
+        <div className="h-1 bg-gradient-to-r from-[#7C3AED] via-[#4F46E5] to-[#2563EB]" />
         <CardHeader>
-          <CardTitle>Generate Educational Video</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-100 text-violet-700">
+              <Sparkles className="h-4 w-4" />
+            </span>
+            Generate Educational Video
+          </CardTitle>
           <CardDescription>
             Pipeline: PyMuPDF extraction &rarr; Gemini structured script &rarr; Edge-TTS narration &rarr; Playwright slide rendering &rarr; FFmpeg MP4 composition.
           </CardDescription>
@@ -359,10 +365,10 @@ export function AiLearningStudio({
               <button
                 type="button"
                 onClick={() => setSourceType("topic")}
-                className={`rounded-lg px-4 py-2 text-sm font-medium ${
+                className={`rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                   sourceType === "topic"
-                    ? "bg-[#2563EB] text-white"
-                    : "border border-[#E2E8F0] bg-white text-slate-700"
+                    ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm"
+                    : "border border-violet-100 bg-white text-slate-700 hover:bg-violet-50/50"
                 }`}
               >
                 Topic / Concept Prompt
@@ -370,10 +376,10 @@ export function AiLearningStudio({
               <button
                 type="button"
                 onClick={() => setSourceType("pdf")}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition-all ${
                   sourceType === "pdf"
-                    ? "bg-[#2563EB] text-white"
-                    : "border border-[#E2E8F0] bg-white text-slate-700"
+                    ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-sm"
+                    : "border border-violet-100 bg-white text-slate-700 hover:bg-violet-50/50"
                 }`}
               >
                 <FileUp className="h-4 w-4" />

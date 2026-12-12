@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { GraduationCap, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { UniKateLogo } from "@/components/ui/unikate-logo";
 import { cn } from "@/lib/utils";
 
 const PUBLIC_LINKS = [
@@ -22,11 +23,8 @@ export function PublicNavbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-xs">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 text-[#0F172A]">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563EB] text-white shadow-xs">
-            <GraduationCap className="h-5 w-5" />
-          </span>
-          <span className="text-lg font-bold tracking-tight">UniKate</span>
+        <Link href="/" className="flex items-center">
+          <UniKateLogo size="sm" variant="light" />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">

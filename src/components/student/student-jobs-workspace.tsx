@@ -331,7 +331,17 @@ export function StudentJobsWorkspace({
           {filtered.map((item) => {
             const c = item.compatibility;
             return (
-              <Card key={item.job.id}>
+              <Card
+                key={item.job.id}
+                className="overflow-hidden border-indigo-100/90 transition-all hover:border-indigo-200 hover:shadow-md"
+              >
+                <div
+                  className={`h-1 w-full bg-gradient-to-r ${
+                    c.isEligible
+                      ? "from-[#2563EB] via-[#4F46E5] to-amber-500"
+                      : "from-slate-300 to-slate-400"
+                  }`}
+                />
                 <CardContent className="space-y-4 p-5">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex items-start gap-3.5">
