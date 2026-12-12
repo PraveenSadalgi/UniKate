@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { GraduationCap } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 interface AuthShellProps {
   title: string;
@@ -11,7 +12,10 @@ interface AuthShellProps {
 
 export function AuthShell({ title, subtitle, children, footer }: AuthShellProps) {
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#F8FAFC] px-4 py-12 sm:px-6 lg:px-8">
+    <div className="relative flex min-h-screen flex-col justify-center bg-[#F8FAFC] px-4 py-12 sm:px-6 lg:px-8">
+      <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+        <ThemeToggle variant="pill" />
+      </div>
       <div className="mx-auto w-full max-w-md">
         <Link
           href="/"

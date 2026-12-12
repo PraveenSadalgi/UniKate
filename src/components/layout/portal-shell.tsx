@@ -30,6 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { UniKateLogo } from "@/components/ui/unikate-logo";
 import { signOutAction } from "@/lib/auth/actions";
 import type { NavIconName, PortalNavItem } from "@/lib/navigation";
@@ -366,6 +367,7 @@ export function PortalShell({
           </div>
 
           <div className="flex items-center gap-2.5">
+            <ThemeToggle variant="pill" />
             <Link
               href={notificationsHref}
               aria-label="Notifications"

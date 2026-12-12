@@ -5,6 +5,8 @@ import {
   SkeletonLoaderShowcase,
   StudentDashboardSkeleton,
 } from "@/components/ui/student-skeletons";
+import { ThemeProvider } from "@/components/ui/theme-provider";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { UniKateLogo } from "@/components/ui/unikate-logo";
 
 describe("UniKate Logo & Platform Splash Screen", () => {
@@ -62,5 +64,29 @@ describe("UniKate Logo & Platform Splash Screen", () => {
     expect(
       screen.getByRole("status", { name: /loading vault workspace/i })
     ).toBeInTheDocument();
+  });
+
+  it("toggles site-wide dark theme class and persists preference", () => {
+    window.localStorage.clear();
+    document.documentElement.classList.remove("dark");
+    delete document.documentElement.dataset.theme;
+
+    render(
+      <ThemeProvider>
+        <ThemeToggle variant="pill" />
+      </ThemeProvider>
+    );
+
+    const btn = screen.getByRole("button", { name: /switch to dark theme/i });
+    expect(btn).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(btn);
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem("unikate_theme")).toBe("dark");
+
+    fireEvent.click(screen.getByRole("button", { name: /switch to light theme/i }));
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(window.localStorage.getItem("unikate_theme")).toBe("light");
   });
 });

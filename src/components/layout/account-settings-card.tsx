@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { KeyRound, Shield } from "lucide-react";
+import { KeyRound, Palette, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/dashboard-primitives";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export function AccountSettingsCard({
   fullName,
@@ -73,6 +74,21 @@ export function AccountSettingsCard({
           </CardContent>
         </Card>
       </div>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between gap-4">
+          <div>
+            <CardTitle className="flex items-center gap-2">
+              <Palette className="h-4 w-4 text-[#2563EB]" />
+              Appearance &amp; Theme
+            </CardTitle>
+            <CardDescription>
+              Switch between Light and Dark mode across all portals, cards, forms, and buttons.
+            </CardDescription>
+          </div>
+          <ThemeToggle variant="pill" />
+        </CardHeader>
+      </Card>
     </div>
   );
 }

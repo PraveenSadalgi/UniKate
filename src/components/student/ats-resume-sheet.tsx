@@ -38,7 +38,10 @@ export function AtsResumeSheet({ data }: { data: FullStudentProfile }) {
       </div>
 
       {/* Printable ATS Resume Sheet */}
-      <article className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-[#0F172A] shadow-xs print:border-none print:p-0 print:shadow-none">
+      <article
+        data-keep-light="true"
+        className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-[#0F172A] shadow-xs print:border-none print:p-0 print:shadow-none"
+      >
         {/* Header */}
         <header className="border-b-2 border-[#0F172A] pb-3">
           <h1 className="text-2xl font-bold tracking-tight">
