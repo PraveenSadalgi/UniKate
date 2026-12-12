@@ -33,16 +33,18 @@ export function StudentJobsWorkspace({
   initialJobs,
   vaultDocuments,
   savedOnly = false,
+  initialSearch = "",
 }: {
   title: string;
   description: string;
   initialJobs: RecommendedJobView[];
   vaultDocuments: DocumentRow[];
   savedOnly?: boolean;
+  initialSearch?: string;
 }) {
   const router = useRouter();
   const [jobs, setJobs] = useState(initialJobs);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
   const [employmentFilter, setEmploymentFilter] = useState("all");
   const [workplaceFilter, setWorkplaceFilter] = useState("all");
   const [eligibleOnly, setEligibleOnly] = useState(false);

@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { requirePortalAccess } from "@/lib/auth/session";
 import { loadStudentDashboardData } from "@/lib/data/student-dashboard";
+import { loadRecommendedJobsForStudent } from "@/lib/data/student-jobs";
+import { StudentRecommendedJobsCard } from "@/components/student/student-recommended-jobs-card";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EmptyState, StatCard } from "@/components/ui/dashboard-primitives";
@@ -23,7 +25,10 @@ import { StudentDashboardSkeleton } from "@/components/ui/student-skeletons";
 
 async function StudentOverviewContent() {
   const ctx = await requirePortalAccess("student");
-  const data = await loadStudentDashboardData(ctx.userId);
+  const [data, jobsBundle] = await Promise.all([
+    loadStudentDashboardData(ctx.userId),
+    loadRecommendedJobsForStudent(ctx.userId),
+  ]);
 
   return (
     <div className="space-y-6">
@@ -151,54 +156,7 @@ async function StudentOverviewContent() {
 
       {/* Two-Column Color-Accented Overview Cards */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="overflow-hidden border-amber-200/70">
-          <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                <Compass className="h-4 w-4" />
-              </span>
-              <div>
-                <CardTitle>Recommended Opportunities</CardTitle>
-                <CardDescription>Live roles published by UniKate companies</CardDescription>
-              </div>
-            </div>
-            <Link
-              href="/student/jobs"
-              className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-100"
-            >
-              View all
-            </Link>
-          </CardHeader>
-          <CardContent>
-            {data.publishedJobs.length === 0 ? (
-              <EmptyState
-                icon={Compass}
-                title="No published jobs yet"
-                description="Companies have not published open positions yet. Complete your profile and skills while new opportunities arrive."
-                actionLabel="Update Skills"
-                actionHref="/student/profile"
-              />
-            ) : (
-              <ul className="space-y-2.5">
-                {data.publishedJobs.map((job) => (
-                  <li
-                    key={job.id}
-                    className="flex items-center justify-between rounded-xl border border-amber-100 bg-amber-50/30 px-3.5 py-2.5 transition-colors hover:border-amber-200 hover:bg-amber-50/70"
-                  >
-                    <div>
-                      <p className="text-sm font-semibold text-[#0F172A]">{job.title}</p>
-                      <p className="text-xs text-slate-500">
-                        {job.companyName} · {job.location}
-                      </p>
-                    </div>
-                    <Badge variant="warning">{job.employment_type.replace("_", " ")}</Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </CardContent>
-        </Card>
+        <StudentRecommendedJobsCard initialJobs={jobsBundle.jobs} />
 
         <Card className="overflow-hidden border-violet-200/70">
           <div className="h-1 bg-gradient-to-r from-violet-600 to-indigo-600" />
