@@ -7,6 +7,8 @@ import { Progress } from "@/components/ui/form-primitives";
 import { EmptyState, StatCard } from "@/components/ui/dashboard-primitives";
 import { PublicNavbar } from "@/components/layout/public-navbar";
 import { PortalShell } from "@/components/layout/portal-shell";
+import { ThemePreferenceCard } from "@/components/layout/theme-preference-card";
+import { ThemeProvider } from "@/components/layout/theme-provider";
 import { RECRUITER_NAV_ITEMS, STUDENT_NAV_ITEMS } from "@/lib/navigation";
 
 vi.mock("next/navigation", () => ({
@@ -57,6 +59,32 @@ describe("Phase 4 UI design system & portal layouts", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "true");
   });
 
+  it("applies and saves a selected theme preference", () => {
+    localStorage.clear();
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }))
+    );
+
+    render(
+      <ThemeProvider>
+        <ThemePreferenceCard />
+      </ThemeProvider>
+    );
+
+    const darkOption = screen.getByRole("radio", { name: /dark/i });
+    fireEvent.click(darkOption);
+
+    expect(darkOption).toBeChecked();
+    expect(document.documentElement).toHaveAttribute("data-theme", "dark");
+    expect(localStorage.getItem("unikate-theme")).toBe("dark");
+    vi.unstubAllGlobals();
+  });
+
   it("includes all required Student and Recruiter navigation routes", () => {
     expect(STUDENT_NAV_ITEMS).toHaveLength(10);
     expect(RECRUITER_NAV_ITEMS).toHaveLength(12);
@@ -64,14 +92,13 @@ describe("Phase 4 UI design system & portal layouts", () => {
     expect(RECRUITER_NAV_ITEMS.map((i) => i.label)).toContain("Live Interview Queue");
   });
 
-  it("renders PortalShell with unread notifications badge and role info", () => {
+  it("renders PortalShell with unread notifications and a single workspace identity", () => {
     render(
       <PortalShell
         portalLabel="Student Portal"
         workspaceTitle="Aarav Sharma"
         userName="Aarav Sharma"
         userEmail="aarav@college.edu"
-        roleBadge="Student"
         unreadNotifications={3}
         notificationsHref="/student/notifications"
         navItems={STUDENT_NAV_ITEMS}
@@ -81,6 +108,7 @@ describe("Phase 4 UI design system & portal layouts", () => {
     );
 
     expect(screen.getByText("Portal Body Content")).toBeInTheDocument();
+    expect(screen.getAllByText("Aarav Sharma")).toHaveLength(1);
     expect(screen.getAllByText("3").length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole("link", { name: "Academic Vault" })).toHaveAttribute(
       "href",
@@ -95,7 +123,6 @@ describe("Phase 4 UI design system & portal layouts", () => {
         workspaceTitle="Aarav Sharma"
         userName="Aarav Sharma"
         userEmail="aarav@college.edu"
-        roleBadge="Student"
         unreadNotifications={0}
         notificationsHref="/student/notifications"
         navItems={STUDENT_NAV_ITEMS}
@@ -115,7 +142,6 @@ describe("Phase 4 UI design system & portal layouts", () => {
         workspaceTitle="UniKate"
         userName="Aarav Sharma"
         userEmail="aarav@company.edu"
-        roleBadge="Recruiter"
         unreadNotifications={0}
         notificationsHref="/recruiter/notifications"
         navItems={RECRUITER_NAV_ITEMS}

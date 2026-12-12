@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 
 :root {
+  color-scheme: light;
   --background: #F8FAFC;
   --foreground: #0F172A;
   --primary: #2563EB;
@@ -21,6 +22,65 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0F172A;
+  --foreground: #E2E8F0;
+  --border: #334155;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+:root[data-theme="dark"] [class~="bg-white"],
+:root[data-theme="dark"] [class~="bg-[#F8FAFC]"],
+:root[data-theme="dark"] [class~="bg-[#F8FAFF]"],
+:root[data-theme="dark"] [class~="bg-[#EFF6FF]"],
+:root[data-theme="dark"] [class~="bg-slate-50"] {
+  background-color: #1E293B !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#F7F8FA]"],
+:root[data-theme="dark"] [class~="bg-[#F1F2F4]"],
+:root[data-theme="dark"] [class~="bg-[#F0F5FC]"],
+:root[data-theme="dark"] [class~="bg-[#FAFCFF]"],
+:root[data-theme="dark"] [class~="bg-[#F2F6FC]"] {
+  background-color: #243247 !important;
+}
+
+:root[data-theme="dark"] [class~="border-[#E6E8EC]"],
+:root[data-theme="dark"] [class~="border-[#E2E8F0]"],
+:root[data-theme="dark"] [class~="border-[#E3EAF5]"],
+:root[data-theme="dark"] [class~="border-[#E8EDF5]"],
+:root[data-theme="dark"] [class~="border-slate-200"] {
+  border-color: #3B4A60 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#12131A]"],
+:root[data-theme="dark"] [class~="text-[#0F172A]"],
+:root[data-theme="dark"] [class~="text-[#1F2937]"],
+:root[data-theme="dark"] [class~="text-slate-900"],
+:root[data-theme="dark"] [class~="text-slate-800"] {
+  color: #E2E8F0 !important;
+}
+
+:root[data-theme="dark"] [class~="text-[#5B616E]"],
+:root[data-theme="dark"] [class~="text-[#4B5563]"],
+:root[data-theme="dark"] [class~="text-[#747986]"],
+:root[data-theme="dark"] [class~="text-[#8A909E]"],
+:root[data-theme="dark"] [class~="text-slate-600"],
+:root[data-theme="dark"] [class~="text-slate-500"] {
+  color: #B6C2D3 !important;
+}
+
+:root[data-theme="dark"] [class~="hover:bg-[#F7F8FA]"]:hover,
+:root[data-theme="dark"] [class~="hover:bg-[#EAF1FA]"]:hover,
+:root[data-theme="dark"] [class~="hover:bg-white"]:hover {
+  background-color: #334155 !important;
 }
 
 :focus-visible {

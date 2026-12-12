@@ -4,19 +4,6 @@ import { requirePortalAccess } from "@/lib/auth/session";
 import { RECRUITER_NAV_ITEMS } from "@/lib/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-function formatCompanyRole(role?: string): string {
-  switch (role) {
-    case "company_owner":
-      return "Company Owner";
-    case "hiring_manager":
-      return "Hiring Manager";
-    case "interviewer":
-      return "Interviewer";
-    default:
-      return "Recruiter";
-  }
-}
-
 async function RecruiterLayoutInner({ children }: { children: ReactNode }) {
   const ctx = await requirePortalAccess("recruiter");
   const primaryMembership = ctx.memberships[0];
@@ -34,7 +21,6 @@ async function RecruiterLayoutInner({ children }: { children: ReactNode }) {
       workspaceTitle={primaryMembership?.company?.name ?? "Company Workspace"}
       userName={ctx.profile.full_name}
       userEmail={ctx.email}
-      roleBadge={formatCompanyRole(primaryMembership?.role)}
       verificationBadge={primaryMembership?.company?.verification_status ?? "unverified"}
       unreadNotifications={count ?? 0}
       notificationsHref="/recruiter/notifications"

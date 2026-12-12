@@ -62,7 +62,6 @@ interface PortalShellProps {
   workspaceTitle: string;
   userName: string;
   userEmail: string;
-  roleBadge: string;
   verificationBadge?: string;
   unreadNotifications: number;
   notificationsHref: string;
@@ -81,7 +80,6 @@ export function PortalShell({
   workspaceTitle,
   userName,
   userEmail,
-  roleBadge,
   verificationBadge,
   unreadNotifications,
   notificationsHref,
@@ -178,16 +176,6 @@ export function PortalShell({
             <X className="h-5 w-5" />
           </button>
         ) : null}
-      </div>
-
-      <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FC] text-xs font-bold text-[#303B55]">
-          {initials}
-        </span>
-        <span className="min-w-0">
-          <span className="block truncate text-xs font-semibold text-white">{userName || "UniKate user"}</span>
-          <span className="mt-0.5 block truncate text-[10px] text-[#9A9DA9]">{roleBadge}</span>
-        </span>
       </div>
 
       <div className="mt-5 px-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#777A86]">

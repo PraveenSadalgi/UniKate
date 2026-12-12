@@ -3,6 +3,7 @@ import { KeyRound, Shield } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/dashboard-primitives";
+import { ThemePreferenceCard } from "@/components/layout/theme-preference-card";
 
 export function AccountSettingsCard({
   fullName,
@@ -73,6 +74,8 @@ export function AccountSettingsCard({
           </CardContent>
         </Card>
       </div>
+
+      <ThemePreferenceCard />
     </div>
   );
 }

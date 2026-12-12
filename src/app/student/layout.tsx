@@ -20,7 +20,6 @@ async function StudentLayoutInner({ children }: { children: ReactNode }) {
       workspaceTitle={ctx.profile.full_name || "Student Workspace"}
       userName={ctx.profile.full_name}
       userEmail={ctx.email}
-      roleBadge="Student"
       unreadNotifications={count ?? 0}
       notificationsHref="/student/notifications"
       navItems={STUDENT_NAV_ITEMS}
