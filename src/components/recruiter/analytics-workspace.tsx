@@ -77,7 +77,7 @@ export function RecruiterAnalyticsWorkspace({
                   <XAxis dataKey="jobTitle" tick={{ fontSize: 11 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip />
-                  <Bar dataKey="applications" name="Applications" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="applications" name="Applications" fill="#0F766E" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="vacancies" name="Vacancies" fill="#10B981" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

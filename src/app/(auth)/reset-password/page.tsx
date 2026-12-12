@@ -13,7 +13,7 @@ export default function ResetPasswordPage() {
           Need a fresh link?{" "}
           <Link
             href="/forgot-password"
-            className="font-semibold text-[#2563EB] hover:underline"
+            className="font-semibold text-[#0F766E] hover:underline"
           >
             Request password reset
           </Link>

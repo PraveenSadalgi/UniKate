@@ -36,7 +36,7 @@ export default function SignUpPage({ searchParams }: SignUpPageProps) {
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/sign-in" className="font-semibold text-[#2563EB] hover:underline">
+          <Link href="/sign-in" className="font-semibold text-[#0F766E] hover:underline">
             Sign in
           </Link>
         </>

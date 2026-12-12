@@ -73,7 +73,7 @@ export function TeamManagementWorkspace({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <UserPlus className="h-4 w-4 text-[#2563EB]" />
+              <UserPlus className="h-4 w-4 text-[#0F766E]" />
               Invite Colleague
             </CardTitle>
             <CardDescription>
@@ -103,7 +103,7 @@ export function TeamManagementWorkspace({
                           navigator.clipboard?.writeText(inviteState.generatedToken ?? "");
                           setCopied(true);
                         }}
-                        className="inline-flex shrink-0 items-center gap-1 font-sans font-semibold text-[#2563EB]"
+                        className="inline-flex shrink-0 items-center gap-1 font-sans font-semibold text-[#0F766E]"
                       >
                         <Copy className="h-3.5 w-3.5" />
                         {copied ? "Copied" : "Copy"}
@@ -157,7 +157,7 @@ export function TeamManagementWorkspace({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-[#2563EB]" />
+              <Shield className="h-4 w-4 text-[#0F766E]" />
               Active Workspace Members ({members.length})
             </CardTitle>
           </CardHeader>
@@ -206,7 +206,7 @@ export function TeamManagementWorkspace({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#2563EB]" />
+              <KeyRound className="h-4 w-4 text-[#0F766E]" />
               Team Invitations ({invitations.length})
             </CardTitle>
           </CardHeader>

@@ -58,7 +58,7 @@ export function IntegrityReportsWorkspace({
         description="Review consent-based observable session timelines in context alongside interviewer feedback."
       />
 
-      <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-xs text-[#1E3A8A]">
+      <div className="rounded-xl border border-[#BFDBFE] bg-[#E6F4F1] px-4 py-3 text-xs text-[#134E4A]">
         <strong>Responsible Monitoring Principle — Flag, Not Reject:</strong>{" "}
         Recorded events reflect observable camera/visibility/connectivity interruptions only. UniKate never computes cheating scores, infers emotion or dishonesty, or auto-rejects candidates. Review every event in light of accommodations and candidate context.
       </div>
@@ -87,7 +87,7 @@ export function IntegrityReportsWorkspace({
               onClick={() => setFilter(key)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 filter === key
-                  ? "bg-[#2563EB] text-white"
+                  ? "bg-[#0F766E] text-white"
                   : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >
@@ -147,7 +147,7 @@ export function IntegrityReportsWorkspace({
 
                   <Link
                     href={`/interview/${report.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
                   >
                     <Video className="h-3.5 w-3.5" />
                     Open Room &amp; Feedback
@@ -160,7 +160,7 @@ export function IntegrityReportsWorkspace({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-slate-600">
-                      <ShieldAlert className="h-3.5 w-3.5 text-[#2563EB]" />
+                      <ShieldAlert className="h-3.5 w-3.5 text-[#0F766E]" />
                       Observable Event Timeline ({report.events.length})
                     </h3>
                   </div>

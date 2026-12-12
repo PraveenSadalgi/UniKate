@@ -45,7 +45,7 @@ const FEATURES = [
 export default function FeaturesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-3">
+      <div className="max-w-2xl space-y-3 rounded-2xl border border-[#DDE9E4] bg-[#F0F7F4] p-6 sm:p-8">
         <Badge>Platform Capabilities</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
           Every stage from learning to hiring in one ecosystem
@@ -59,9 +59,9 @@ export default function FeaturesPage() {
         {FEATURES.map((f) => {
           const Icon = f.icon;
           return (
-            <Card key={f.title}>
+            <Card key={f.title} className="border-[#DDE9E4] bg-[#FAFDFC]">
               <CardHeader>
-                <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+                <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-[#D9F0EA] text-[#0F766E]">
                   <Icon className="h-5 w-5" />
                 </div>
                 <CardTitle>{f.title}</CardTitle>
@@ -77,14 +77,14 @@ export default function FeaturesPage() {
       <div className="mt-12 flex flex-wrap gap-3">
         <Link
           href="/sign-up?role=student"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
         >
           Start Learning &amp; Applying
           <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
           href="/for-companies"
-          className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] hover:bg-slate-50"
+          className="inline-flex items-center gap-2 rounded-lg border border-[#DDE9E4] bg-[#FAFDFC] px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F0F7F4]"
         >
           Explore Recruiter Portal
         </Link>

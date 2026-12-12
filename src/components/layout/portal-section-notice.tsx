@@ -40,7 +40,7 @@ export function PortalSectionNotice({
             <Badge variant="neutral">Route Active</Badge>
           </div>
           <CardTitle className="flex items-center gap-2">
-            <Layers className="h-5 w-5 text-[#2563EB]" />
+            <Layers className="h-5 w-5 text-[#0F766E]" />
             Scheduled Module Capabilities
           </CardTitle>
         </CardHeader>

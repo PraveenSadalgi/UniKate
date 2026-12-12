@@ -388,7 +388,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
           onClick={() => setTab("vault")}
           className={`rounded-lg px-4 py-2 text-sm font-medium ${
             tab === "vault"
-              ? "bg-[#2563EB] text-white"
+              ? "bg-[#0F766E] text-white"
               : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -399,7 +399,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
           onClick={() => setTab("sharing")}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium ${
             tab === "sharing"
-              ? "bg-[#2563EB] text-white"
+              ? "bg-[#0F766E] text-white"
               : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -413,7 +413,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
           onClick={() => setTab("logs")}
           className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ${
             tab === "logs"
-              ? "bg-[#2563EB] text-white"
+              ? "bg-[#0F766E] text-white"
               : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -477,11 +477,11 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
                   }}
                   className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors ${
                     dragActive
-                      ? "border-[#2563EB] bg-[#EFF6FF]"
+                      ? "border-[#0F766E] bg-[#E6F4F1]"
                       : "border-[#E2E8F0] bg-[#F8FAFC]"
                   }`}
                 >
-                  <UploadCloud className="mb-2 h-8 w-8 text-[#2563EB]" />
+                  <UploadCloud className="mb-2 h-8 w-8 text-[#0F766E]" />
                   <p className="text-sm font-medium text-[#0F172A]">
                     {selectedFile
                       ? `${selectedFile.name} (${formatBytes(selectedFile.size)})`
@@ -558,7 +558,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
                 <Card key={doc.id}>
                   <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E6F4F1] text-[#0F766E]">
                         <FileText className="h-5 w-5" />
                       </span>
                       <div className="min-w-0 space-y-1">
@@ -856,7 +856,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
                   <div>
                     <p className="font-medium text-[#0F172A]">
                       {log.documentTitle} ·{" "}
-                      <span className="text-[#2563EB]">{log.action}</span>
+                      <span className="text-[#0F766E]">{log.action}</span>
                     </p>
                     <p className="text-xs text-slate-500">
                       By {log.accessorName}
@@ -913,7 +913,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
       {extractConsentDoc ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/60 p-4">
           <div className="w-full max-w-md rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xl">
-            <div className="mb-3 flex items-center gap-2 text-[#2563EB]">
+            <div className="mb-3 flex items-center gap-2 text-[#0F766E]">
               <ShieldAlert className="h-5 w-5" />
               <h3 className="text-base font-bold text-[#0F172A]">
                 Consent for AI Document Extraction
@@ -924,7 +924,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
               <strong className="text-[#0F172A]">{extractConsentDoc.title}</strong>{" "}
               to Google Gemini to extract skills, education, projects, and achievements.
             </p>
-            <p className="mt-2 rounded-lg bg-[#EFF6FF] p-3 text-xs text-slate-700">
+            <p className="mt-2 rounded-lg bg-[#E6F4F1] p-3 text-xs text-slate-700">
               AI extraction is assistive only and does not verify document authenticity. You will review and confirm every extracted field before your profile is updated.
             </p>
             <div className="mt-5 flex justify-end gap-2">
@@ -975,7 +975,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
                         prev ? { ...prev, applyEducation: e.target.checked } : null
                       )
                     }
-                    className="mt-1 accent-[#2563EB]"
+                    className="mt-1 accent-[#0F766E]"
                   />
                   <div>
                     <p className="font-semibold text-[#0F172A]">Institution &amp; Degree</p>
@@ -1013,7 +1013,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
                                 : null
                             )
                           }
-                          className="accent-[#2563EB]"
+                          className="accent-[#0F766E]"
                         />
                         {skill}
                       </label>

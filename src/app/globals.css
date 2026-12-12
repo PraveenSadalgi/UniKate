@@ -5,8 +5,8 @@
   color-scheme: light;
   --background: #F8FAFC;
   --foreground: #0F172A;
-  --primary: #2563EB;
-  --primary-light: #EFF6FF;
+  --primary: #0F766E;
+  --primary-light: #E6F4F1;
   --success: #10B981;
   --border: #E2E8F0;
 }
@@ -28,6 +28,8 @@ body {
   color-scheme: dark;
   --background: #0F172A;
   --foreground: #E2E8F0;
+  --primary: #5EEAD4;
+  --primary-light: #134E4A;
   --border: #334155;
 }
 
@@ -38,24 +40,32 @@ body {
 
 :root[data-theme="dark"] [class~="bg-white"],
 :root[data-theme="dark"] [class~="bg-[#F8FAFC]"],
-:root[data-theme="dark"] [class~="bg-[#F8FAFF]"],
-:root[data-theme="dark"] [class~="bg-[#EFF6FF]"],
+:root[data-theme="dark"] [class~="bg-[#F6FBF9]"],
 :root[data-theme="dark"] [class~="bg-slate-50"] {
   background-color: #1E293B !important;
 }
 
 :root[data-theme="dark"] [class~="bg-[#F7F8FA]"],
 :root[data-theme="dark"] [class~="bg-[#F1F2F4]"],
-:root[data-theme="dark"] [class~="bg-[#F0F5FC]"],
-:root[data-theme="dark"] [class~="bg-[#FAFCFF]"],
-:root[data-theme="dark"] [class~="bg-[#F2F6FC]"] {
+:root[data-theme="dark"] [class~="bg-[#F0F7F4]"],
+:root[data-theme="dark"] [class~="bg-[#FAFDFC]"],
+:root[data-theme="dark"] [class~="bg-[#E6F4F1]"],
+:root[data-theme="dark"] [class~="bg-[#D9F0EA]"],
+:root[data-theme="dark"] [class~="bg-[#DCEFEA]"] {
   background-color: #243247 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#F1F5F9]"] {
+  background-color: #334155 !important;
+}
+
+:root[data-theme="dark"] [class~="bg-[#EDF9A6]"] {
+  background-color: #134E4A !important;
 }
 
 :root[data-theme="dark"] [class~="border-[#E6E8EC]"],
 :root[data-theme="dark"] [class~="border-[#E2E8F0]"],
-:root[data-theme="dark"] [class~="border-[#E3EAF5]"],
-:root[data-theme="dark"] [class~="border-[#E8EDF5]"],
+:root[data-theme="dark"] [class~="border-[#DDE9E4]"],
 :root[data-theme="dark"] [class~="border-slate-200"] {
   border-color: #3B4A60 !important;
 }
@@ -77,8 +87,15 @@ body {
   color: #B6C2D3 !important;
 }
 
+:root[data-theme="dark"] [class~="text-[#0F766E]"],
+:root[data-theme="dark"] [class~="text-[#0F5F58]"],
+:root[data-theme="dark"] [class~="text-[#134E4A]"] {
+  color: #5EEAD4 !important;
+}
+
 :root[data-theme="dark"] [class~="hover:bg-[#F7F8FA]"]:hover,
-:root[data-theme="dark"] [class~="hover:bg-[#EAF1FA]"]:hover,
+:root[data-theme="dark"] [class~="hover:bg-[#E6F4F1]"]:hover,
+:root[data-theme="dark"] [class~="hover:bg-[#F0F7F4]"]:hover,
 :root[data-theme="dark"] [class~="hover:bg-white"]:hover {
   background-color: #334155 !important;
 }

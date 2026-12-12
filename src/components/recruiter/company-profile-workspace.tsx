@@ -67,7 +67,7 @@ export function CompanyProfileWorkspace({
       <Card>
         <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#E6F4F1] text-[#0F766E]">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -88,7 +88,7 @@ export function CompanyProfileWorkspace({
               </div>
               <p className="text-xs text-slate-500">Workspace slug: /{company.slug}</p>
               {canEdit ? (
-                <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline">
+                <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#0F766E] hover:underline">
                   <Upload className="h-3.5 w-3.5" />
                   {uploadingLogo ? "Uploading logo..." : "Upload company logo"}
                   <input

@@ -362,7 +362,7 @@ export function InterviewRoomClient({
         <div className="space-y-1">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E] hover:underline"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to {participantRole === "interviewer" ? "Live Queue" : "Interviews"}
@@ -383,7 +383,7 @@ export function InterviewRoomClient({
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 font-mono text-sm font-semibold text-[#0F172A]">
-            <Clock className="h-4 w-4 text-[#2563EB]" />
+            <Clock className="h-4 w-4 text-[#0F766E]" />
             {formatDuration(elapsedSeconds)}
           </div>
 
@@ -421,16 +421,16 @@ export function InterviewRoomClient({
         <div className="space-y-4 lg:col-span-8">
           {/* Student Informed Consent Gate */}
           {participantRole === "student" && (
-            <Card className="border-[#BFDBFE] bg-[#EFF6FF]/60">
+            <Card className="border-[#BFDBFE] bg-[#E6F4F1]/60">
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
+                  <ShieldCheck className="h-5 w-5 text-[#0F766E]" />
                   Responsible Interview Monitoring — Informed Consent
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSaveConsent} className="space-y-3 text-xs text-slate-700">
-                  <div className="rounded-lg border border-[#DBEAFE] bg-white p-3 leading-relaxed">
+                  <div className="rounded-lg border border-[#D9F0EA] bg-white p-3 leading-relaxed">
                     <p className="font-semibold text-[#0F172A]">
                       Our Principle: Flag, Not Reject
                     </p>
@@ -446,7 +446,7 @@ export function InterviewRoomClient({
                         type="checkbox"
                         checked={consentChoice}
                         onChange={(e) => setConsentChoice(e.target.checked)}
-                        className="mt-0.5 h-4 w-4 accent-[#2563EB]"
+                        className="mt-0.5 h-4 w-4 accent-[#0F766E]"
                       />
                       <span>
                         <span className="block font-semibold text-[#0F172A]">
@@ -465,7 +465,7 @@ export function InterviewRoomClient({
                         onChange={(e) =>
                           setAccommodationRequested(e.target.checked)
                         }
-                        className="mt-0.5 h-4 w-4 accent-[#2563EB]"
+                        className="mt-0.5 h-4 w-4 accent-[#0F766E]"
                       />
                       <span>
                         <span className="block font-semibold text-[#0F172A]">
@@ -507,7 +507,7 @@ export function InterviewRoomClient({
                     )}
                   </div>
                   {consentBanner && (
-                    <p className="font-medium text-[#2563EB]">{consentBanner}</p>
+                    <p className="font-medium text-[#0F766E]">{consentBanner}</p>
                   )}
                 </form>
               </CardContent>
@@ -528,7 +528,7 @@ export function InterviewRoomClient({
                 webrtc.remoteStream.getTracks().length === 0) && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
                   <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/10">
-                    <Video className="h-8 w-8 text-blue-300" />
+                    <Video className="h-8 w-8 text-teal-300" />
                   </div>
                   <p className="text-sm font-semibold">
                     {isJoined
@@ -722,14 +722,14 @@ export function InterviewRoomClient({
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center justify-between text-base">
                 <span className="flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-[#2563EB]" />
+                  <ShieldAlert className="h-4 w-4 text-[#0F766E]" />
                   Integrity Event Timeline
                 </span>
                 <Badge variant="neutral">{events.length} logged</Badge>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] p-2.5 text-[11px] text-[#1E3A8A]">
+              <div className="rounded-lg border border-[#E2E8F0] bg-[#E6F4F1] p-2.5 text-[11px] text-[#134E4A]">
                 <strong>Flag, not reject:</strong> Observable events provide session context only and never serve as standalone proof or automated rejection.
               </div>
 
@@ -893,7 +893,7 @@ export function InterviewRoomClient({
                       type="checkbox"
                       checked={shareWithStudent}
                       onChange={(e) => setShareWithStudent(e.target.checked)}
-                      className="h-4 w-4 accent-[#2563EB]"
+                      className="h-4 w-4 accent-[#0F766E]"
                     />
                     Share constructive feedback with student
                   </label>
@@ -966,7 +966,7 @@ export function InterviewRoomClient({
                           href={`/student/learning?topic=${encodeURIComponent(
                             topic
                           )}`}
-                          className="rounded-full bg-[#EFF6FF] px-2.5 py-1 text-[11px] font-semibold text-[#2563EB] hover:bg-blue-100"
+                          className="rounded-full bg-[#E6F4F1] px-2.5 py-1 text-[11px] font-semibold text-[#0F766E] hover:bg-teal-100"
                         >
                           Learn {topic} with AI
                         </Link>

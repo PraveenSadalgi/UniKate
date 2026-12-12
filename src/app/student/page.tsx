@@ -43,9 +43,9 @@ async function StudentOverviewContent() {
       <section aria-label="Quick actions" className="grid gap-3 md:grid-cols-3">
         <Link
           href="/student/learning"
-          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F8FAFF] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F6FF]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F6FBF9] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#E6F4F1]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F4F1] text-[#0F766E]">
             <Sparkles className="h-[18px] w-[18px]" />
           </span>
           <span>
@@ -60,9 +60,9 @@ async function StudentOverviewContent() {
         </Link>
         <Link
           href="/student/jobs"
-          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F8FAFF] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F6FF]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F6FBF9] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#E6F4F1]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F4F1] text-[#0F766E]">
             <Briefcase className="h-[18px] w-[18px]" />
           </span>
           <span>
@@ -77,9 +77,9 @@ async function StudentOverviewContent() {
         </Link>
         <Link
           href="/student/vault"
-          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F8FAFF] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#F1F6FF]"
+          className="group flex min-h-36 flex-col justify-between rounded-2xl border border-[#E6E8EC] bg-[#F6FBF9] p-5 transition-colors hover:border-[#CBD5E1] hover:bg-[#E6F4F1]"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E6F4F1] text-[#0F766E]">
             <FolderLock className="h-[18px] w-[18px]" />
           </span>
           <span>
@@ -129,7 +129,7 @@ async function StudentOverviewContent() {
           href="/student/applications"
           className="flex items-center gap-3 rounded-xl border border-[#E6E8EC] bg-white p-4 transition-colors hover:bg-[#F7F8FA]"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF3FC] text-[#506B98]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EDF4F1] text-[#4F716B]">
             <FileCheck2 className="h-[18px] w-[18px]" />
           </span>
           <span>
@@ -233,7 +233,7 @@ async function StudentOverviewContent() {
               <ul className="divide-y divide-[#E6E8EC]">
                 {data.publishedJobs.map((job) => (
                   <li key={job.id} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF0F6] text-[#40536B]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF3F1] text-[#405C57]">
                       <Briefcase className="h-[17px] w-[17px]" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -301,7 +301,7 @@ async function StudentOverviewContent() {
                 className="mt-5 flex items-center justify-between rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-3 text-xs transition-colors hover:bg-[#F1F2F4]"
               >
                 <span className="flex min-w-0 items-center gap-2">
-                  <FileCheck2 className="h-4 w-4 shrink-0 text-[#68738A]" />
+                  <FileCheck2 className="h-4 w-4 shrink-0 text-[#64766F]" />
                   <span className="truncate font-medium text-[#12131A]">
                     {data.recentApplications[0].jobTitle}
                   </span>

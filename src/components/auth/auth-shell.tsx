@@ -17,7 +17,7 @@ export function AuthShell({ title, subtitle, children, footer }: AuthShellProps)
           href="/"
           className="mb-8 flex items-center justify-center gap-2.5 text-[#0F172A] transition-opacity hover:opacity-85"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-sm">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0F766E] text-white shadow-sm">
             <GraduationCap className="h-5 w-5" />
           </span>
           <span className="text-xl font-bold tracking-tight">UniKate</span>

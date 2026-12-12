@@ -16,7 +16,7 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
   return (
     <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6">
       <div className="flex items-center justify-between">
-        <Link href="/" className="text-sm font-bold text-[#2563EB]">
+        <Link href="/" className="text-sm font-bold text-[#0F766E]">
           UniKate Digital Career Passport
         </Link>
         <Badge variant="success">
@@ -27,7 +27,7 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
 
       <Card>
         <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#EFF6FF] text-xl font-bold text-[#2563EB]">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#E6F4F1] text-xl font-bold text-[#0F766E]">
             {passport.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -49,7 +49,7 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
                 .filter(Boolean)
                 .join(" · ")}
             </p>
-            <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-[#2563EB]">
+            <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-[#0F766E]">
               {passport.githubUrl ? (
                 <a href={passport.githubUrl} target="_blank" rel="noreferrer" className="hover:underline">
                   GitHub
@@ -92,7 +92,7 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <GraduationCap className="h-4 w-4 text-[#2563EB]" />
+              <GraduationCap className="h-4 w-4 text-[#0F766E]" />
               Education
             </CardTitle>
           </CardHeader>
@@ -115,7 +115,7 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <FolderGit2 className="h-4 w-4 text-[#2563EB]" />
+              <FolderGit2 className="h-4 w-4 text-[#0F766E]" />
               Projects
             </CardTitle>
           </CardHeader>
@@ -134,7 +134,7 @@ async function PassportContent({ params }: { params: Promise<{ slug: string }> }
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Briefcase className="h-4 w-4 text-[#2563EB]" />
+              <Briefcase className="h-4 w-4 text-[#0F766E]" />
               Experience
             </CardTitle>
           </CardHeader>

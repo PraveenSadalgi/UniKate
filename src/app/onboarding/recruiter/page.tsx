@@ -18,7 +18,7 @@ async function RecruiterOnboardingContent() {
     <div className="mx-auto w-full max-w-2xl space-y-6">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563EB] text-white">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F766E] text-white">
             <Briefcase className="h-5 w-5" />
           </span>
           <span className="text-lg font-bold text-[#0F172A]">UniKate Recruiter</span>
@@ -35,7 +35,7 @@ async function RecruiterOnboardingContent() {
 
       <div className="rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-sm">
         <div className="mb-6 space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
             Recruiter Onboarding
           </p>
           <h1 className="text-2xl font-bold text-[#0F172A]">

@@ -88,6 +88,7 @@ export function StudentJobsWorkspace({
     });
   }, [jobs, savedOnly, eligibleOnly, employmentFilter, workplaceFilter, search]);
   const savedCount = jobs.filter((job) => job.isSaved).length;
+  const eligibleCount = filtered.filter((job) => job.compatibility.isEligible).length;
   const hasActiveFilters =
     search.trim().length > 0 ||
     employmentFilter !== "all" ||
@@ -216,21 +217,21 @@ export function StudentJobsWorkspace({
           className="flex flex-col gap-4 rounded-2xl border border-[#E6E8EC] bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCE8FC] text-[#2563EB]">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#DCEFEA] text-[#0F766E]">
               <BookmarkCheck aria-hidden="true" className="h-5 w-5" />
             </span>
             <div>
               <p className="text-sm font-semibold text-[#12131A]">
                 {savedCount} {savedCount === 1 ? "role saved" : "roles saved"}
               </p>
-              <p className="mt-1 text-xs leading-5 text-[#5B616E]">
+              <p className="mt-1 text-[13px] leading-5 text-[#5B616E]">
                 Your shortlist is private. Save a role from opportunities to keep it here.
               </p>
             </div>
           </div>
           <Link
             href="/student/jobs"
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#E6E8EC] bg-white px-4 py-2 text-sm font-semibold text-[#2563EB] transition-colors hover:bg-[#F7F8FA]"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#E6E8EC] bg-white px-4 py-2 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-[#F7F8FA]"
           >
             <Compass aria-hidden="true" className="h-4 w-4" />
             Explore opportunities
@@ -254,13 +255,13 @@ export function StudentJobsWorkspace({
       {/* Search & Filters */}
       <section
         aria-label="Search and filter jobs"
-        className={`flex flex-wrap items-center gap-3 ${
-          savedOnly ? "rounded-2xl border border-[#E6E8EC] bg-[#F7F8FA] p-4 sm:p-5" : ""
+        className={`flex flex-wrap items-center gap-3 rounded-2xl border border-[#DDE9E4] bg-white p-3.5 shadow-sm ${
+          savedOnly ? "sm:p-5" : "sm:p-4"
         }`}
       >
         {savedOnly ? (
           <div className="flex w-full items-center gap-2 text-sm font-semibold text-[#12131A]">
-            <Filter aria-hidden="true" className="h-4 w-4 text-[#2563EB]" />
+            <Filter aria-hidden="true" className="h-4 w-4 text-[#0F766E]" />
             Refine your shortlist
           </div>
         ) : null}
@@ -273,7 +274,7 @@ export function StudentJobsWorkspace({
             placeholder={savedOnly ? "Search saved roles, companies, or skills" : "Search by role, company, location, or skill..."}
             className={`pl-9 ${
               savedOnly
-                ? "rounded-xl border-[#E6E8EC] focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+                ? "rounded-xl border-[#E6E8EC] focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
                 : ""
             }`}
           />
@@ -283,7 +284,7 @@ export function StudentJobsWorkspace({
           aria-label="Filter by employment type"
           value={employmentFilter}
           onChange={(e) => setEmploymentFilter(e.target.value)}
-          className="h-10 rounded-xl border border-[#E6E8EC] bg-white px-3 text-sm text-[#12131A] transition-colors focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          className="h-10 rounded-xl border border-[#E6E8EC] bg-white px-3 text-sm text-[#12131A] transition-colors focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
         >
           <option value="all">All types</option>
           <option value="full_time">Full Time</option>
@@ -296,7 +297,7 @@ export function StudentJobsWorkspace({
           aria-label="Filter by workplace type"
           value={workplaceFilter}
           onChange={(e) => setWorkplaceFilter(e.target.value)}
-          className="h-10 rounded-xl border border-[#E6E8EC] bg-white px-3 text-sm text-[#12131A] transition-colors focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2"
+          className="h-10 rounded-xl border border-[#E6E8EC] bg-white px-3 text-sm text-[#12131A] transition-colors focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2"
         >
           <option value="all">All workplaces</option>
           <option value="remote">Remote</option>
@@ -309,7 +310,7 @@ export function StudentJobsWorkspace({
             type="checkbox"
             checked={eligibleOnly}
             onChange={(e) => setEligibleOnly(e.target.checked)}
-            className="accent-[#2563EB]"
+            className="accent-[#0F766E]"
           />
           Eligible only
         </label>
@@ -322,18 +323,34 @@ export function StudentJobsWorkspace({
               setWorkplaceFilter("all");
               setEligibleOnly(false);
             }}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-[#2563EB] hover:bg-white"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-[13px] font-semibold text-[#0F766E] hover:bg-white"
           >
             <X className="h-3.5 w-3.5" />
             Clear filters
           </button>
         ) : null}
         {savedOnly ? (
-          <p className="w-full text-xs text-[#5B616E]" aria-live="polite">
+          <p className="w-full text-[13px] text-[#5B616E]" aria-live="polite">
             Showing {filtered.length} of {savedCount} saved {savedCount === 1 ? "role" : "roles"}
           </p>
         ) : null}
       </section>
+
+      {!savedOnly && filtered.length > 0 ? (
+        <div
+          aria-live="polite"
+          className="flex flex-wrap items-center justify-between gap-2 px-1"
+        >
+          <p className="text-sm font-semibold text-[#12131A]">
+            {filtered.length} matching {filtered.length === 1 ? "opportunity" : "opportunities"}
+          </p>
+          <p className="text-[13px] font-medium text-[#5B616E]">
+            {eligibleCount} eligible
+            <span className="mx-1.5 text-[#8A909E]">·</span>
+            {filtered.length - eligibleCount} with eligibility gaps
+          </p>
+        </div>
+      ) : null}
 
       {/* Job Cards */}
       {filtered.length === 0 ? (
@@ -357,33 +374,86 @@ export function StudentJobsWorkspace({
           actionHref={savedOnly ? "/student/jobs" : undefined}
         />
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-5">
           {filtered.map((item) => {
             const c = item.compatibility;
+            const scoreBreakdown = [
+              { label: "Skills", value: c.technicalSkillScore, max: 40 },
+              { label: "Education", value: c.educationScore, max: 25 },
+              { label: "Projects & resume", value: c.projectResumeScore, max: 20 },
+              { label: "Certifications", value: c.certificationScore, max: 10 },
+              { label: "Career interest", value: c.careerInterestScore, max: 5 },
+            ];
             const matchBreakdown = (
-              <div className="space-y-2 rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-3.5 text-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-semibold text-[#12131A]">
-                    {c.explanation.summary}
-                  </p>
-                  <span className="text-[11px] text-[#5B616E]">
-                    Skills {c.technicalSkillScore}/40 · Edu {c.educationScore}/25 · Proj/Resume{" "}
-                    {c.projectResumeScore}/20 · Certs {c.certificationScore}/10 · Interest{" "}
-                    {c.careerInterestScore}/5
-                  </span>
-                </div>
+              <section
+                aria-label={`Match details for ${item.job.title}`}
+                className={`space-y-3 rounded-xl border border-[#DDE9E4] border-l-4 bg-[#F7F8FA] p-4 text-[13px] ${
+                  c.isEligible ? "border-l-[#0F766E]" : "border-l-[#E17678]"
+                }`}
+              >
+                <h4 className="text-xs font-bold uppercase tracking-wide text-[#4B5563]">
+                  Eligibility & profile fit
+                </h4>
 
-                {!c.isEligible && c.eligibilityFailures.length > 0 ? (
-                  <p className="text-red-700">
-                    Eligibility notes: {c.eligibilityFailures.join(" ")}
-                  </p>
-                ) : null}
+                <div className="space-y-3">
+                  {c.isEligible ? (
+                    <p className="flex items-start gap-2 rounded-lg border border-emerald-200 bg-white px-3 py-2.5 text-sm font-medium leading-5 text-emerald-800">
+                      <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+                      {c.explanation.summary}
+                    </p>
+                  ) : (
+                    <div className="space-y-2">
+                      <p className="flex items-center gap-2 text-sm font-semibold text-red-700">
+                        <XCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
+                        Eligibility requirements not met
+                      </p>
+                      {c.eligibilityFailures.length > 0 ? (
+                        <ul className="grid gap-1.5 sm:grid-cols-2 xl:grid-cols-3">
+                          {c.eligibilityFailures.map((failure, index) => (
+                            <li
+                              key={`${index}-${failure}`}
+                              className="flex items-start gap-2 rounded-lg border border-red-200 bg-white px-3 py-2 leading-5 text-red-700"
+                            >
+                              <XCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                              {failure}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-sm leading-5 text-[#4B5563]">
+                          {c.explanation.summary}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  <div
+                    role="group"
+                    aria-label="Profile score breakdown"
+                    className="grid grid-cols-2 items-start gap-2 sm:grid-cols-3 xl:grid-cols-5"
+                  >
+                    {scoreBreakdown.map((score) => (
+                      <div
+                        key={score.label}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-[#DDE9E4] bg-white px-3 py-2.5"
+                      >
+                        <p className="text-[13px] font-medium text-[#5B616E]">
+                          {score.label}
+                        </p>
+                        <p className="shrink-0 text-[15px] font-semibold text-[#12131A]">
+                          {score.value}
+                          <span className="font-normal text-[#5B616E]">/{score.max}</span>
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
 
                 {c.matchedSkills.length > 0 ? (
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-medium text-emerald-700">Matched:</span>
                     {c.matchedSkills.map((sk) => (
-                      <Badge key={sk} variant="success">
+                      <Badge key={sk} variant="success" className="text-[13px]">
                         {sk}
                       </Badge>
                     ))}
@@ -397,7 +467,7 @@ export function StudentJobsWorkspace({
                       <Link
                         key={sk}
                         href={`/student/learning?skill=${encodeURIComponent(sk)}&jobId=${item.job.id}`}
-                        className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#2563EB] transition-colors hover:bg-blue-100"
+                        className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-[#E6F4F1] px-2.5 py-1 text-[13px] font-semibold text-[#0F766E] transition-colors hover:bg-teal-100"
                       >
                         <Sparkles className="h-3 w-3" />
                         Learn {sk} with AI
@@ -406,19 +476,20 @@ export function StudentJobsWorkspace({
                   </div>
                 ) : null}
 
-                <p className="text-[11px] text-[#5B616E]">
+                <p className="border-t border-[#DDE9E4] pt-2 text-[13px] leading-5 text-[#5B616E]">
                   {c.explanation.disclaimer}
                 </p>
-              </div>
+              </section>
             );
             return (
               <Card
                 key={item.job.id}
+                className="overflow-hidden border-[#DDE9E4] bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B9D2C9] hover:shadow-md"
               >
-                <CardContent className="space-y-4 p-5">
+                <CardContent className="space-y-5 p-5 sm:p-6">
                   <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex items-start gap-3.5">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#EFF6FF] text-[#2563EB]">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#E6F4F1] text-[#0F766E]">
                         {item.company.logo_url ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -436,22 +507,22 @@ export function StudentJobsWorkspace({
                             {item.job.title}
                           </h3>
                           {c.isEligible ? (
-                            <Badge variant="success">
+                            <Badge variant="success" className="text-[13px]">
                               <CheckCircle2 className="h-3 w-3" />
                               Eligible
                             </Badge>
                           ) : (
-                            <Badge variant="destructive">
+                            <Badge variant="destructive" className="text-[13px]">
                               <XCircle className="h-3 w-3" />
                               Eligibility gap
                             </Badge>
                           )}
                         </div>
-                        <p className="text-sm font-medium text-[#1F2937]">
+                        <p className="text-[15px] font-medium text-[#1F2937]">
                           {item.company.name}
                           {item.company.industry ? ` · ${item.company.industry}` : ""}
                         </p>
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#4B5563]">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-[#4B5563]">
                           <span className="inline-flex items-center gap-1">
                             <MapPin className="h-3.5 w-3.5" />
                             {item.job.location} ({item.job.workplace_type.replace("_", " ")})
@@ -474,9 +545,9 @@ export function StudentJobsWorkspace({
                     {/* Compatibility & Actions */}
                     <div className="flex w-full flex-col items-start gap-2.5 lg:w-auto lg:items-end">
                       <div className="w-full min-w-[200px] space-y-1">
-                        <div className="flex justify-between text-xs font-semibold">
+                        <div className="flex justify-between text-[13px] font-semibold">
                           <span className="text-[#4B5563]">Profile alignment</span>
-                          <span className="text-[#2563EB]">{c.totalScore}%</span>
+                          <span className="text-[#0F766E]">{c.totalScore}%</span>
                         </div>
                         <Progress value={c.totalScore} />
                       </div>
@@ -486,11 +557,12 @@ export function StudentJobsWorkspace({
                           type="button"
                           size="sm"
                           variant="outline"
+                          className="text-[13px]"
                           onClick={() => handleToggleSave(item.job.id, item.isSaved)}
                         >
                           {item.isSaved ? (
                             <>
-                              <BookmarkCheck className="h-3.5 w-3.5 text-[#2563EB]" />
+                              <BookmarkCheck className="h-3.5 w-3.5 text-[#0F766E]" />
                               Saved
                             </>
                           ) : (
@@ -502,13 +574,14 @@ export function StudentJobsWorkspace({
                         </Button>
 
                         {item.existingApplicationStatus ? (
-                          <Badge variant="navy">
+                          <Badge variant="navy" className="text-[13px]">
                             Applied ({item.existingApplicationStatus.replace("_", " ")})
                           </Badge>
                         ) : (
                           <Button
                             type="button"
                             size="sm"
+                            className="text-[13px]"
                             disabled={!c.isEligible}
                             onClick={() => setApplyingJob(item)}
                           >
@@ -519,7 +592,7 @@ export function StudentJobsWorkspace({
                     </div>
                   </div>
 
-                  <p className="text-sm leading-6 text-[#4B5563] line-clamp-2">
+                  <p className="text-[15px] leading-6 text-[#4B5563] line-clamp-2">
                     {item.job.description}
                   </p>
 
@@ -527,7 +600,7 @@ export function StudentJobsWorkspace({
                     <details className="rounded-xl border border-[#E6E8EC] bg-[#F7F8FA] p-3.5">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg text-sm font-semibold text-[#12131A] [&::-webkit-details-marker]:hidden">
                         <span>{c.explanation.summary}</span>
-                        <span className="flex shrink-0 items-center gap-1.5 text-xs text-[#2563EB]">
+                        <span className="flex shrink-0 items-center gap-1.5 text-[13px] text-[#0F766E]">
                           Match details
                           <ChevronDown className="h-4 w-4" />
                         </span>
@@ -553,7 +626,7 @@ export function StudentJobsWorkspace({
                 <h3 className="text-lg font-bold text-[#0F172A]">
                   Apply to {applyingJob.job.title}
                 </h3>
-                <p className="text-xs text-slate-500">{applyingJob.company.name}</p>
+                <p className="text-[13px] text-slate-500">{applyingJob.company.name}</p>
               </div>
               <button
                 type="button"
@@ -589,7 +662,7 @@ export function StudentJobsWorkspace({
                   type="file"
                   accept="application/pdf,.doc,.docx"
                   onChange={(e) => setNewResumeFile(e.target.files?.[0] ?? null)}
-                  className="block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border file:border-[#E2E8F0] file:bg-[#F8FAFC] file:px-3 file:py-1.5 file:text-xs file:font-semibold"
+                  className="block w-full text-[13px] text-slate-600 file:mr-3 file:rounded-lg file:border file:border-[#E2E8F0] file:bg-[#F8FAFC] file:px-3 file:py-1.5 file:text-[13px] file:font-semibold"
                 />
               </div>
 
@@ -600,7 +673,7 @@ export function StudentJobsWorkspace({
                     {supportingDocs.map((doc) => (
                       <label
                         key={doc.id}
-                        className="flex items-center gap-2 text-xs text-[#0F172A]"
+                        className="flex items-center gap-2 text-[13px] text-[#0F172A]"
                       >
                         <input
                           type="checkbox"
@@ -611,7 +684,7 @@ export function StudentJobsWorkspace({
                               [doc.id]: e.target.checked,
                             }))
                           }
-                          className="accent-[#2563EB]"
+                          className="accent-[#0F766E]"
                         />
                         <span>{doc.title}</span>
                       </label>

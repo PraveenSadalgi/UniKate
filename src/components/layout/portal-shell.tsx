@@ -199,7 +199,7 @@ export function PortalShell({
                   <span
                     className={cn(
                       "flex h-6 w-6 items-center justify-center rounded-md",
-                      index === 0 ? "bg-[#E0DBFA] text-[#47406D]" : index === 1 ? "bg-[#D8F2E7] text-[#315D4A]" : "bg-[#EAF0F6] text-[#40536B]"
+                      index === 0 ? "bg-[#E0DBFA] text-[#47406D]" : index === 1 ? "bg-[#D8F2E7] text-[#315D4A]" : "bg-[#EEF3F1] text-[#405C57]"
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />
@@ -257,7 +257,7 @@ export function PortalShell({
       ) : null}
 
       <div className="flex min-h-screen min-w-0 flex-col lg:pl-60">
-        <header className="flex h-16 items-center justify-between border-b border-[#E6E8EC] bg-[#FAFCFF] px-4 sm:px-7">
+        <header className="flex h-16 items-center justify-between border-b border-[#E6E8EC] bg-[#FAFDFC] px-4 sm:px-7">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
@@ -283,7 +283,7 @@ export function PortalShell({
             </Link>
             <Link
               href={profileHref}
-              className="group flex min-w-0 max-w-[220px] items-center gap-3 rounded-xl border border-[#E6E8EC] bg-[#F2F6FC] px-3 py-1.5 transition-colors hover:bg-[#EAF1FA] sm:max-w-[280px]"
+              className="group flex min-w-0 max-w-[220px] items-center gap-3 rounded-xl border border-[#E6E8EC] bg-[#F0F7F4] px-3 py-1.5 transition-colors hover:bg-[#E6F4F1] sm:max-w-[280px]"
             >
               <span className="min-w-0 text-right">
                 <span className="block truncate text-sm font-semibold text-[#12131A]">{workspaceTitle}</span>
@@ -291,7 +291,7 @@ export function PortalShell({
               </span>
               <span
                 aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCE8FC] text-[11px] font-bold text-[#303B55] transition-opacity group-hover:opacity-80"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DCEFEA] text-[11px] font-bold text-[#304743] transition-opacity group-hover:opacity-80"
               >
                 {initials}
               </span>

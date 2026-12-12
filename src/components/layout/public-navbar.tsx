@@ -20,10 +20,10 @@ export function PublicNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-xs">
+    <header className="border-b border-[#E2E8F0] bg-[#FAFDFC]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5 text-[#0F172A]">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#2563EB] text-white shadow-xs">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0F766E] text-white shadow-xs">
             <GraduationCap className="h-5 w-5" />
           </span>
           <span className="text-lg font-bold tracking-tight">UniKate</span>
@@ -39,8 +39,8 @@ export function PublicNavbar() {
                 className={cn(
                   "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                   active
-                    ? "bg-[#EFF6FF] text-[#2563EB]"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-[#0F172A]"
+                    ? "bg-[#E6F4F1] text-[#0F5F58]"
+                    : "text-slate-600 hover:bg-[#F0F7F4] hover:text-[#0F172A]"
                 )}
               >
                 {item.label}
@@ -52,13 +52,13 @@ export function PublicNavbar() {
         <div className="hidden items-center gap-2.5 md:flex">
           <Link
             href="/sign-in"
-            className="rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
+            className="rounded-lg border border-[#E2E8F0] bg-[#FAFDFC] px-4 py-2 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F0F7F4]"
           >
             Sign In
           </Link>
           <Link
             href="/sign-up"
-            className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
           >
             Get Started
           </Link>
@@ -69,14 +69,14 @@ export function PublicNavbar() {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label="Toggle navigation menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] text-[#0F172A] transition-colors hover:bg-[#F0F7F4] md:hidden"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {mobileOpen ? (
-        <div className="border-t border-[#E2E8F0] bg-white px-4 py-4 md:hidden">
+        <div className="border-t border-[#E2E8F0] bg-[#FAFDFC] px-4 py-4 md:hidden">
           <nav className="flex flex-col space-y-1">
             {PUBLIC_LINKS.map((item) => {
               const active = pathname === item.href;
@@ -88,8 +88,8 @@ export function PublicNavbar() {
                   className={cn(
                     "rounded-lg px-3 py-2.5 text-sm font-medium",
                     active
-                      ? "bg-[#EFF6FF] text-[#2563EB]"
-                      : "text-slate-700 hover:bg-slate-50"
+                      ? "bg-[#E6F4F1] text-[#0F5F58]"
+                      : "text-slate-700 hover:bg-[#F0F7F4]"
                   )}
                 >
                   {item.label}
@@ -101,14 +101,14 @@ export function PublicNavbar() {
             <Link
               href="/sign-in"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg border border-[#E2E8F0] px-4 py-2.5 text-center text-sm font-semibold text-[#0F172A]"
+              className="rounded-lg border border-[#E2E8F0] bg-[#FAFDFC] px-4 py-2.5 text-center text-sm font-semibold text-[#0F172A] transition-colors hover:bg-[#F0F7F4]"
             >
               Sign In
             </Link>
             <Link
               href="/sign-up"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-center text-sm font-semibold text-white"
+              className="rounded-lg bg-[#0F766E] px-4 py-2.5 text-center text-sm font-semibold text-white"
             >
               Get Started
             </Link>

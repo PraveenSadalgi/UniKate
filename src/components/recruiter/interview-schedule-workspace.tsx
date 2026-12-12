@@ -171,7 +171,7 @@ export function InterviewScheduleWorkspace({
         actions={
           <Link
             href="/recruiter/queue"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
           >
             <Clock className="h-4 w-4" />
             Open Live Queue
@@ -198,7 +198,7 @@ export function InterviewScheduleWorkspace({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#2563EB]" />
+                <Users className="h-4 w-4 text-[#0F766E]" />
                 Create Interview Panel
               </CardTitle>
               <CardDescription>
@@ -263,7 +263,7 @@ export function InterviewScheduleWorkspace({
                               [m.user_id]: e.target.checked,
                             }))
                           }
-                          className="accent-[#2563EB]"
+                          className="accent-[#0F766E]"
                         />
                         <span>
                           {m.fullName} ({m.role.replace("_", " ")})
@@ -288,7 +288,7 @@ export function InterviewScheduleWorkspace({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#2563EB]" />
+                <Calendar className="h-4 w-4 text-[#0F766E]" />
                 Schedule Candidates
               </CardTitle>
               <CardDescription>
@@ -320,7 +320,7 @@ export function InterviewScheduleWorkspace({
                                   [app.applicationId]: e.target.checked,
                                 }))
                               }
-                              className="accent-[#2563EB]"
+                              className="accent-[#0F766E]"
                             />
                             <strong>{app.studentName}</strong> · {app.jobTitle}
                           </span>

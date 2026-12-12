@@ -57,7 +57,7 @@ export function CandidatesDirectoryWorkspace({
         actions={
           <Link
             href="/recruiter/applications"
-            className="inline-flex items-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+            className="inline-flex items-center rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
           >
             Open Full ATS Pipeline
           </Link>
@@ -130,7 +130,7 @@ export function CandidatesDirectoryWorkspace({
                   </span>
                   <Link
                     href="/recruiter/applications"
-                    className="font-semibold text-[#2563EB] hover:underline"
+                    className="font-semibold text-[#0F766E] hover:underline"
                   >
                     Review in ATS &rarr;
                   </Link>

@@ -144,7 +144,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
   }
 
   const tabs: Array<{ key: TabKey; label: string; activeClass: string }> = [
-    { key: "academic", label: "Academic & Personal", activeClass: "bg-[#EAF1FF] text-[#294574]" },
+    { key: "academic", label: "Academic & Personal", activeClass: "bg-[#E6F4F1] text-[#23534D]" },
     { key: "skills", label: "Education & Skills", activeClass: "bg-[#EDF7F0] text-[#2C573A]" },
     { key: "experience", label: "Projects & Internships", activeClass: "bg-[#FFF3EA] text-[#7A431F]" },
     { key: "awards", label: "Certifications & Awards", activeClass: "bg-[#F1EFFB] text-[#484066]" },
@@ -161,7 +161,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
             <Link
               href={`/passport/${sp.passport_slug}`}
               target="_blank"
-              className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#2563EB] hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0F766E] hover:bg-slate-50"
             >
               <ExternalLink className="h-4 w-4" />
               View Public Passport
@@ -171,10 +171,10 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
       />
 
       {/* Profile Header & Avatar + Completion */}
-      <Card className="border-[#E3EAF5] bg-[#FAFCFF]">
+      <Card className="border-[#DDE9E4] bg-[#FAFDFC]">
         <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#EFF6FF] text-lg font-bold text-[#2563EB]">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#E2E8F0] bg-[#E6F4F1] text-lg font-bold text-[#0F766E]">
               {avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -193,7 +193,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
               <p className="text-xs text-slate-500">
                 {sp?.degree ? `${sp.degree} ${sp.specialization ? `· ${sp.specialization}` : ""}` : data.profile.email}
               </p>
-              <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline">
+              <label className="mt-2 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#0F766E] hover:underline">
                 <Upload className="h-3.5 w-3.5" />
                 {uploadingAvatar ? "Uploading photo..." : "Upload profile photo"}
                 <input
@@ -209,10 +209,10 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
             </div>
           </div>
 
-          <div className="w-full max-w-xs space-y-1.5 rounded-xl border border-[#E8EDF5] bg-white p-3">
+          <div className="w-full max-w-xs space-y-1.5 rounded-xl border border-[#DDE9E4] bg-white p-3">
             <div className="flex justify-between text-xs font-semibold">
               <span className="text-slate-600">Profile completion</span>
-              <span className="text-[#2563EB]">
+              <span className="text-[#0F766E]">
                 {sp?.profile_completion_score ?? 0}%
               </span>
             </div>
@@ -459,7 +459,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <GraduationCap className="h-4 w-4 text-[#2563EB]" />
+                <GraduationCap className="h-4 w-4 text-[#0F766E]" />
                 Education History
               </CardTitle>
             </CardHeader>
@@ -585,7 +585,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <FolderGit2 className="h-4 w-4 text-[#2563EB]" />
+                <FolderGit2 className="h-4 w-4 text-[#0F766E]" />
                 Projects
               </CardTitle>
             </CardHeader>
@@ -639,7 +639,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Briefcase className="h-4 w-4 text-[#2563EB]" />
+                <Briefcase className="h-4 w-4 text-[#0F766E]" />
                 Internships &amp; Work Experience
               </CardTitle>
             </CardHeader>
@@ -813,7 +813,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Share2 className="h-4 w-4 text-[#2563EB]" />
+              <Share2 className="h-4 w-4 text-[#0F766E]" />
               Digital Career Passport &amp; Selective Sharing
             </CardTitle>
             <CardDescription>
@@ -826,7 +826,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
 
               <div className="flex items-center justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4">
                 <div className="flex items-center gap-3">
-                  <Globe className="h-5 w-5 text-[#2563EB]" />
+                  <Globe className="h-5 w-5 text-[#0F766E]" />
                   <div>
                     <p className="text-sm font-semibold text-[#0F172A]">
                       Enable Public Digital Career Passport
@@ -840,7 +840,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
                   type="checkbox"
                   name="passportPublic"
                   defaultChecked={Boolean(sp?.passport_public)}
-                  className="h-4 w-4 accent-[#2563EB]"
+                  className="h-4 w-4 accent-[#0F766E]"
                 />
               </div>
 
@@ -879,7 +879,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
                         type="checkbox"
                         name={`sec_${sec.key}`}
                         defaultChecked={visible[sec.key] !== false}
-                        className="accent-[#2563EB]"
+                        className="accent-[#0F766E]"
                       />
                       {sec.label}
                     </label>
@@ -895,7 +895,7 @@ export function StudentProfileWorkspace({ data }: { data: FullStudentProfile }) 
                   <Link
                     href={`/passport/${sp.passport_slug}`}
                     target="_blank"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F766E] hover:underline"
                   >
                     <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
                     Open /passport/{sp.passport_slug}

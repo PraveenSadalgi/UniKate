@@ -48,7 +48,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
           aria-pressed={mode === "create"}
           className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors ${
             mode === "create"
-              ? "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]"
+              ? "border-[#0F766E] bg-[#E6F4F1] text-[#0F766E]"
               : "border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -61,7 +61,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
           aria-pressed={mode === "invite"}
           className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors ${
             mode === "invite"
-              ? "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]"
+              ? "border-[#0F766E] bg-[#E6F4F1] text-[#0F766E]"
               : "border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -95,7 +95,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 value={companyName}
                 onChange={(e) => handleNameChange(e.target.value)}
                 placeholder="Acme Robotics Pvt. Ltd."
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
@@ -114,7 +114,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                   setSlug(e.target.value.toLowerCase());
                 }}
                 placeholder="acme-robotics"
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
@@ -127,7 +127,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 name="industry"
                 type="text"
                 placeholder="Software & AI"
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
@@ -139,7 +139,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 id="companySize"
                 name="companySize"
                 defaultValue=""
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               >
                 <option value="">Select size</option>
                 <option value="1-10">1-10 employees</option>
@@ -159,7 +159,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 name="website"
                 type="url"
                 placeholder="https://acmerobotics.example"
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
@@ -172,7 +172,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 name="headquarters"
                 type="text"
                 placeholder="Bengaluru, India"
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
@@ -185,7 +185,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 name="contactEmail"
                 type="email"
                 defaultValue={email}
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
 
@@ -198,19 +198,19 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
                 name="description"
                 rows={3}
                 placeholder="Describe your company mission, engineering culture, and campus hiring goals..."
-                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+                className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
               />
             </div>
           </div>
 
-          <p className="rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] px-3.5 py-2 text-xs text-slate-700">
+          <p className="rounded-lg border border-[#E2E8F0] bg-[#E6F4F1] px-3.5 py-2 text-xs text-slate-700">
             New workspaces start with <strong>Unverified</strong> status until verified. You will be assigned the <strong>Company Owner</strong> role.
           </p>
 
           <button
             type="submit"
             disabled={isCreating}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isCreating ? (
               <>
@@ -247,7 +247,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
               type="text"
               required
               placeholder="Paste the invitation token sent to your email"
-              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
+              className="w-full rounded-lg border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-sm text-[#0F172A] focus:border-[#0F766E] focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20"
             />
             <p className="text-xs text-slate-500">
               Invitations are bound to your signed-in email ({email}).
@@ -257,7 +257,7 @@ export function RecruiterOnboardingForm({ email }: { email: string }) {
           <button
             type="submit"
             disabled={isAccepting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isAccepting ? (
               <>

@@ -46,7 +46,7 @@ async function RecruiterOverviewContent() {
       value: data.activeJobsCount,
       hint: `${data.totalVacancies} open seats`,
       icon: Briefcase,
-      color: "bg-[#EAF0F6] text-[#2563EB]",
+      color: "bg-[#EEF3F1] text-[#0F766E]",
       href: "/recruiter/jobs",
     },
     {
@@ -115,7 +115,7 @@ async function RecruiterOverviewContent() {
                 Open job postings and available seats.
               </CardDescription>
             </div>
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF0F6] text-[#40536B]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF3F1] text-[#405C57]">
               <Briefcase className="h-[18px] w-[18px]" />
             </span>
           </CardHeader>
@@ -285,7 +285,7 @@ async function RecruiterOverviewContent() {
                   const percentage = Math.round((row.count / data.totalApplications) * 100);
                   const barColors = [
                     "bg-[#B8AAEF]",
-                    "bg-[#B8CBE8]",
+                    "bg-[#8FBFB5]",
                     "bg-[#95CBB1]",
                     "bg-[#F1D19A]",
                     "bg-[#A4C77D]",

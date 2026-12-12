@@ -282,12 +282,12 @@ export function StudentInterviewsWorkspace({
                     </div>
 
                     {inWaitingRoom ? (
-                      <div className="grid gap-3 rounded-xl border border-blue-200 bg-[#EFF6FF] p-4 sm:grid-cols-3">
+                      <div className="grid gap-3 rounded-xl border border-teal-200 bg-[#E6F4F1] p-4 sm:grid-cols-3">
                         <div>
                           <p className="text-xs font-medium text-slate-600">
                             Queue Position
                           </p>
-                          <p className="text-xl font-bold text-[#2563EB]">
+                          <p className="text-xl font-bold text-[#0F766E]">
                             #{item.queue_position ?? 1}
                           </p>
                         </div>
@@ -304,7 +304,7 @@ export function StudentInterviewsWorkspace({
                             Estimated Wait
                           </p>
                           <p className="flex items-center gap-1 text-xl font-bold text-[#0F172A]">
-                            <Clock className="h-4 w-4 text-[#2563EB]" />
+                            <Clock className="h-4 w-4 text-[#0F766E]" />
                             ~{item.estimatedWaitMinutes} min
                           </p>
                         </div>
@@ -362,7 +362,7 @@ export function StudentInterviewsWorkspace({
                           <Link
                             key={topic}
                             href={`/student/learning?skill=${encodeURIComponent(topic)}`}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-xs font-semibold text-[#2563EB] hover:bg-blue-100"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#E6F4F1] px-2.5 py-0.5 text-xs font-semibold text-[#0F766E] hover:bg-teal-100"
                           >
                             <Sparkles className="h-3 w-3" />
                             Learn {topic} with AI
@@ -411,7 +411,7 @@ export function StudentInterviewsWorkspace({
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-xs font-medium text-slate-600">
                     <span className="inline-flex items-center gap-1">
-                      <Mic className="h-3.5 w-3.5 text-[#2563EB]" />
+                      <Mic className="h-3.5 w-3.5 text-[#0F766E]" />
                       Microphone input level
                     </span>
                     <span>{micLevel}%</span>

@@ -145,7 +145,7 @@ export function LiveQueueWorkspace({
             <Card key={s.id}>
               <CardContent className="flex flex-col gap-3 p-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-sm font-bold text-[#2563EB]">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E6F4F1] text-sm font-bold text-[#0F766E]">
                     #{s.queue_position ?? idx + 1}
                   </span>
                   <div>

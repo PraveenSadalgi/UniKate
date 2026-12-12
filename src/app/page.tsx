@@ -51,7 +51,7 @@ export default function HomePage() {
       <PublicNavbar />
       <main className="flex-1">
         {/* Hero */}
-        <section className="border-b border-[#E2E8F0] bg-white">
+        <section className="border-b border-[#DDE9E4] bg-[#F0F7F4]">
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
             <div className="mx-auto max-w-3xl text-center">
               <Badge className="mb-4">Learn visually. Verify effortlessly. Hire fairly.</Badge>
@@ -65,14 +65,14 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/sign-up?role=student"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-800"
                 >
                   Get Started as Student
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/sign-up?role=recruiter"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] px-6 py-3 text-sm font-semibold text-[#2563EB] transition-colors hover:bg-blue-100"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#E6F4F1] px-6 py-3 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-teal-100"
                 >
                   <Briefcase className="h-4 w-4" />
                   Create Company Workspace
@@ -91,7 +91,7 @@ export default function HomePage() {
         {/* Four Pillars */}
         <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
               Four Interconnected Pillars
             </p>
             <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
@@ -103,12 +103,12 @@ export default function HomePage() {
             {CORE_PILLARS.map((item) => {
               const Icon = item.icon;
               return (
-                <Card key={item.title} className="flex flex-col">
+                <Card key={item.title} className="flex flex-col border-[#DDE9E4] bg-[#FAFDFC]">
                   <CardHeader>
-                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#2563EB]">
+                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-[#E6F4F1] text-[#0F766E]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
                       {item.pillar}
                     </p>
                     <CardTitle>{item.title}</CardTitle>
@@ -123,7 +123,7 @@ export default function HomePage() {
         </section>
 
         {/* Learning-to-Employment Feedback Loop */}
-        <section className="border-t border-[#E2E8F0] bg-white">
+        <section className="border-t border-[#DDE9E4] bg-[#FAFDFC]">
           <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
             <div className="space-y-4">
               <Badge variant="success">Learning-to-Employment Loop</Badge>
@@ -149,7 +149,7 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+            <div className="rounded-2xl border border-[#DDE9E4] bg-[#F0F7F4] p-6">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Connected Workflow
               </p>
@@ -162,7 +162,7 @@ export default function HomePage() {
                 ].map((step) => (
                   <li
                     key={step}
-                    className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-sm font-medium text-[#0F172A]"
+                    className="rounded-xl border border-[#DDE9E4] bg-[#FAFDFC] px-4 py-3 text-sm font-medium text-[#0F172A]"
                   >
                     {step}
                   </li>

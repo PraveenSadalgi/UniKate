@@ -46,7 +46,7 @@ export function ThemePreferenceCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Palette className="h-4 w-4 text-[#2563EB]" />
+          <Palette className="h-4 w-4 text-[#0F766E]" />
           Appearance
         </CardTitle>
         <CardDescription>
@@ -64,9 +64,9 @@ export function ThemePreferenceCard() {
             return (
               <label
                 key={value}
-                className={`relative flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors focus-within:outline-none focus-within:ring-2 focus-within:ring-[#2563EB] focus-within:ring-offset-2 ${
+                className={`relative flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors focus-within:outline-none focus-within:ring-2 focus-within:ring-[#0F766E] focus-within:ring-offset-2 ${
                   selected
-                    ? "border-[#9DBAF4] bg-[#EFF6FF]"
+                    ? "border-[#9BCFC4] bg-[#E6F4F1]"
                     : "border-[#E6E8EC] bg-white hover:bg-[#F7F8FA]"
                 }`}
               >
@@ -81,7 +81,7 @@ export function ThemePreferenceCard() {
                 <span
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                     selected
-                      ? "bg-[#DBEAFE] text-[#1D4ED8]"
+                      ? "bg-[#D9F0EA] text-[#0F766E]"
                       : "bg-[#F1F5F9] text-[#5B616E]"
                   }`}
                 >
@@ -98,7 +98,7 @@ export function ThemePreferenceCard() {
                 {selected ? (
                   <Check
                     aria-hidden="true"
-                    className="absolute right-3 top-3 h-4 w-4 text-[#2563EB]"
+                    className="absolute right-3 top-3 h-4 w-4 text-[#0F766E]"
                   />
                 ) : null}
               </label>

@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="space-y-3">
+      <div className="space-y-3 rounded-2xl border border-[#DDE9E4] bg-[#F0F7F4] p-6 sm:p-8">
         <Badge>Team LoadBalancers</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
           About UniKate

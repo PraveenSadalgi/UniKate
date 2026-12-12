@@ -141,7 +141,7 @@ export function ApplicationsAtsWorkspace({
               onClick={() => setViewMode("table")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${
                 viewMode === "table"
-                  ? "bg-[#2563EB] text-white"
+                  ? "bg-[#0F766E] text-white"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -153,7 +153,7 @@ export function ApplicationsAtsWorkspace({
               onClick={() => setViewMode("kanban")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${
                 viewMode === "kanban"
-                  ? "bg-[#2563EB] text-white"
+                  ? "bg-[#0F766E] text-white"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -309,7 +309,7 @@ export function ApplicationsAtsWorkspace({
                         <button
                           type="button"
                           onClick={() => openInspector(app)}
-                          className="text-xs font-semibold text-[#2563EB] hover:underline"
+                          className="text-xs font-semibold text-[#0F766E] hover:underline"
                         >
                           Review
                         </button>
@@ -348,9 +348,9 @@ export function ApplicationsAtsWorkspace({
 
             <div className="mt-5 space-y-5 text-sm">
               {selectedApp.compatibilityScore !== null ? (
-                <div className="rounded-lg border border-[#E2E8F0] bg-[#EFF6FF] p-3.5 space-y-2">
+                <div className="rounded-lg border border-[#E2E8F0] bg-[#E6F4F1] p-3.5 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold uppercase text-[#2563EB]">
+                    <span className="text-xs font-semibold uppercase text-[#0F766E]">
                       Deterministic Compatibility Alignment
                     </span>
                     <Badge>{selectedApp.compatibilityScore}%</Badge>
@@ -410,7 +410,7 @@ export function ApplicationsAtsWorkspace({
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle className="flex items-center gap-2 text-sm">
-                    <FileLock2 className="h-4 w-4 text-[#2563EB]" />
+                    <FileLock2 className="h-4 w-4 text-[#0F766E]" />
                     Consented Documents &amp; Access Requests
                   </CardTitle>
                 </CardHeader>

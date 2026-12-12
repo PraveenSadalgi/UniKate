@@ -27,7 +27,7 @@ export function AccountSettingsCard({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-[#2563EB]" />
+              <Shield className="h-4 w-4 text-[#0F766E]" />
               Account Identity
             </CardTitle>
             <CardDescription>Verified via Supabase Authentication</CardDescription>
@@ -57,7 +57,7 @@ export function AccountSettingsCard({
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <KeyRound className="h-4 w-4 text-[#2563EB]" />
+              <KeyRound className="h-4 w-4 text-[#0F766E]" />
               Password &amp; Recovery
             </CardTitle>
             <CardDescription>
@@ -67,7 +67,7 @@ export function AccountSettingsCard({
           <CardContent className="space-y-3">
             <Link
               href="/reset-password"
-              className="inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+              className="inline-flex items-center justify-center rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
             >
               Change Password
             </Link>

@@ -41,7 +41,7 @@ export default function SignInPage({ searchParams }: SignInPageProps) {
       footer={
         <>
           New to UniKate?{" "}
-          <Link href="/sign-up" className="font-semibold text-[#2563EB] hover:underline">
+          <Link href="/sign-up" className="font-semibold text-[#0F766E] hover:underline">
             Create an account
           </Link>
         </>

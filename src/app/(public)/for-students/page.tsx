@@ -29,7 +29,7 @@ const BENEFITS = [
 export default function ForStudentsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-3">
+      <div className="max-w-2xl space-y-3 rounded-2xl border border-[#DDE9E4] bg-[#F0F7F4] p-6 sm:p-8">
         <Badge>Student Portal</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
           Learn faster, protect your credentials, and prepare for real roles
@@ -44,7 +44,9 @@ export default function ForStudentsPage() {
           <Card key={item.title}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CheckCircle2 className="h-5 w-5 text-[#10B981]" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D9F0EA]">
+                  <CheckCircle2 className="h-5 w-5 text-[#0F766E]" />
+                </span>
                 {item.title}
               </CardTitle>
             </CardHeader>
@@ -58,7 +60,7 @@ export default function ForStudentsPage() {
       <div className="mt-10">
         <Link
           href="/sign-up?role=student"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
         >
           Create Student Account
           <ArrowRight className="h-4 w-4" />

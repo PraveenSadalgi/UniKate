@@ -304,8 +304,8 @@ export function AiLearningStudio({
       />
 
       {initialSkill ? (
-        <div className="flex items-center gap-2.5 rounded-xl border border-blue-200 bg-[#EFF6FF] px-4 py-3 text-sm text-[#0F172A]">
-          <Sparkles className="h-4 w-4 shrink-0 text-[#2563EB]" />
+        <div className="flex items-center gap-2.5 rounded-xl border border-teal-200 bg-[#E6F4F1] px-4 py-3 text-sm text-[#0F172A]">
+          <Sparkles className="h-4 w-4 shrink-0 text-[#0F766E]" />
           <span>
             Bridging skill gap for <strong>{initialSkill}</strong>. Generate a personalized lesson and quiz below!
           </span>
@@ -341,7 +341,7 @@ export function AiLearningStudio({
                 onClick={() => setSourceType("topic")}
                 className={`rounded-lg px-4 py-2 text-sm font-medium ${
                   sourceType === "topic"
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-[#0F766E] text-white"
                     : "border border-[#E2E8F0] bg-white text-slate-700"
                 }`}
               >
@@ -352,7 +352,7 @@ export function AiLearningStudio({
                 onClick={() => setSourceType("pdf")}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ${
                   sourceType === "pdf"
-                    ? "bg-[#2563EB] text-white"
+                    ? "bg-[#0F766E] text-white"
                     : "border border-[#E2E8F0] bg-white text-slate-700"
                 }`}
               >
@@ -690,7 +690,7 @@ export function AiLearningStudio({
 
             {playerState.video.learning_objectives.length > 0 ? (
               <div className="mt-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase text-[#2563EB]">
+                <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase text-[#0F766E]">
                   <BookOpen className="h-3.5 w-3.5" />
                   Learning Objectives
                 </p>
@@ -777,7 +777,7 @@ export function AiLearningStudio({
                         <strong>{q.options[item?.correct_option_index ?? 0]}</strong>
                       </p>
                       {item?.explanation ? (
-                        <p className="rounded-lg bg-[#EFF6FF] p-2.5 text-xs text-[#1E3A8A]">
+                        <p className="rounded-lg bg-[#E6F4F1] p-2.5 text-xs text-[#134E4A]">
                           {item.explanation}
                         </p>
                       ) : null}
@@ -808,7 +808,7 @@ export function AiLearningStudio({
                             onChange={() =>
                               setQuizAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
                             }
-                            className="accent-[#2563EB]"
+                            className="accent-[#0F766E]"
                           />
                           <span>{opt}</span>
                         </label>

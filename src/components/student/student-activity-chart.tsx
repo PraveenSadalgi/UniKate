@@ -82,7 +82,7 @@ export function StudentActivityChart({
               aria-pressed={range === days}
               className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
                 range === days
-                  ? "bg-[#2563EB] text-white"
+                  ? "bg-[#0F766E] text-white"
                   : "text-[#5B616E] hover:text-[#12131A]"
               }`}
             >
@@ -123,7 +123,7 @@ export function StudentActivityChart({
                   fontSize: 12,
                 }}
               />
-              <Bar dataKey="minutes" fill="#2563EB" radius={[5, 5, 0, 0]} maxBarSize={28} />
+              <Bar dataKey="minutes" fill="#0F766E" radius={[5, 5, 0, 0]} maxBarSize={28} />
             </BarChart>
           </ResponsiveContainer>
         </div>

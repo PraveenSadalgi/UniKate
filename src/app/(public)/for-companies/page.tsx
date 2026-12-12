@@ -29,7 +29,7 @@ const COMPANY_BENEFITS = [
 export default function ForCompaniesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="max-w-2xl space-y-3">
+      <div className="max-w-2xl space-y-3 rounded-2xl border border-[#DDE9E4] bg-[#F0F7F4] p-6 sm:p-8">
         <Badge>Recruiter &amp; Company Portal</Badge>
         <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
           Structured campus hiring, queues, and fair interviews in one place
@@ -44,7 +44,9 @@ export default function ForCompaniesPage() {
           <Card key={item.title}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#D9F0EA]">
+                  <ShieldCheck className="h-5 w-5 text-[#0F766E]" />
+                </span>
                 {item.title}
               </CardTitle>
             </CardHeader>
@@ -58,7 +60,7 @@ export default function ForCompaniesPage() {
       <div className="mt-10">
         <Link
           href="/sign-up?role=recruiter"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
         >
           Create Company Workspace
           <ArrowRight className="h-4 w-4" />
