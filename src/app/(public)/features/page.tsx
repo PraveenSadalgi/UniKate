@@ -77,7 +77,7 @@ export default function FeaturesPage() {
       <div className="mt-12 flex flex-wrap gap-3">
         <Link
           href="/sign-up?role=student"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#B45309] px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-800"
         >
           Start Learning &amp; Applying
           <ArrowRight className="h-4 w-4" />

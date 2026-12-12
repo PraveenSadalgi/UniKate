@@ -57,7 +57,7 @@ export function CandidatesDirectoryWorkspace({
         actions={
           <Link
             href="/recruiter/applications"
-            className="inline-flex items-center rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+            className="inline-flex items-center rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
           >
             Open Full ATS Pipeline
           </Link>

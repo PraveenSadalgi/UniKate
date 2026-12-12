@@ -58,7 +58,7 @@ export function PublicNavbar() {
           </Link>
           <Link
             href="/sign-up"
-            className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+            className="rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-800"
           >
             Get Started
           </Link>
@@ -108,7 +108,7 @@ export function PublicNavbar() {
             <Link
               href="/sign-up"
               onClick={() => setMobileOpen(false)}
-              className="rounded-lg bg-[#0F766E] px-4 py-2.5 text-center text-sm font-semibold text-white"
+              className="rounded-lg bg-[#B45309] px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-amber-800"
             >
               Get Started
             </Link>

@@ -29,7 +29,7 @@ async function OnboardingRedirector() {
           <form action={signOutAction}>
             <button
               type="submit"
-              className="rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+              className="rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
             >
               Sign out &amp; return to Sign In
             </button>

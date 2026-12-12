@@ -87,7 +87,7 @@ export function IntegrityReportsWorkspace({
               onClick={() => setFilter(key)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                 filter === key
-                  ? "bg-[#0F766E] text-white"
+                  ? "bg-[#B45309] text-white"
                   : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
               }`}
             >
@@ -147,7 +147,7 @@ export function IntegrityReportsWorkspace({
 
                   <Link
                     href={`/interview/${report.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F766E] px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#B45309] px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-800"
                   >
                     <Video className="h-3.5 w-3.5" />
                     Open Room &amp; Feedback

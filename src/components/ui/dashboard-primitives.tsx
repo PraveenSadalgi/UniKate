@@ -97,7 +97,7 @@ export function EmptyState({
       {actionLabel && actionHref ? (
         <Link
           href={actionHref}
-          className="mt-4 inline-flex items-center rounded-lg bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-teal-800"
+          className="mt-4 inline-flex items-center rounded-lg bg-[#B45309] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-amber-800"
         >
           {actionLabel}
         </Link>

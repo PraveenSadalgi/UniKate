@@ -171,7 +171,7 @@ export function InterviewScheduleWorkspace({
         actions={
           <Link
             href="/recruiter/queue"
-            className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#B45309] px-4 py-2 text-sm font-semibold text-white hover:bg-amber-800"
           >
             <Clock className="h-4 w-4" />
             Open Live Queue

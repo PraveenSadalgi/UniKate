@@ -141,7 +141,7 @@ export function ApplicationsAtsWorkspace({
               onClick={() => setViewMode("table")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${
                 viewMode === "table"
-                  ? "bg-[#0F766E] text-white"
+                  ? "bg-[#B45309] text-white"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >
@@ -153,7 +153,7 @@ export function ApplicationsAtsWorkspace({
               onClick={() => setViewMode("kanban")}
               className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold ${
                 viewMode === "kanban"
-                  ? "bg-[#0F766E] text-white"
+                  ? "bg-[#B45309] text-white"
                   : "text-slate-600 hover:bg-slate-50"
               }`}
             >

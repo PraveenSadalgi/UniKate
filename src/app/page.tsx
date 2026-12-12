@@ -65,14 +65,14 @@ export default function HomePage() {
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <Link
                   href="/sign-up?role=student"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#0F766E] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-teal-800"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#B45309] px-6 py-3 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-amber-800"
                 >
                   Get Started as Student
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/sign-up?role=recruiter"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#E6F4F1] px-6 py-3 text-sm font-semibold text-[#0F766E] transition-colors hover:bg-teal-100"
+                  className="inline-flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#FFF4E5] px-6 py-3 text-sm font-semibold text-[#7A431F] transition-colors hover:bg-amber-100"
                 >
                   <Briefcase className="h-4 w-4" />
                   Create Company Workspace

@@ -341,7 +341,7 @@ export function AiLearningStudio({
                 onClick={() => setSourceType("topic")}
                 className={`rounded-lg px-4 py-2 text-sm font-medium ${
                   sourceType === "topic"
-                    ? "bg-[#0F766E] text-white"
+                    ? "bg-[#B45309] text-white"
                     : "border border-[#E2E8F0] bg-white text-slate-700"
                 }`}
               >
@@ -352,7 +352,7 @@ export function AiLearningStudio({
                 onClick={() => setSourceType("pdf")}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ${
                   sourceType === "pdf"
-                    ? "bg-[#0F766E] text-white"
+                    ? "bg-[#B45309] text-white"
                     : "border border-[#E2E8F0] bg-white text-slate-700"
                 }`}
               >

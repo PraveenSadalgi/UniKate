@@ -388,7 +388,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
           onClick={() => setTab("vault")}
           className={`rounded-lg px-4 py-2 text-sm font-medium ${
             tab === "vault"
-              ? "bg-[#0F766E] text-white"
+              ? "bg-[#B45309] text-white"
               : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -399,7 +399,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
           onClick={() => setTab("sharing")}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium ${
             tab === "sharing"
-              ? "bg-[#0F766E] text-white"
+              ? "bg-[#B45309] text-white"
               : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >
@@ -413,7 +413,7 @@ export function StudentVaultWorkspace({ data }: { data: StudentVaultData }) {
           onClick={() => setTab("logs")}
           className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium ${
             tab === "logs"
-              ? "bg-[#0F766E] text-white"
+              ? "bg-[#B45309] text-white"
               : "border border-[#E2E8F0] bg-white text-slate-700 hover:bg-slate-50"
           }`}
         >

@@ -82,7 +82,7 @@ export function StudentActivityChart({
               aria-pressed={range === days}
               className={`rounded-full px-3 py-1.5 text-[11px] font-medium transition-colors ${
                 range === days
-                  ? "bg-[#0F766E] text-white"
+                  ? "bg-[#B45309] text-white"
                   : "text-[#5B616E] hover:text-[#12131A]"
               }`}
             >
